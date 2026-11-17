@@ -1,0 +1,75 @@
+# Existing datasets: Google Play and App Store
+
+*What makes an app successful?* · Team 6 · Rohan · surveyed 17-11-2026
+
+Sources searched: Kaggle (public API metadata, search sorted by last update), Hugging Face, academic papers (arXiv, MSR), AndroZoo, AppGoblin and GitHub. **Nothing was downloaded.** Fields and sizes come from the dataset pages and the Kaggle API (`/api/v1/datasets/view/<ref>`). Where a page lists columns, they are copied below; otherwise the fields are what the description promises.
+
+**How to read the verdict.** Our own crawl (Nov 2026) is the main data. A dataset can still be useful as:
+- a **baseline**: an old snapshot to compare against ("what changed since 2021");
+- a **validation** source: a recent third-party snapshot to check our scraped values against;
+- a **sampling frame**: a list of app ids to seed our crawler.
+
+Anything older than about 2 years cannot be our main data.
+
+## 1. App metadata: Google Play
+
+| Name | URL | Collected / last update | Apps | Fields | License | Size | Verdict |
+|---|---|---|---|---|---|---|---|
+| **Google Play Store Apps** (lava18) | [kaggle](https://www.kaggle.com/datasets/lava18/google-play-store-apps) | scraped 2018 · updated 03-02-2019 | 10,841 (+ 64,295 reviews in a second file) | App, Category, Rating, Reviews (= rating count), Size, Installs (bucket "10,000+"), Type (free/paid), Price, Content Rating, Genres, Last Updated, Current Ver, Android Ver · reviews file: App, Translated_Review, Sentiment, Sentiment_Polarity, Sentiment_Subjectivity | CC BY-SA 4.0 | 9 MB | **Historical only.** 8 years old, small, has known duplicates and bad rows. Installs come only as buckets. It's the dataset almost every "Play Store EDA" uses, so it's handy to cite as the classic reference, but not for analysis. |
+| **Google-Playstore Dataset** (gauthamp10) | [kaggle](https://www.kaggle.com/datasets/gauthamp10/google-playstore-apps) · [GitHub](https://github.com/gauthamp10/Google-Playstore-Dataset) | June 2021 · updated 17-06-2021 | ≈ 2.31 M | App Name, App Id, Category, Rating, Rating Count, Installs, Minimum Installs, Maximum Installs (≈ exact count), Free, Price, Currency, Size, Minimum Android, Developer Id, Developer Website, Developer Email, Released, Last Updated, Content Rating, Privacy Policy, Ad Supported, In App Purchases, Editors Choice, Scraped Time (24 cols) | ODbL (database) + DbCL (contents) | 676 MB | **Best historical baseline for Play.** It has the same success variables as our crawl (installs, rating, rating count, ads, IAP), collected with facundoolano's google-play-scraper, so its fields line up with ours. We can compare 2021 with 2026 for the apps in both. No similar-apps data, no network. 5 years old. |
+| App Permissions Android (gauthamp10) | [kaggle](https://www.kaggle.com/datasets/gauthamp10/app-permissions-android) | June 2021 (US) | ≈ 2.2 M | app id + list of permissions | CC BY 4.0 | 1.6 GB | Extra. Only if we use permissions as an explanatory variable; joins to the dataset above by App Id. Old. |
+| Google Play Store Apps, ML ready (ezragomgomtambunan) | [kaggle](https://www.kaggle.com/datasets/ezragomgomtambunan/google-play-store-apps-machine-learning-ready) | updated 27-10-2026, **data from 2021** | ≈ 2.3 M | the gauthamp10 columns + derived: size_mb, monetization_type, rating_per_install, app_age_days, success_label | CC0 | 741 MB | **Not new data.** It's a re-upload of gauthamp10 2021 with engineered features. Its `success_label` definition could still be a useful reference when we define ours. |
+| **Google Play Apps 2026** (Fliar / fliarbi) | [kaggle](https://www.kaggle.com/datasets/fliarbi/google-play-apps-2026) | crawled June 2026 (US storefront) · updated 17-10-2026 | public file: 100,013 (9 % sample of 1.1 M apps with 1k+ installs) | title, developer, genre, install band, rating, rating count, price, ads, IAP, release / update dates, developer domain. Exact installs and install growth are withheld (paid API) | CC BY-NC(-SA) 4.0 | 22 MB | **Most recent large Play dataset: useful for validation.** Same variables we scrape, five months older, US storefront rather than ES. The sample is "every app of a hash-selected subset of developers", so it isn't a random sample of apps. The full 1.1 M is available on request by email. Its summary stats (43 % ads, 18 % IAP, 1.4 % paid, median 4.2 stars) are a good sanity check for our sample. |
+| **AppGoblin store-apps metrics** | [appgoblin.info](https://appgoblin.info/free-app-datasets) | snapshots 19-03-2026 and **09-11-2026** | ≈ 5 M rows, **both stores** | store, store_id, app_name, app_category, developer_id, price, ad_supported, in_app_purchases, total_installs, total_ratings, rating, store_last_updated, release_date, appgoblin_updated_at, last_crawl_result | CC BY 4.0 (free account needed) | 139 MB (.tsv.xz) | **Best recent source: validation and sampling frame for both stores.** Only 9 days old, open license, covers Play and iOS. Use it to (a) pick a stratified sample of app ids rather than only top charts, and (b) cross-check our installs and ratings. Caveat: Apple doesn't publish installs, so check what `total_installs` holds for iOS rows before trusting it. A sister file has the descriptions (1.4 GB). AppGoblin's code is on GitHub (ddxv/appgoblin, active 17-11-2026, no license file). |
+| AndroZoo Google Play metadata | [androzoo.uni.lu](https://androzoo.uni.lu/gp-metadata) | continuous since May 2020, weekly files | millions (not stated) | full Play protobuf: descriptionHtml, numDownloads, aggregateRating (stars, rating and comment counts), versionCode, installationSize, uploadDate, recentChanges… + `az_metadata_date` | registered researchers only ("all rights reserved") | 7.1 GB full / 1.2 GB aggregate (Dec 2023) | Strong for **app history** (several snapshots per app), but needs an API key requested through a supervisor and has no similar apps. Probably overkill for a course project. Mention it as an option in the report. |
+
+## 2. App metadata: Apple App Store
+
+| Name | URL | Collected / last update | Apps | Fields | License | Size | Verdict |
+|---|---|---|---|---|---|---|---|
+| **Mobile App Store (7200 apps)** (ramamet4) | [kaggle](https://www.kaggle.com/datasets/ramamet4/app-store-apple-data-set-10k-apps) | iTunes Search API, mid-2017 · updated 10-06-2018 | 7,197 | id, track_name, size_bytes, currency, price, rating_count_tot, rating_count_ver, user_rating, user_rating_ver, ver, cont_rating, prime_genre, sup_devices.num, ipadSc_urls.num, lang.num, vpp_lic + a description file | GPL-2 | 14 MB | **Historical only.** 9 years old and small. Its variables are exactly the iTunes Lookup fields, so it shows what a teammate's iTunes-API inventory should cover. |
+| **Apple AppStore Apps** (gauthamp10) | [kaggle](https://www.kaggle.com/datasets/gauthamp10/apple-appstore-apps) · [GitHub](https://github.com/gauthamp10/apple-appstore-apps) | October 2021 · updated 14-10-2021 | 1,230,376 | App_Id, App_Name, AppStore_Url, Primary_Genre, Content_Rating, Size_Bytes, Required_IOS_Version, Released, Updated, Version, Price, Currency, Free, DeveloperId, Developer, Developer_Url, Developer_Website, Average_User_Rating, Reviews (= rating count), Current_Version_Score, Current_Version_Reviews (21 cols) | CC BY 4.0 | 406 MB | **Best historical baseline for iOS**, and the counterpart of the gauthamp10 Play set (same author, 4 months apart). Together they're the only "both stores, same moment" snapshot we found. No installs (Apple doesn't publish them). 5 years old. |
+| apple-app-store-apps-data (hassanjameelahmed) | [kaggle](https://www.kaggle.com/datasets/hassanjameelahmed/appleappdata) | updated 12-01-2026, **data from 2021** | ≈ 1.2 M | same as gauthamp10 | CC0 | 406 MB | **Re-upload** of gauthamp10 (identical size). Ignore it. |
+| iOS App Store Dataset 2025 (ashan12025) | [kaggle](https://www.kaggle.com/datasets/ashan12025/ios-app-store-dataset-2025-1m-records) | 09-08-2025 | public: ≈ 11,000 sample (full 1 M by email) | name, developer + id, category, rating, rating count, description, price, languages, size, age rating, IAP with prices, version history and release dates, URL | CC BY-NC-SA 4.0 | 66 MB | Recent-ish, but the public part is a sample of unclear selection and the full set is behind an email. Low priority. |
+| **iOS App Store Apps with Daily Ratings Growth** (taceddinsancak) | [kaggle](https://www.kaggle.com/datasets/taceddinsancak/app-store-apps-ratings-growth-sample) | snapshot 20-10-2026 (US) | 30,000 random apps | app_id, name, url, developer, seller_url, genre, price, content_rating, rating, rating_count, **rating_count_growth_1d / _7d**, version_released_at, days_since_update, released_at, size_mb | CC BY-NC-SA 4.0 | 7 MB | **Useful.** (a) It's a *random* sample, not top charts, so it shows the long tail. (b) New ratings per day/week is the best install proxy available for iOS, where installs don't exist. Good for validating our rating counts and for arguing which iOS success measure to use. US store, not ES. |
+
+## 3. Both stores together
+
+| Name | URL | Collected | Apps | Fields | License | Size | Verdict |
+|---|---|---|---|---|---|---|---|
+| App Store & Google Play Top Charts Nov 2026 (preciousbathmat) | [kaggle](https://www.kaggle.com/datasets/preciousbathmat/app-store-google-play-top-charts-2026) | 10-11-2026 | 5,308 chart positions, 10 countries (US, UK, IN, DE, BR, JP, FR, CA, AU, KR; **no ES**) | store, country, chartType, category, rank, appId, name, publisher, url, price, currency, releaseDate, rating / ratingCount / version / lastUpdated / genres / contentRating / sizeMb (iOS only), alsoChartsOnOtherStore | "Other" (see page) | 1 MB | Small but recent. Its `alsoChartsOnOtherStore` (same name + publisher) is a ready-made **cross-store matching heuristic** to compare against ours. Charts only, so it's success-biased. |
+| AppGoblin store-apps metrics | see section 1 | 09-11-2026 | ≈ 5 M | see section 1 | CC BY 4.0 | 139 MB | See section 1. **The one recent dataset that covers both stores at scale.** |
+| Steinböck et al., *Comparing Apples to Androids* (MSR 2024) | [paper](https://repositum.tuwien.at/handle/20.500.12708/203809) | 2023 | ≈ 10 k popular apps matched iOS ↔ Android (95.8 % accuracy on reference pairs) | matched pairs; matching uses name, developer, privacy policy URL, icon and more | pipeline public, data on request | ≈ 2 TB of app binaries | **Method reference for cross-store matching.** Their signals (developer + name + privacy policy URL + icon) are what we should use to pair our Play and iOS apps. |
+| Mobile app-pairs (UBC, MOBILESoft 2017) | [paper](https://people.ece.ubc.ca/amesbah/resources/papers/mobilesoft17.pdf) | ≈ 2016 | 80 k pairs | pairs matched by name + developer + category | public | – | Historical; method reference only. |
+
+## 4. Recommendation network ("similar apps")
+
+| Name | URL | Collected | Size | Fields | License | Verdict |
+|---|---|---|---|---|---|---|
+| AppNet (Hu et al.) | [HKU record](https://hub.hku.hk/handle/10722/285856) · [arXiv 2009.08621](https://arxiv.org/pdf/2009.08621.pdf) | ≈ 2017–2019 | > 2 M nodes, > 100 M edges | app → recommended app (Play "Similar apps") | not clearly downloadable | **Key paper for our graph analysis**: >69 % of apps have no incoming edges and a few apps dominate. That gives us findings to compare with. The data itself is old and not clearly public. |
+| UvA social-media app ecosystems | [dare.uva.nl](https://dare.uva.nl/id/0af72a1a-3ec9-4228-a52b-b3fad12b0ff1) | 2018 | small | search results + similar apps, both stores | academic | Method reference: the only study we found that crawled similar apps on **both** stores. |
+
+No current, downloadable "similar apps" graph exists. **The network has to come from our own crawl.**
+
+## 5. Reviews
+
+| Name | URL | Collected / last update | Size | Fields | License | Verdict |
+|---|---|---|---|---|---|---|
+| Google Play Store Reviews (prakharrathi25) | [kaggle](https://www.kaggle.com/datasets/prakharrathi25/google-play-store-reviews) | updated 24-12-2020 | ≈ 12 k reviews of ~15 apps | the JoMingyu `reviews()` output: text, score, thumbs up, app version, date, reply (+ reviewer name and image) | CC0 | 6.5 MB | Old and tiny. Sentiment practice only. Shows that review datasets on Kaggle are mostly built with google-play-scraper. |
+| Daily-updated single-app reviews (ashishkumarak: ChatGPT, Netflix, WhatsApp, TikTok…; shivkumarganesh: Tinder, Bumble, Hinge…) | e.g. [ChatGPT](https://www.kaggle.com/datasets/ashishkumarak/chatgpt-reviews-daily-updated) · [Tinder](https://www.kaggle.com/datasets/shivkumarganesh/tinder-google-play-store-review) | updated daily (17-11-2026) | 10 k – 1 M+ reviews per app | Play reviews: text, score, thumbs up, version, date, reply (+ usernames) | CC BY-NC-SA 4.0 / CC BY 4.0 | 10–200 MB each | Current, but **one app per dataset**, all big brands. The columns match google-play-scraper `reviews()` (the robots-disallowed endpoint). If we use them, drop the username columns on load. |
+| MobileRec | [HF](https://huggingface.co/datasets/recmeapp/mobilerec) · [paper](https://arxiv.org/abs/2303.06588) | paper Mar 2023 (collection period not stated) | 19.3 M interactions, 0.7 M users, 10,173 apps | interactions: app_package, uid, review, rating, votes, date, app_category · app meta: name, developer, category, description, content_rating, num_reviews, price, avg_rating | not stated | 4.4 GB | Recommendation research set. Has app metadata but no installs, and the license is unclear. Not useful for success drivers. |
+| Multilingual Mobile App Reviews 2025 (pratyushpuri) | [kaggle](https://www.kaggle.com/datasets/pratyushpuri/multilingual-mobile-app-reviews-dataset-2025) | 31-07-2025 | 2,514 reviews | – | – | **Synthetic** (the description says so). Skip. |
+
+## 6. Skipped (and why)
+
+- **vedauv / "What Makes a Mobile App Top-Grossing? 10,000 Apps"** (Nov 2026): **synthetic data** (app names are integers; the description talks about "noise" and "leakage practice"). Despite the title, it's useless for us.
+- **logiover / Apple App Store API sample** (May 2026): a 50-row advert for a paid Apify actor.
+- Apify / Similarweb / data.ai / Sensor Tower: commercial APIs, not datasets. They're out of scope (cost, terms), but Sensor Tower or data.ai download *estimates* are what industry uses as iOS installs, which is worth one line in the report.
+- Hugging Face `yonilev/GooglePlayStoreApps`: a cleaned copy of gauthamp10 2021.
+
+## Summary: what to use
+
+1. **Main data:** our own crawl (no existing dataset is both current and has the network).
+2. **Validation and sampling frame:** **AppGoblin metrics (Nov 2026, both stores, CC BY)**, then **Fliar Play 2026** and **taceddinsancak iOS 30k (Oct 2026)**.
+3. **Historical baseline (2021 vs 2026):** **gauthamp10 Play (Jun 2021) + gauthamp10 iOS (Oct 2021)**, the only matching pair of large snapshots of both stores.
+4. **Method references:** AppNet (network), Steinböck 2024 (cross-store matching), the top-charts set's `alsoChartsOnOtherStore` (simple matching baseline).

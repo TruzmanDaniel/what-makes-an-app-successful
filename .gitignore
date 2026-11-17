@@ -1,0 +1,5 @@
+# Downloaded data and local envs stay out of the repo
+existing_sources/_raw/
+existing_sources/.venv/
+existing_sources/node_modules/
+__pycache__/
