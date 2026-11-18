@@ -1,0 +1,17 @@
+# Downloaded data stays out of the repo (store pages, scraped results, raw outputs)
+AppStore/AppScrapper/html/
+AppStore/AppScrapper/*.json
+GooglePlay/output/
+existing_sources/_raw/
+
+# Python and Node
+__pycache__/
+*.pyc
+.venv/
+existing_sources/.venv/
+node_modules/
+existing_sources/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
