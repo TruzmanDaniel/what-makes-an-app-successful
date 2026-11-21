@@ -118,7 +118,7 @@ import os
 import time
 from datetime import date
 
-HEADERS = {"User-Agent": "Chrome/131.0.0.0"}
+HEADERS = {"User-Agent": "WebAnalyticsCourseProject/1.0"}
 
 
 def get_page(url, file_path, wait=5):
@@ -171,7 +171,7 @@ def get_reviews(app_id, country="us", pages=10, wait=3):
     for page in range(1, pages + 1):
         url = f"https://itunes.apple.com/{country}/rss/customerreviews/page={page}/id={app_id}/sortby=mostrecent/json"
         time.sleep(wait)
-        response = requests.get(url, headers={"User-Agent": "Chrome/131.0.0.0"}, timeout=10)
+        response = requests.get(url, headers={"User-Agent": "WebAnalyticsCourseProject/1.0"}, timeout=10)
         if response.status_code != 200:
             return reviews, response.status_code  # keep what we have so far
 

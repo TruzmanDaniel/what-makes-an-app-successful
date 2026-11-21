@@ -6,7 +6,7 @@ import time
 from functions import get_server_data, extract_app_data, save_json, get_reviews, save_jsonl, load_jsonl
 from datetime import date
 import os
-response = requests.get('https://apps.apple.com/us/iphone/today', headers={'User-Agent': 'Chrome/131.0.0.0'}, timeout = 10)
+response = requests.get('https://apps.apple.com/us/iphone/today', headers={'User-Agent': 'WebAnalyticsCourseProject/1.0'}, timeout = 10)
 response.encoding = "utf-8"
 if response.status_code == 200:
     print("Request successful!")
@@ -82,7 +82,7 @@ for i, (app_id, app) in enumerate(list(apps.items())[:MAX_APPS], start=1):
     else:
         time.sleep(5)  # wait before each request
         app_response = requests.get(f"https://apps.apple.com/us/app/id{app_id}",
-                                    headers={"User-Agent": "Chrome/131.0.0.0"}, timeout=10)
+                                    headers={"User-Agent": "WebAnalyticsCourseProject/1.0"}, timeout=10)
         if app_response.status_code == 429:
             print("429 Too Many Requests: stopping here. Run it again later.")
             break
