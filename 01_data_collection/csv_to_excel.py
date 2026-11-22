@@ -12,27 +12,27 @@ Para cada CSV el script:
     32.767 caracteres por celda, 1.048.576 filas por hoja -> se parte en
     varias hojas si hace falta).
 
-Uso:
-    python csv_to_excel.py <carpeta_o_csvs...> [-o salida.xlsx] [opciones]
+Uso (desde la raíz del repo):
+    python 01_data_collection/csv_to_excel.py <carpeta_o_csvs...> [-o salida.xlsx] [opciones]
 
 Ejemplos:
     # Todos los CSV de una carpeta -> data/apple_app_store.xlsx
-    python csv_to_excel.py ../data/apple_app_store
+    python 01_data_collection/csv_to_excel.py data/apple_app_store
 
     # Elegir el archivo de salida
-    python csv_to_excel.py ../data/apple_app_store -o ../data/app_store.xlsx
+    python 01_data_collection/csv_to_excel.py data/apple_app_store -o data/app_store.xlsx
 
     # Solo algunos CSV (patrones glob, sin la extensión o con ella)
-    python csv_to_excel.py ../data/apple_app_store --include "apps_*" chart_ranks
+    python 01_data_collection/csv_to_excel.py data/apple_app_store --include "apps_*" chart_ranks
 
     # Todos menos algunos
-    python csv_to_excel.py ../data/apple_app_store --exclude apps_text apps_media
+    python 01_data_collection/csv_to_excel.py data/apple_app_store --exclude apps_text apps_media
 
     # Archivos concretos
-    python csv_to_excel.py a.csv b.csv -o juntos.xlsx
+    python 01_data_collection/csv_to_excel.py a.csv b.csv -o juntos.xlsx
 
     # Sin conversión de tipos (todo como texto)
-    python csv_to_excel.py ../data/apple_app_store --as-text
+    python 01_data_collection/csv_to_excel.py data/apple_app_store --as-text
 
 Requisitos: pandas, openpyxl  (pip install pandas openpyxl)
 """

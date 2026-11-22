@@ -2,7 +2,7 @@
 
 Part of the "existing sources" survey (Team 6, What makes an app successful?). Not a collector:
 each library is called on a small, contrasting sample of apps, and for every returned field we
-record whether it is empty and an example value. Raw outputs go to existing_sources/_raw/, which
+record whether it is empty and an example value. Raw outputs go to 01_data_collection/GooglePlay/existing_sources/_raw/, which
 git ignores.
 
 Rules followed:
@@ -20,9 +20,9 @@ Each Python library runs in its own venv (their pinned dependencies conflict) an
 libraries run through test_scrapers_node.mjs.
 
 Usage, from the repo root:
-    python3 existing_sources/test_scrapers.py setup          # venvs + npm install, all in _raw/
-    python3 existing_sources/test_scrapers.py all            # every library, then the field matrix
-    python3 existing_sources/test_scrapers.py all --only gps-py ass-node
+    python3 01_data_collection/GooglePlay/existing_sources/test_scrapers.py setup          # venvs + npm install, all in _raw/
+    python3 01_data_collection/GooglePlay/existing_sources/test_scrapers.py all            # every library, then the field matrix
+    python3 01_data_collection/GooglePlay/existing_sources/test_scrapers.py all --only gps-py ass-node
 """
 import argparse
 import csv

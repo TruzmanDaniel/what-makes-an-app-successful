@@ -2,7 +2,7 @@
 
 *What makes an app successful?* · Team 6 · Rohan · tested 17-11-2026 from Spain, `country=es`, `lang=en`
 
-Script: [`test_scrapers.py`](test_scrapers.py) (+ [`test_scrapers_node.mjs`](test_scrapers_node.mjs) for the two Node libraries). `python3 existing_sources/test_scrapers.py setup` installs every library into `existing_sources/_raw/` (one venv per Python library, because their pinned dependencies conflict). `python3 existing_sources/test_scrapers.py all` runs the tests and writes raw outputs plus `_raw/field_matrix.csv`. All of `_raw/` is gitignored.
+Script: [`test_scrapers.py`](test_scrapers.py) (+ [`test_scrapers_node.mjs`](test_scrapers_node.mjs) for the two Node libraries). `python3 01_data_collection/GooglePlay/existing_sources/test_scrapers.py setup` installs every library into `01_data_collection/GooglePlay/existing_sources/_raw/` (one venv per Python library, because their pinned dependencies conflict). `python3 01_data_collection/GooglePlay/existing_sources/test_scrapers.py all` runs the tests and writes raw outputs plus `_raw/field_matrix.csv`. All of `_raw/` is gitignored.
 
 **Test sample** (picked for contrast):
 
