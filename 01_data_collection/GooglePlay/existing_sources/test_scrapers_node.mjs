@@ -4,7 +4,7 @@
 // apps.apple.com, reviewer identity dropped. Prints one JSON result to stdout and saves raw
 // outputs to _raw/outputs/.
 //
-// Usage (normally called by test_scrapers.py):  node existing_sources/test_scrapers_node.mjs gps-node
+// Usage (normally called by test_scrapers.py):  node 01_data_collection/GooglePlay/existing_sources/test_scrapers_node.mjs gps-node
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

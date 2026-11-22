@@ -1,20 +1,20 @@
-# Downloaded data stays out of the repo (store pages, scraped results, raw outputs)
-AppStore/AppScrapper/html/
-AppStore/AppScrapper/*.json
-GooglePlay/output/
-existing_sources/_raw/
+# Collected data stays out of the repo (Apple / Google terms: no republishing of raw data).
+# Generate it with the notebooks or get the data/ folder from the team, and place it at the repo root.
+data/
+
+# Downloaded data inside the phase folders (store pages, scraped results, raw outputs)
+01_data_collection/AppStore/AppScrapper/html/
+01_data_collection/AppStore/AppScrapper/*.json
+01_data_collection/GooglePlay/output/
+01_data_collection/GooglePlay/existing_sources/_raw/
 
 # Python and Node
 __pycache__/
 *.pyc
 .venv/
-existing_sources/.venv/
 node_modules/
-existing_sources/node_modules/
 
 # OS
 .DS_Store
 Thumbs.db
-
-
 desktop.ini
