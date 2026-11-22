@@ -1,10 +1,9 @@
 # Collected data stays out of the repo (Apple / Google terms: no republishing of raw data).
 # Generate it with the notebooks or get the data/ folder from the team, and place it at the repo root.
 data/
+data.zip
 
 # Downloaded data inside the phase folders (store pages, scraped results, raw outputs)
-01_data_collection/AppStore/AppScrapper/html/
-01_data_collection/AppStore/AppScrapper/*.json
 01_data_collection/GooglePlay/output/
 01_data_collection/GooglePlay/existing_sources/_raw/
 
