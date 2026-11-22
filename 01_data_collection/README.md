@@ -6,7 +6,7 @@
 
 | Folder / file | Content |
 |---|---|
-| [`AppStore/`](AppStore/) | Apple App Store. Main notebook: [`iTunesAPI_and_RSS/apple_app_store_exploration.ipynb`](AppStore/iTunesAPI_and_RSS/apple_app_store_exploration.ipynb) |
+| [`AppStore/`](AppStore/) | Apple App Store. Main notebook: [`apple_app_store_exploration.ipynb`](AppStore/apple_app_store_exploration.ipynb). Its functions are in the same folder: `functions_api.py` (HTTP client, API, feeds, sitemaps, table builders) and `functions_page_scraper.py` (app pages) |
 | [`GooglePlay/`](GooglePlay/) | Google Play (in progress), incl. the survey of existing datasets and scrapers (`existing_sources/`) |
 | [`AppStore-DB-Map_en.html`](AppStore-DB-Map_en.html) · [`_es`](AppStore-DB-Map_es.html) | Interactive map of the App Store tables: relations, keys, every variable with its meaning and values. Open it in a browser |
 | [`csv_to_excel.py`](csv_to_excel.py) | Joins the CSVs into one Excel workbook, one formatted sheet per table |
