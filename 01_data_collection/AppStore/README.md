@@ -1,6 +1,6 @@
 # Apple App Store: what we collected
 
-Snapshot of **22 Nov 2026** · storefronts **us** (reference) and **es** · produced by [`apple_app_store_exploration.ipynb`](apple_app_store_exploration.ipynb) (functions in `functions_api.py` and `functions_page_scraper.py`). The tables are in `data/apple_app_store/` (gitignored); every variable is explained in the [DB map](../AppStore-DB-Map_en.html).
+Snapshot of **22 Nov 2026** · storefronts **us** (reference) and **es** · produced by [`apple_app_store_exploration.ipynb`](apple_app_store_exploration.ipynb) (functions in `functions_api.py` and `functions_page_scraper.py`). Every table and variable is explained in the [DB map](../AppStore-DB-Map_en.html).
 
 <p align="center"><img src="../assets/appstore/kpis.svg" alt="45,220 apps · 36,567 developers · 2,300 app pages scraped · 1.85 M apps estimated in the whole catalogue" width="100%"></p>
 
