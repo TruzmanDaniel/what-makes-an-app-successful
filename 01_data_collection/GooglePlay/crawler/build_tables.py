@@ -70,8 +70,8 @@ DOCS = {
     "is_free": ("price == 0", "derived"),
     "version": ("Current version string; often absent on Play ('varies with device')", "app page"),
     "currentVersionReleaseDate": ("Date of the last update (YYYY-MM-DD)", "app page"),
-    "app_age_days": ("snapshot_date - release_date, in days", "derived"),
-    "days_since_update": ("snapshot_date - currentVersionReleaseDate, in days", "derived"),
+    "app_age_days": ("download date (collected_at, UTC) - release_date, in days", "derived"),
+    "days_since_update": ("download date (collected_at, UTC) - currentVersionReleaseDate, in days", "derived"),
     "log_rating_count": ("log(1 + userRatingCount); reach proxy", "derived / proxy"),
     "available": ("True if the app page exists in this store", "derived"),
     "sample": ("Why the app is in the data: category_page, similar_app or random_screen", "derived"),
@@ -284,11 +284,14 @@ def rating_stratum(count):
 
 
 def reference_day(snapshot, collected_at):
-    """The snapshot date, or the download date for snapshots named otherwise (e.g. 'pilot')."""
+    """The day the page was downloaded (UTC), else the snapshot date. A snapshot's crawl can span several days,
+    so measuring from the snapshot label gives negative ages for apps updated after it."""
+    if isinstance(collected_at, str) and collected_at:
+        return date.fromisoformat(collected_at[:10])
     try:
         return date.fromisoformat(snapshot)
     except (TypeError, ValueError):
-        return date.fromisoformat(collected_at[:10]) if isinstance(collected_at, str) else None
+        return None
 
 
 def days_between(reference, day):

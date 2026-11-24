@@ -97,10 +97,12 @@ def test_samples_positions_weights_and_availability(tables):
     assert pd.isna(available["com.other"])
 
 
-def test_reference_day_falls_back_to_download_date_for_named_snapshots():
+def test_reference_day_is_the_download_date_then_the_snapshot():
     from datetime import date
-    assert bt.reference_day("2026-11-22", "2026-11-23T01:00:00+00:00") == date(2026, 11, 22)
+    assert bt.reference_day("2026-11-22", "2026-11-24T01:00:00+00:00") == date(2026, 11, 24)  # crawl spanned days
     assert bt.reference_day("pilot", "2026-11-23T01:00:00+00:00") == date(2026, 11, 23)
+    assert bt.reference_day("2026-11-22", None) == date(2026, 11, 22)
+    assert bt.reference_day("pilot", None) is None
 
 
 def test_rating_stratum_matches_app_store_thresholds():
