@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="190" viewBox="0 0 960 190" role="img"><style>
+    text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}
+    .t{fill:#f0f3f6;font-size:20px;font-weight:650;}
+    .s{fill:#7d8590;font-size:13px;}
+    .l{fill:#f0f3f6;font-size:14px;font-weight:550;}
+    .m{fill:#b7bec8;font-size:12px;}
+    .v{fill:#f0f3f6;font-size:14px;font-weight:650;}
+    .p{fill:#7d8590;font-size:13px;}
+    .bar{transform-box:fill-box;transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes grow{from{transform:scaleX(0);}}
+    @media (prefers-reduced-motion:reduce){.bar{animation:none;}}
+    </style><rect x="0.5" y="0.5" width="959" height="189" rx="14" fill="#0d1117" stroke="#2a313c"/><text x="24" y="38" class="t">2,300 app pages, by why each was scraped</text><text x="24" y="62" class="s">In-app purchases, star histogram, featured / Editors' Choice, privacy labels, last ~25 versions</text><rect class="bar" style="animation-delay:0.0s" x="24" y="84" width="674.0695652173913" height="30" rx="6" fill="#3987e5"/><rect x="690.0695652173913" y="84" width="8" height="30" fill="#3987e5"/><rect class="bar" style="animation-delay:0.1s" x="700.0695652173913" y="84" width="116.56" height="30" rx="0" fill="#d95926"/><rect class="bar" style="animation-delay:0.2s" x="818.6295652173912" y="84" width="117.3704347826087" height="30" rx="6" fill="#199e70"/><rect x="818.6295652173912" y="84" width="8" height="30" fill="#199e70"/><rect x="24" y="138" width="12" height="12" rx="3" fill="#3987e5"/><text x="44" y="149" class="l">Random fill (sitemap)</text><text x="44" y="168" class="m">1,705 · 74 %</text><rect x="324" y="138" width="12" height="12" rx="3" fill="#d95926"/><text x="344" y="149" class="l">Chart winners</text><text x="344" y="168" class="m">299 · 13 %</text><rect x="624" y="138" width="12" height="12" rx="3" fill="#199e70"/><text x="644" y="149" class="l">Stratified (50 per stratum)</text><text x="644" y="168" class="m">296 · 13 %</text></svg>
