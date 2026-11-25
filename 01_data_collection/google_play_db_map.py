@@ -112,7 +112,23 @@ PLAY = {
     "permission_groups": ("Permission groups, separated by |.", "Grupos de permisos, separados por |.", "id"),
     "summary": ("Short description shown under the title.", "Descripción corta que sale bajo el título.", "texto"),
     "releaseNotes": ("Notes of the latest update (\"What's new\").", "Notas de la última actualización (\"Novedades\").", "texto"),
-    "written_review_count": ("Number of ratings with a written review.", "Nº de valoraciones con reseña escrita.", "num"),
+    "written_review_count": ("Number of ratings with a written review. The only rating count of Play that is per country: compare it with Apple's us count, not userRatingCount.",
+                             "Nº de valoraciones con reseña escrita. Es el único recuento de Play que es por país: compárese con el recuento us de Apple, no userRatingCount.", "num"),
+    "userRatingCount": ("Total number of ratings, all countries added up (proxy for reach, not downloads). Not comparable in level with Apple's userRatingCount, which counts one country.",
+                        "Nº total de valoraciones, sumando todos los países (proxy de alcance, no son descargas). No es comparable en nivel con el userRatingCount de Apple, que cuenta un solo país.", "num"),
+    "log_rating_count": ("log(1 + number of ratings): reach on a manageable scale. Built from the global userRatingCount.",
+                         "log(1 + nº de valoraciones): el alcance en escala manejable. Calculado con el userRatingCount global.", "num"),
+    "averageUserRating": ("Average rating (perceived quality). Play gives more weight to recent ratings, so it is not a plain average of all versions.",
+                          "Rating medio (calidad percibida). Play da más peso a las valoraciones recientes, así que no es una media simple de todas las versiones.", "num"),
+    "ratings_5": ("Number of 5-star ratings: the US star distribution scaled to the global total (the five add up to userRatingCount). Use only as shares.",
+                  "Nº de valoraciones de 5 estrellas: el reparto de estrellas de EE. UU. escalado al total mundial (las cinco suman userRatingCount). Usar solo como proporción.", "num"),
+    "share_1_star": ("Share of ratings that are 1 star (polarization), from the US star distribution.",
+                     "Parte de las valoraciones que son de 1 estrella (polarización), según el reparto de estrellas de EE. UU.", "num"),
+    "share_5_star": ("Share of ratings that are 5 stars, from the US star distribution.",
+                     "Parte de las valoraciones que son de 5 estrellas, según el reparto de estrellas de EE. UU.", "num"),
+    "country": ("Store the page was downloaded from (always us). Some variables are still global: see the tag of each one.",
+                "Tienda de la que se descargó la página (siempre us). Algunas variables son globales igualmente: ver la etiqueta de cada una.", "cat"),
+    "rating": ("Review stars (reviews shown in the US store).", "Estrellas de la reseña (reseñas que muestra la tienda de EE. UU.).", None),
     "installs_exact": ("Exact number of installs (Play only; Apple does not publish downloads).", "Nº exacto de instalaciones (solo Play; Apple no publica descargas).", "num"),
     "installs_label": ("Install bucket shown on the page.", "Tramo de instalaciones que enseña la página.", "cat"),
     "log_installs": ("log(1 + installs): reach on a manageable scale.", "log(1 + instalaciones): alcance en una escala manejable.", "num"),
@@ -157,6 +173,25 @@ PLAY = {
     "times_seen": ("How many of our app pages link to it (rough in-degree).", "Cuántas de nuestras páginas enlazan a ella (grado de entrada aproximado).", "num"),
     "in_sample": ("The linked app is also one of our matched apps.", "La app enlazada también es una de nuestras apps emparejadas.", "bool"),
 }
+for _i, (_en, _es) in {4: ("4-star", "4 estrellas"), 3: ("3-star", "3 estrellas"), 2: ("2-star", "2 estrellas"),
+                       1: ("1-star", "1 estrella")}.items():
+    PLAY[f"ratings_{_i}"] = tuple(t.replace("5-star", _en).replace("5 estrellas", _es) for t in PLAY["ratings_5"][:2]) + ("num",)
+
+# Scope of the country-sensitive variables: every page comes from the US store (gl=us), but Play shows some
+# values for all countries together. Checked on 5 apps (us / es / in) and on the final data (see DECISIONS.md).
+SCOPE = {
+    "us": ["averageUserRating", "written_review_count", "share_1_star", "share_5_star", "price", "currency", "is_free",
+           "iap_min_price", "iap_max_price", "in_app_range_text", "contentAdvisoryRating", "content_descriptors",
+           "chart_rank", "chart_name", "score_by_device", "n_similar_apps", "n_reviews_on_page", "rating", "content",
+           "thumbs_up", "has_dev_reply"],
+    "global": ["userRatingCount", "log_rating_count", "ratings_1", "ratings_2", "ratings_3", "ratings_4", "ratings_5",
+               "installs_exact", "installs_label", "log_installs", "contains_ads", "n_permission_groups",
+               "permission_groups"],
+}
+SCOPE_TAG = {"en": {"us": "<b>US store.</b> ", "global": "<b>Global (all countries).</b> "},
+             "es": {"us": "<b>Tienda de EE. UU.</b> ", "global": "<b>Global (todos los países).</b> "}}
+SCOPE_OF = {c: s for s, cols in SCOPE.items() for c in cols}
+
 TEXT = {"description", "summary", "releaseNotes", "content", "sellerUrl", "data_shared_types", "data_collected_types"}
 
 
@@ -221,6 +256,8 @@ def build(lang, data):
                 d, k = theirs[c]
             else:
                 raise KeyError(f"no description for {name}.{c}")
+            if c in SCOPE_OF:
+                d = SCOPE_TAG[lang][SCOPE_OF[c]] + d
             k = k if k and k not in ("vacío", "vacio") else guess(c, df[c])
             if k in ("num", "cat") and (not pd.api.types.is_numeric_dtype(df[c]) or df[c].dtype == bool):
                 k = guess(c, df[c])
