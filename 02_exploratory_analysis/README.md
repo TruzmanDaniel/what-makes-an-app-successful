@@ -29,7 +29,8 @@ Saved in `data/` at the repo root (gitignored, like all collected data).
 | `cross_store_apps.csv` | 16,937 matched apps × 137 columns | One row per app with both stores side by side (`_apple` / `_google`) plus ready-made comparison columns |
 | `cross_store_long.csv` | 33,874 rows (app × store) × 34 columns | Only the shared concepts, same names, with a `store` column |
 
-Every rule, with the number of rows affected, is in the notebook (sections 3–4 and 6).
+Every rule, with the number of rows affected, is in the notebook (sections 3–4 and 6).  
+How the two cross-store tables differ: [Cross-store tables](#cross-store-tables).
 
 ### How to load them
 
@@ -72,7 +73,16 @@ The matched apps (16,937) with their data from both stores, built in section 6 o
 | `cross_store_apps` | **Wide:** one row per app, `x_apple` / `x_google` pairs | Comparing the same app across stores |
 | `cross_store_long` | **Long:** one row per app × store, column `store` | Pooled models with store interactions, side-by-side plots (`hue="store"`) |
 
+The long table adds **no new data**: it has only the shared concepts of the wide table (no store-only variables, no comparison columns), reshaped. The suffix becomes the value of `store`:
+
+| trackId | store | averageUserRating | price | genre_common |
+|---|---|---|---|---|
+| 123 | apple | 4.7 | 0 | Games |
+| 123 | google | 4.4 | 0 | Games |
+
+In the wide table the same app is one row: `averageUserRating_apple = 4.7`, `averageUserRating_google = 4.4`. The long shape is what plots and models that compare stores need: one value column plus `store`, e.g. `sns.boxplot(x="store", y="averageUserRating")`.
+
 - **Sample design only once**, taken from Apple and without suffix, so `fd.analysis_frames(cross)` works as for the per-store tables.
 - **Every other column has a suffix**, so its origin is always visible. `_es` columns and constants stay only in the per-store tables.
 - **Comparison columns already computed:** `genre_agree`, `age_agree`, `rating_diff`, `price_diff`, `free_agree`, `iap_agree`, and reach on a common scale (`reach_pct_apple` / `_google` / `_gap`: percentile within each store, because Apple-us and Play-global counts are not comparable in level) and `log_reach_ratio` (global vs US reach).
-- **Selection bias:** the matched apps are not a random subsample. The share found is similar in every frame (36–42 %), but found and not-found apps differ in reach: among the winners, the found ones have more ratings. `on_google_play` in the Apple table lets every analysis compare found vs not found.
+- **Selection bias:** matched apps are not a random subsample from Google Play catalog; compare found vs not found with `on_google_play` (Apple table).
