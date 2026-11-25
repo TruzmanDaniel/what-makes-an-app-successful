@@ -4,7 +4,7 @@
 César's page is used as the template, so both maps look and work the same. Variable descriptions reuse his
 wording for the columns both stores share; Play-only columns are described in PLAY below.
 
-    python 01_data_collection/GooglePlay/make_db_map.py
+    python 01_data_collection/google_play_db_map.py
 """
 import json
 import re
@@ -13,9 +13,8 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data" / "google_play"
-HERE = ROOT / "01_data_collection"
+HERE = Path(__file__).resolve().parent
+DATA = HERE.parent / "data" / "google_play"
 
 # ----------------------------------------------------------------------------- tables
 # name, group, (en, es) description, (en, es) grain, PK, FK
