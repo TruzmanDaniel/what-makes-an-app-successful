@@ -6,7 +6,7 @@
 
 | Folder / file | Content |
 |---|---|
-| [`AppStore/`](AppStore/) | Apple App Store. Main notebook: [`apple_app_store_exploration.ipynb`](AppStore/apple_app_store_exploration.ipynb). Its functions are in the same folder: `functions_api.py` (HTTP client, API, feeds, sitemaps, table builders) and `functions_page_scraper.py` (app pages) |
+| [`AppStore/`](AppStore/) | Apple App Store. Main notebook: [`apple_app_store_exploration.ipynb`](AppStore/apple_app_store_exploration.ipynb). [Visual summary of the collected data](AppStore/README.md). Functions in the same folder: `functions_api.py` (HTTP client, API, feeds, sitemaps, table builders) and `functions_page_scraper.py` (app pages) |
 | [`GooglePlay/`](GooglePlay/) | Google Play. Main script: [`google_play_collect.py`](GooglePlay/google_play_collect.py) (finds the App Store sample apps on Play, scrapes their US page and builds the tables). Its HTTP client and page reader are in the same folder: `functions_page_scraper.py` |
 | [`AppStore-DB-Map_en.html`](AppStore-DB-Map_en.html) · [`_es`](AppStore-DB-Map_es.html) | Interactive map of the App Store tables: relations, keys, every variable with its meaning and values. Open it in a browser |
 | [`GooglePlay-DB-Map_en.html`](GooglePlay-DB-Map_en.html) · [`_es`](GooglePlay-DB-Map_es.html) | The same map for the Google Play tables, rebuilt from the data with [`google_play_db_map.py`](google_play_db_map.py) |
