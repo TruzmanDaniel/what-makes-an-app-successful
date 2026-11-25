@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="150" viewBox="0 0 960 150" role="img"><style>
+    text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}
+    .t{fill:#f0f3f6;font-size:20px;font-weight:650;}
+    .s{fill:#7d8590;font-size:13px;}
+    .l{fill:#f0f3f6;font-size:14px;font-weight:550;}
+    .m{fill:#b7bec8;font-size:12px;}
+    .v{fill:#f0f3f6;font-size:14px;font-weight:650;}
+    .p{fill:#7d8590;font-size:13px;}
+    .bar{transform-box:fill-box;transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes grow{from{transform:scaleX(0);}}
+    @media (prefers-reduced-motion:reduce){.bar{animation:none;}}
+    </style><rect x="0.5" y="0.5" width="959" height="149" rx="14" fill="#0d1117" stroke="#2a313c"/><text x="24" y="34" class="s">Snapshot 22 Nov 2026 · storefronts us (reference) and es</text><rect x="24.0" y="52" width="216.0" height="74" rx="10" fill="#161b22" stroke="#2a313c"/><rect x="24.0" y="52" width="4" height="74" rx="2" fill="#3987e5"/><text x="44.0" y="90" style="fill:#f0f3f6;font-size:28px;font-weight:700">45,220</text><text x="44.0" y="112" class="m">apps in the database</text><rect x="256.0" y="52" width="216.0" height="74" rx="10" fill="#161b22" stroke="#2a313c"/><rect x="256.0" y="52" width="4" height="74" rx="2" fill="#199e70"/><text x="276.0" y="90" style="fill:#f0f3f6;font-size:28px;font-weight:700">36,567</text><text x="276.0" y="112" class="m">developers</text><rect x="488.0" y="52" width="216.0" height="74" rx="10" fill="#161b22" stroke="#2a313c"/><rect x="488.0" y="52" width="4" height="74" rx="2" fill="#d95926"/><text x="508.0" y="90" style="fill:#f0f3f6;font-size:28px;font-weight:700">2,300</text><text x="508.0" y="112" class="m">app pages scraped</text><rect x="720.0" y="52" width="216.0" height="74" rx="10" fill="#161b22" stroke="#2a313c"/><rect x="720.0" y="52" width="4" height="74" rx="2" fill="#9085e9"/><text x="740.0" y="90" style="fill:#f0f3f6;font-size:28px;font-weight:700">1.85 M</text><text x="740.0" y="112" class="m">apps in the catalogue (est.)</text></svg>
