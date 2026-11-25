@@ -1,0 +1,196 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mapa de datos Google Play</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: hub-and-spoke. Diagrama de relaciones arriba, luego tarjetas de tabla agrupadas por familia alrededor de trackId. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --fg:#1b2130; --muted:#5d6678; --line:#dde1e8;
+  --core:#2f6fdb; --sample:#b4541a; --content:#2b8a5e; --rank:#8a3fb8; --page:#c2337a; --derived:#1f7f8c; --meta:#6b7280;
+  --chip:#eef1f6;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151c; --surface:#1b2029; --fg:#e7eaf0; --muted:#9aa3b5; --line:#2c3341;
+  --core:#6d9cf0; --sample:#e2884f; --content:#52b98a; --rank:#b88ae0; --page:#e7709f; --derived:#4fb7c4; --meta:#9aa3b5;
+  --chip:#242a35; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151c; --surface:#1b2029; --fg:#e7eaf0; --muted:#9aa3b5; --line:#2c3341;
+  --core:#6d9cf0; --sample:#e2884f; --content:#52b98a; --rank:#b88ae0; --page:#e7709f; --derived:#4fb7c4; --meta:#9aa3b5;
+  --chip:#242a35; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-size:clamp(26px,4vw,36px);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--display);font-size:20px;margin:0;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:6px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.diagram{overflow-x:auto}
+.diagram svg{display:block;margin:0 auto;min-width:760px;max-width:100%;height:auto}
+.diagram text{font-family:var(--mono);font-size:12px;fill:var(--fg)}
+.diagram .lbl{font-family:var(--body);font-size:11px;fill:var(--muted)}
+.diagram .edge{stroke:var(--line);stroke-width:1.6;fill:none}
+.diagram .node rect{fill:var(--surface);stroke-width:1.6}
+.group{display:flex;flex-direction:column;gap:12px}
+.ghead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ghead p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-family:var(--mono);font-size:14.5px;font-weight:500;margin:0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rows{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.desc{margin:0;font-size:14px}
+.grain{font-size:12.5px;color:var(--muted)}
+.grain b{font-weight:500;color:var(--fg)}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.k{font-family:var(--mono);font-size:11.5px;padding:2px 7px;border-radius:5px;background:var(--chip);border:1px solid var(--line)}
+.k.pk{border-color:var(--c);color:var(--c);font-weight:500}
+.k.fk{border-style:dashed}
+details{font-size:12.5px}
+summary{cursor:pointer;color:var(--muted);user-select:none}
+summary:focus-visible{outline:2px solid var(--core);outline-offset:2px;border-radius:3px}
+.cols{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.7;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);margin:0 0 8px;text-align:center}
+.diagram .node{cursor:pointer}
+.diagram .node:hover rect,.diagram .node:focus-visible rect{stroke-width:3}
+.diagram .node:focus{outline:none}
+.diagram .node.sel rect{fill:var(--c);stroke-width:0}
+.diagram .node.sel text{fill:var(--surface);font-weight:600}
+#detail{border-top:3px solid var(--c);scroll-margin-top:16px;display:flex;flex-direction:column;gap:12px}
+#detail h2{font-family:var(--mono);font-weight:500;color:var(--c)}
+.dhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dhead p{margin:0;font-size:14px;color:var(--muted);max-width:75ch}
+.filter{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);min-width:0;width:220px;max-width:100%}
+.filter:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:6px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.v{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+td.r{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:200px}
+.t{font-family:var(--mono);font-size:10.5px;padding:1px 6px;border-radius:4px;border:1px solid var(--line);white-space:nowrap;color:var(--muted)}
+.t.num{color:var(--core);border-color:var(--core)}.t.cat{color:var(--rank);border-color:var(--rank)}.t.bool{color:var(--content);border-color:var(--content)}.t.fecha{color:var(--sample);border-color:var(--sample)}
+.open{font:inherit;font-size:12.5px;align-self:flex-start;background:none;border:1px solid var(--c);color:var(--c);border-radius:5px;padding:3px 10px;cursor:pointer}
+.open:hover{background:var(--chip)}
+.open:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Base de datos Google Play</h1>
+    <p class="lead">Las 9 tablas que genera <code>GooglePlay/google_play_collect.py</code>: la parte de Google Play de las 45.220 apps de la muestra del App Store, todas descargadas de la tienda de <b>EE. UU.</b> (16.937 encontradas en Play). Se unen con las tablas del App Store por <b>trackId</b>; <b>package_name</b> es el ID en Play. Las cifras de filas son las de la recogida final (23–25 nov 2026).</p>
+  </header>
+
+  <div class="legend" id="legend"></div>
+
+  <section class="panel diagram" aria-label="Diagrama de relaciones">
+    <p class="hint">Pulsa una tabla para ver sus variables.</p>
+    <svg viewBox="0 0 980 470" role="img" aria-labelledby="dt">
+      <title id="dt">Relaciones entre tablas alrededor de gp_apps_metadata</title>
+      <g id="edges"></g><g id="nodes"></g>
+    </svg>
+  </section>
+
+  <section class="panel" id="detail" aria-live="polite">
+    <div class="dhead"><div><h2 id="dname"></h2><p id="ddesc"></p></div>
+      <input class="filter" id="dfilter" type="search" placeholder="Filtrar variables…" aria-label="Filtrar variables"></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Variable</th><th>Qué significa</th><th>Tipo</th><th>Valores / rango (ejemplo)</th></tr></thead>
+      <tbody id="dbody"></tbody></table></div>
+  </section>
+
+  <div id="groups" style="display:flex;flex-direction:column;gap:30px"></div>
+
+  <p class="note">PK = clave de la tabla · FK punteada = enlaza con otra tabla. Las relaciones 1:N (reseñas, apps similares…) van en tablas aparte para no duplicar filas. Columnas como en el App Store; las que solo existen en Play se añaden con nombre propio.</p>
+</div>
+
+<script>
+const G={"core": {"name": "Núcleo de la app", "c": "--core", "p": "Una fila por app encontrada en Play: quién es y cómo le va en la tienda de EE. UU."}, "sample": {"name": "Emparejamiento con el App Store", "c": "--sample", "p": "Qué app de Play corresponde a cada app del App Store, y cómo lo sabemos."}, "content": {"name": "Texto de la ficha", "c": "--content", "p": "Texto largo, separado."}, "rank": {"name": "Reseñas", "c": "--rank", "p": "Opiniones que enseña la página."}, "page": {"name": "Rasgos de la página", "c": "--page", "p": "Señales que solo enseña la página de Play."}, "derived": {"name": "Grafo de apps", "c": "--derived", "p": "Enlaces entre apps (Apps similares, Más de) y las apps enlazadas."}};
+const T=[
+ ["gp_apps_metadata", "core", 16937, "Ficha básica de cada app encontrada en Play: nombre, developer, categoría, edad recomendada, fecha de lanzamiento, requisitos de Android, permisos.", "1 fila por app encontrada en Play", ["trackId"], ["package_name"], "trackId, package_name, trackName, artistId, artistName, sellerName, developer_country, sellerUrl, primaryGenreId, primaryGenreName, contentAdvisoryRating, content_descriptors, release_date, min_android, target_sdk, n_screenshots, has_video, description_length, release_notes_length, title_length, n_permission_groups, permission_groups, snapshot_date, collected_at"],
+ ["gp_storefront_metrics", "core", 16937, "Métricas de éxito en la tienda de EE. UU.: rating, nº de valoraciones, instalaciones exactas, precio, versión, antigüedad, días desde la última actualización, rating por dispositivo.", "1 fila por app (country = us)", ["trackId", "country", "snapshot_date"], ["trackId"], "trackId, package_name, country, snapshot_date, collected_at, averageUserRating, userRatingCount, written_review_count, installs_exact, installs_label, log_installs, price, currency, is_free, version, currentVersionReleaseDate, app_age_days, days_since_update, log_rating_count, chart_rank, chart_name, score_by_device, available"],
+ ["gp_app_match", "sample", 45220, "Todas las apps del App Store de la muestra y su app de Play, si se encontró: cómo se emparejó, quién la buscó y por qué se descartó un candidato.", "1 fila por app del App Store (encontrada o no)", ["trackId"], ["package_name"], "trackId, bundleId, apple_trackName, apple_artistName, package_name, play_trackName, play_artistName, match_method, match_score, best_candidate, rejected, rejected_method, searched_by, rohan_verified, priority_group, found_on_play, n_requests, snapshot_date, collected_at"],
+ ["gp_apps_text", "content", 16937, "Descripción completa, descripción corta y notas de la última actualización (texto largo para NLP).", "1 fila por app", ["trackId"], ["trackId"], "trackId, package_name, description, summary, releaseNotes, snapshot_date"],
+ ["gp_reviews", "rank", 161035, "Las ~20 reseñas \"más relevantes\" de la página: estrellas, texto, likes, versión y respuesta del developer. Sin nombres de usuario; el ID va cifrado.", "1 fila por reseña", ["review_id_hash"], ["trackId"], "trackId, package_name, country, position, review_id_hash, rating, content, updated, thumbs_up, app_version, has_dev_reply, reply_date, snapshot_date, collected_at"],
+ ["gp_page_features", "page", 16937, "Lo que solo enseña la página: anuncios, compras dentro de la app y su rango de precios, histograma de estrellas, seguridad de datos, eventos, vídeo, tamaño de cada sección.", "1 fila por app", ["trackId", "country"], ["trackId"], "trackId, package_name, country, snapshot_date, collected_at, has_in_app_purchases, contains_ads, ratings_5, ratings_4, ratings_3, ratings_2, ratings_1, share_1_star, share_5_star, data_shared, data_collected, data_encrypted, data_deletable, data_shared_types, data_collected_types, n_app_events, has_video, iap_min_price, iap_max_price, n_similar_apps, n_more_by_developer, n_reviews_on_page"],
+ ["gp_similar_apps", "derived", 45940, "\"Apps similares\": qué apps recomienda Play junto a cada una. Aristas del grafo.", "1 fila por arista app → similar", ["package_name", "target_package"], ["trackId", "target_trackId"], "trackId, package_name, target_package, target_trackId, position, target_in_sample, country, snapshot_date"],
+ ["gp_more_by_developer", "derived", 46975, "\"Más de\": otras apps del mismo developer que salen en la página. Aristas del grafo.", "1 fila por arista app → mismo developer", ["package_name", "target_package"], ["trackId", "target_trackId"], "trackId, package_name, target_package, target_trackId, position, target_in_sample, country, snapshot_date"],
+ ["gp_app_cards", "derived", 37358, "Datos básicos de todas las apps que salen en esas secciones, la mayoría fuera de la muestra: los nodos del grafo, leídos de la tarjeta pequeña.", "1 fila por app enlazada", ["package_name"], ["target_trackId"], "package_name, trackName, artistName, averageUserRating, primaryGenreName, installs_label, price, currency, contentAdvisoryRating, in_app_range_text, seen_on, times_seen, snapshot_date, in_sample, target_trackId"]
+];
+const fmt=n=>n.toLocaleString("es-ES");
+const legend=document.getElementById("legend");
+for(const k in G){legend.insertAdjacentHTML("beforeend",`<span><i class="dot" style="background:var(${G[k].c})"></i>${G[k].name}</span>`)}
+const box=document.getElementById("groups");
+for(const k in G){
+  const items=T.filter(t=>t[1]===k);
+  const cards=items.map(([n,g,r,d,grain,pk,fk,cols])=>{
+    const fks=fk.filter(f=>!pk.includes(f)||n==="gp_apps_metadata"?!pk.includes(f):false);
+    const chips=pk.map(c=>`<span class="k pk">${c}</span>`).join("")+fk.filter(f=>!pk.includes(f)).map(c=>`<span class="k fk">${c}</span>`).join("");
+    const nc=cols.split(", ").length;
+    return `<article class="card" style="--c:var(${G[g].c})">
+      <h3>${n}<span class="rows">${fmt(r)} filas</span></h3>
+      <p class="desc">${d}</p>
+      <div class="grain"><b>Grano:</b> ${grain}</div>
+      <div class="keys">${chips}</div>
+      <button class="open" type="button" data-t="${n}">Ver las ${nc} variables</button>
+    </article>`}).join("");
+  box.insertAdjacentHTML("beforeend",`<section class="group"><div class="ghead"><h2 style="color:var(${G[k].c})">${G[k].name}</h2><p>${G[k].p}</p></div><div class="grid">${cards}</div></section>`);
+}
+// Diagram: hub apps_metadata at centre
+const N={"gp_apps_metadata": [470, 235, "core"], "gp_storefront_metrics": [470, 60, "core"], "gp_page_features": [470, 410, "page"], "gp_app_match": [150, 235, "sample"], "gp_apps_text": [270, 120, "content"], "gp_reviews": [270, 350, "rank"], "gp_similar_apps": [750, 120, "derived"], "gp_more_by_developer": [750, 350, "derived"], "gp_app_cards": [880, 235, "derived"]};
+const E=[["gp_app_match", "gp_apps_metadata", "Apple ↔ Play"], ["gp_apps_metadata", "gp_storefront_metrics", "métricas"], ["gp_apps_metadata", "gp_page_features", "página"], ["gp_apps_metadata", "gp_apps_text"], ["gp_apps_metadata", "gp_reviews"], ["gp_apps_metadata", "gp_similar_apps", "similares"], ["gp_apps_metadata", "gp_more_by_developer", "más de"], ["gp_similar_apps", "gp_app_cards"], ["gp_more_by_developer", "gp_app_cards", "destino"]];
+const W=n=>n.length*7.3+22, H=28, ns="http://www.w3.org/2000/svg";
+const eg=document.getElementById("edges"), ng=document.getElementById("nodes");
+for(const [a,b,l] of E){
+  const [x1,y1]=N[a],[x2,y2]=N[b];
+  const p=document.createElementNS(ns,"path");
+  const mx=(x1+x2)/2;
+  p.setAttribute("d",`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+  p.setAttribute("class","edge"); eg.appendChild(p);
+  if(l){const t=document.createElementNS(ns,"text");t.setAttribute("x",mx+(x1===x2?6:0));t.setAttribute("y",(y1+y2)/2-5);t.setAttribute("class","lbl");t.setAttribute("text-anchor",x1===x2?"start":"middle");t.textContent=l;eg.appendChild(t)}
+}
+for(const n in N){
+  const [x,y,g]=N[n], w=W(n), hub=n==="gp_apps_metadata";
+  const gr=document.createElementNS(ns,"g"); gr.setAttribute("class","node");
+  const r=document.createElementNS(ns,"rect");
+  r.setAttribute("x",x-w/2);r.setAttribute("y",y-H/2);r.setAttribute("width",w);r.setAttribute("height",H);r.setAttribute("rx",6);
+  r.style.stroke=`var(${G[g].c})`; if(hub){r.style.fill=`var(${G[g].c})`;r.style.strokeWidth=0}
+  const t=document.createElementNS(ns,"text"); t.setAttribute("x",x);t.setAttribute("y",y+4);t.setAttribute("text-anchor","middle");t.textContent=n;
+  if(hub){t.style.fill="var(--surface)";t.style.fontWeight=600}
+  gr.style.setProperty("--c",`var(${G[g].c})`); gr.dataset.t=n;
+  gr.setAttribute("tabindex","0"); gr.setAttribute("role","button"); gr.setAttribute("aria-label","Ver variables de "+n);
+  gr.append(r,t); ng.appendChild(gr);
+}
+// Detail panel
+const COLS={"gp_apps_metadata": [["trackId", "ID de la app en el App Store (clave de unión con las tablas del App Store).", "id", "16.937 valores distintos"], ["package_name", "Nombre del paquete: el ID de la app en Google Play.", "id", "16.937 valores distintos"], ["trackName", "Nombre de la app.", "id", "16.914 valores distintos"], ["artistId", "ID del developer en Play.", "id", "13.302 valores distintos"], ["artistName", "Nombre del developer.", "id", "13.302 valores distintos"], ["sellerName", "Nombre del vendedor que muestra la tienda.", "id", "13.166 valores distintos"], ["developer_country", "País del developer, sacado de la dirección de la página.", "cat", "828 valores, p. ej.: United States · United Kingdom · Spain · Germany"], ["sellerUrl", "Web del developer.", "texto", "texto libre"], ["primaryGenreId", "Código de la categoría de Play.", "cat", "49 valores, p. ej.: EDUCATION · BUSINESS · HEALTH_AND_FITNESS · FINANCE"], ["primaryGenreName", "Categoría de Play (lista distinta de los géneros de Apple).", "cat", "48 valores, p. ej.: Education · Business · Health & Fitness · Finance"], ["contentAdvisoryRating", "Edad recomendada en la tienda de EE. UU. (escala ESRB, no la 4+ / 9+… de Apple).", "cat", "Everyone (14.335) · Teen (1.660) · Mature 17+ (466) · Everyone 10+ (461) · Adults only 18+ (15)"], ["content_descriptors", "Notas extra de la edad recomendada (p. ej. Users Interact, In-Game Purchases).", "cat", "40 valores, p. ej.: Users Interact · In-App Purchases · In-Game Purchases · Users Interact, In-App Purchases"], ["release_date", "Fecha de lanzamiento original.", "fecha", "2010-02-01 → 2026-11-24"], ["min_android", "Versión mínima de Android.", "cat", "24 valores, p. ej.: 7 · 8 · 6 · 9"], ["target_sdk", "Nivel de API de Android para el que está hecha.", "num", "4 → 37  (mediana 36)"], ["n_screenshots", "Nº de capturas de pantalla.", "num", "2 → 52  (mediana 8)"], ["has_video", "La ficha tiene vídeo promocional.", "bool", "False (14.062) · True (2.875)"], ["description_length", "Nº de caracteres de la descripción.", "num", "5 → 4.152  (mediana 1.252)"], ["release_notes_length", "Nº de caracteres de las notas de la versión.", "num", "1 → 549  (mediana 90)"], ["title_length", "Nº de caracteres del nombre.", "num", "1 → 30  (mediana 19)"], ["n_permission_groups", "Nº de grupos de permisos que pide la app.", "num", "0 → 14  (mediana 3)"], ["permission_groups", "Grupos de permisos, separados por |.", "id", "535 valores distintos"], ["snapshot_date", "Día de la recogida.", "fecha", "2026-11-23 → 2026-11-25"], ["collected_at", "Momento exacto en que se descargó el dato.", "fecha", "2026-11-23 → 2026-11-25"]], "gp_storefront_metrics": [["trackId", "ID de la app en el App Store (clave de unión con las tablas del App Store).", "id", "16.937 valores distintos"], ["package_name", "Nombre del paquete: el ID de la app en Google Play.", "id", "16.937 valores distintos"], ["country", "Tienda (país) del dato.", "cat", "us (16.937)"], ["snapshot_date", "Día de la recogida.", "fecha", "2026-11-23 → 2026-11-25"], ["collected_at", "Momento exacto en que se descargó el dato.", "fecha", "2026-11-23 → 2026-11-25"], ["averageUserRating", "Rating medio de todas las versiones (calidad percibida).", "num", "1 → 5  (mediana 4,42)"], ["userRatingCount", "Nº total de valoraciones (proxy de alcance, no son descargas).", "num", "5 → 188.025.455  (mediana 9.822)"], ["written_review_count", "Nº de valoraciones con reseña escrita.", "num", "0 → 4.534.247  (mediana 324)"], ["installs_exact", "Nº exacto de instalaciones (solo Play; Apple no publica descargas).", "num", "0 → 24.012.066.172  (mediana 9.371)"], ["installs_label", "Tramo de instalaciones que enseña la página.", "cat", "22 valores, p. ej.: 100+ · 1,000+ · 10,000+ · 1,000,000+"], ["log_installs", "log(1 + instalaciones): alcance en una escala manejable.", "num", "0 → 23,9  (mediana 9,15)"], ["price", "Precio en USD.", "num", "0 → 129,99  (mediana 0)"], ["currency", "Moneda del precio.", "cat", "USD (16.932)"], ["is_free", "La app es gratis (precio 0).", "bool", "True (16.730) · False (207)"], ["version", "Versión actual.", "cat", "5.830 valores, p. ej.: 1.0 · 1.1 · 1.0.1 · 1.2"], ["currentVersionReleaseDate", "Fecha de la versión actual.", "fecha", "2014-09-19 → 2026-11-25"], ["app_age_days", "Días desde el lanzamiento hasta la recogida.", "num", "0 → 6.141  (mediana 1.487)"], ["days_since_update", "Días desde la última actualización.", "num", "0 → 4.450  (mediana 38)"], ["log_rating_count", "log(1 + nº de valoraciones): el alcance en escala manejable.", "num", "1,79 → 19,05  (mediana 9,19)"], ["chart_rank", "Posición en un chart de Play, si la página la enseña.", "num", "1 → 10  (mediana 4)"], ["chart_name", "Qué chart (p. ej. top free social).", "cat", "105 valores, p. ej.: top grossing health & fitness · top grossing puzzle · top grossing strategy · top grossing casual"], ["score_by_device", "Rating por tipo de dispositivo (JSON, código → rating). 2 = móvil (igual que el rating principal); los demás códigos son otros dispositivos (tablet, Chromebook, reloj, TV, coche…), sin confirmar cuál es cuál.", "cat", "códigos: 2 (7.800) · 3 (7.018) · 5 (3.908) · 8 (746) · 6 (129) · 4 (79) · 7 (21) · 9 (10)"], ["available", "La página está en la tienda de EE. UU.", "bool", "True (16.937)"]], "gp_app_match": [["trackId", "ID de la app en el App Store (clave de unión con las tablas del App Store).", "id", "45.220 valores distintos"], ["bundleId", "Identificador interno del paquete de la app.", "id", "45.220 valores distintos"], ["apple_trackName", "Nombre de la app en el App Store.", "id", "45.208 valores distintos"], ["apple_artistName", "Nombre del developer en el App Store.", "id", "36.516 valores distintos"], ["package_name", "Nombre del paquete: el ID de la app en Google Play.", "id", "16.937 valores distintos"], ["play_trackName", "Nombre de la app en Play (vacío si no se encontró).", "id", "16.914 valores distintos"], ["play_artistName", "Nombre del developer en Play.", "id", "13.302 valores distintos"], ["match_method", "Cómo se encontró la app de Play; rohan_* = emparejamiento de Rohan, descargado de nuevo de la tienda de EE. UU.", "cat", "10 valores, p. ej.: not_found · rohan_bundle_id · bundleId · developer_title"], ["match_score", "Parecido del título entre las dos tiendas, 0–1.", "num", "0 → 1  (mediana 1)"], ["best_candidate", "Paquete que se probó y se descartó.", "id", "575 valores distintos"], ["rejected", "Por qué se descartó ese paquete.", "cat", "rohan_unverified (191) · not_in_us_store (17) · package_already_matched (8) · manual_check (7)"], ["rejected_method", "Método del emparejamiento descartado.", "cat", "seller_url (10) · developer_title (4) · package_variant (1)"], ["searched_by", "Quién emparejó la app: sergio (nuestra búsqueda) o rohan (su cruce).", "cat", "rohan (36.615) · sergio (8.605)"], ["rohan_verified", "Comprobación de Rohan de su emparejamiento.", "bool", "True (12.664) · False (335)"], ["priority_group", "Grupo de la muestra del App Store.", "cat", "random_screen (23.081) · other (17.282) · charts (2.553) · page_sample (2.300) · random_stratified (4)"], ["found_on_play", "La app tiene página en Play (si es False, no está en las demás tablas).", "bool", "False (28.283) · True (16.937)"], ["n_requests", "Peticiones a Play para emparejar la app.", "num", "0 → 7  (mediana 0)"], ["snapshot_date", "Día de la recogida.", "fecha", "2026-11-23 → 2026-11-25"], ["collected_at", "Momento exacto en que se descargó el dato.", "fecha", "2026-11-23 → 2026-11-25"]], "gp_apps_text": [["trackId", "ID de la app en el App Store (clave de unión con las tablas del App Store).", "id", "16.937 valores distintos"], ["package_name", "Nombre del paquete: el ID de la app en Google Play.", "id", "16.937 valores distintos"], ["description", "Descripción completa de la app.", "texto", "texto libre"], ["summary", "Descripción corta que sale bajo el título.", "texto", "texto libre"], ["releaseNotes", "Notas de la última actualización (\"Novedades\").", "texto", "texto libre"], ["snapshot_date", "Día de la recogida.", "fecha", "2026-11-23 → 2026-11-25"]], "gp_reviews": [["trackId", "ID de la app en el App Store (clave de unión con las tablas del App Store).", "id", "10.966 valores distintos"], ["package_name", "Nombre del paquete: el ID de la app en Google Play.", "id", "10.966 valores distintos"], ["country", "Tienda (país) del dato.", "cat", "us (161.035)"], ["position", "Orden dentro de la lista o de los resultados.", "num", "1 → 20  (mediana 10)"], ["review_id_hash", "ID de la reseña cifrado (hash); el autor no se guarda.", "id", "161.035 valores distintos"], ["rating", "Estrellas de la reseña.", "cat", "1 (56.336) · 5 (52.541) · 2 (17.801) · 3 (17.383) · 4 (16.974)"], ["content", "Texto de la reseña.", "texto", "texto libre"], ["updated", "Fecha de la reseña.", "fecha", "2011-08-10 → 2026-11-24"], ["thumbs_up", "Nº de personas a las que les sirvió la reseña.", "num", "0 → 413.732  (mediana 2)"], ["app_version", "Versión de la app a la que se refiere.", "cat", "24.351 valores, p. ej.: 1.1 · 1.0 · 1.2 · 1.3"], ["has_dev_reply", "El developer respondió a la reseña.", "bool", "False (105.989) · True (55.046)"], ["reply_date", "Fecha de la respuesta del developer.", "fecha", "2013-05-06 → 2026-11-25"], ["snapshot_date", "Día de la recogida.", "fecha", "2026-11-24 → 2026-11-25"], ["collected_at", "Momento exacto en que se descargó el dato.", "fecha", "2026-11-24 → 2026-11-25"]], "gp_page_features": [["trackId", "ID de la app en el App Store (clave de unión con las tablas del App Store).", "id", "16.937 valores distintos"], ["package_name", "Nombre del paquete: el ID de la app en Google Play.", "id", "16.937 valores distintos"], ["country", "Tienda (país) del dato.", "cat", "us (16.937)"], ["snapshot_date", "Día de la recogida.", "fecha", "2026-11-23 → 2026-11-25"], ["collected_at", "Momento exacto en que se descargó el dato.", "fecha", "2026-11-23 → 2026-11-25"], ["has_in_app_purchases", "Vende compras dentro de la app.", "bool", "False (10.674) · True (6.263)"], ["contains_ads", "La página dice \"Contiene anuncios\" (solo Play).", "bool", "False (12.362) · True (4.575)"], ["ratings_5", "Nº de valoraciones de 5 estrellas.", "num", "0 → 151.052.078  (mediana 6.794,5)"], ["ratings_4", "Nº de valoraciones de 4 estrellas.", "num", "0 → 15.995.382  (mediana 827)"], ["ratings_3", "Nº de valoraciones de 3 estrellas.", "num", "0 → 8.714.692  (mediana 315)"], ["ratings_2", "Nº de valoraciones de 2 estrellas.", "num", "0 → 8.031.727  (mediana 167)"], ["ratings_1", "Nº de valoraciones de 1 estrella.", "num", "0 → 37.635.555  (mediana 699)"], ["share_1_star", "Parte de las valoraciones que son de 1 estrella (polarización).", "num", "0 → 1  (mediana 0,07)"], ["share_5_star", "Parte de las valoraciones que son de 5 estrellas.", "num", "0 → 1  (mediana 0,74)"], ["data_shared", "Seguridad de datos: comparte datos con terceros.", "bool", "False (9.951) · True (6.986)"], ["data_collected", "Seguridad de datos: recoge datos.", "bool", "True (12.417) · False (4.520)"], ["data_encrypted", "Seguridad de datos: los datos van cifrados.", "bool", "True (12.928) · False (4.009)"], ["data_deletable", "Seguridad de datos: el usuario puede pedir que se borren.", "bool", "True (13.834) · False (3.103)"], ["data_shared_types", "Tipos de datos compartidos, tal como salen.", "texto", "texto libre"], ["data_collected_types", "Tipos de datos recogidos, tal como salen.", "texto", "texto libre"], ["n_app_events", "Eventos en vivo dentro de la app que muestra la ficha.", "cat", "0 (16.054) · 1 (883)"], ["has_video", "La ficha tiene vídeo promocional.", "bool", "False (14.062) · True (2.875)"], ["iap_min_price", "Precio de la compra in-app más barata.", "num", "0,01 → 249,99  (mediana 1,99)"], ["iap_max_price", "Precio de la compra in-app más cara.", "num", "0,49 → 10.000  (mediana 59,99)"], ["n_similar_apps", "Nº de apps en \"Apps similares\".", "cat", "0 (8.553) · 6 (6.465) · 3 (912) · 4 (621) · 5 (386)"], ["n_more_by_developer", "Nº de apps en \"Más de\".", "cat", "0 (7.743) · 6 (6.357) · 3 (871) · 4 (630) · 5 (504) · 1 (484) · 2 (348)"], ["n_reviews_on_page", "Nº de reseñas en la página.", "num", "0 → 20  (mediana 5)"]], "gp_similar_apps": [["trackId", "ID de la app en el App Store (clave de unión con las tablas del App Store).", "id", "8.384 valores distintos"], ["package_name", "Nombre del paquete: el ID de la app en Google Play.", "id", "8.384 valores distintos"], ["target_package", "App enlazada (destino de la arista).", "id", "10.519 valores distintos"], ["target_trackId", "ID en el App Store de la app enlazada, si está en la muestra.", "id", "1.791 valores distintos"], ["position", "Orden dentro de la lista o de los resultados.", "num", "1 → 6  (mediana 3)"], ["target_in_sample", "La app enlazada también está en la muestra.", "bool", "False (38.202) · True (7.738)"], ["country", "Tienda (país) del dato.", "cat", "us (45.940)"], ["snapshot_date", "Día de la recogida.", "fecha", "2026-11-23 → 2026-11-25"]], "gp_more_by_developer": [["trackId", "ID de la app en el App Store (clave de unión con las tablas del App Store).", "id", "9.194 valores distintos"], ["package_name", "Nombre del paquete: el ID de la app en Google Play.", "id", "9.194 valores distintos"], ["target_package", "App enlazada (destino de la arista).", "id", "28.396 valores distintos"], ["target_trackId", "ID en el App Store de la app enlazada, si está en la muestra.", "id", "1.988 valores distintos"], ["position", "Orden dentro de la lista o de los resultados.", "num", "1 → 6  (mediana 3)"], ["target_in_sample", "La app enlazada también está en la muestra.", "bool", "False (39.580) · True (7.395)"], ["country", "Tienda (país) del dato.", "cat", "us (46.975)"], ["snapshot_date", "Día de la recogida.", "fecha", "2026-11-23 → 2026-11-25"]], "gp_app_cards": [["package_name", "Nombre del paquete: el ID de la app en Google Play.", "id", "37.358 valores distintos"], ["trackName", "Nombre de la app.", "id", "37.214 valores distintos"], ["artistName", "Nombre del developer.", "id", "11.703 valores distintos"], ["averageUserRating", "Rating medio de todas las versiones (calidad percibida).", "num", "1 → 5  (mediana 4,39)"], ["primaryGenreName", "Categoría de Play (lista distinta de los géneros de Apple).", "cat", "48 valores, p. ej.: Education · Business · Puzzle · Health & Fitness"], ["installs_label", "Tramo de instalaciones que enseña la página.", "cat", "22 valores, p. ej.: 100+ · 1,000,000+ · 100,000+ · 1,000+"], ["price", "Precio en USD.", "num", "0 → 999,99  (mediana 0)"], ["currency", "Moneda del precio.", "cat", "USD (37.344)"], ["contentAdvisoryRating", "Edad recomendada en la tienda de EE. UU. (escala ESRB, no la 4+ / 9+… de Apple).", "cat", "Everyone (31.589) · Teen (3.595) · Everyone 10+ (1.457) · Mature 17+ (700) · Adults only 18+ (17)"], ["in_app_range_text", "Rango de precios dentro de la app, tal como sale en la tarjeta.", "cat", "2.631 valores, p. ej.: $0.99 - $99.99 per item · $1.99 - $99.99 per item · $0.99 - $49.99 per item · $4.99 per item"], ["seen_on", "Primera página de app en la que salió.", "id", "8.892 valores distintos"], ["times_seen", "Cuántas de nuestras páginas enlazan a ella (grado de entrada aproximado).", "num", "1 → 146  (mediana 1)"], ["snapshot_date", "Día de la recogida.", "fecha", "2026-11-24 → 2026-11-25"], ["in_sample", "La app enlazada también es una de nuestras apps emparejadas.", "bool", "False (34.187) · True (3.171)"], ["target_trackId", "ID en el App Store de la app enlazada, si está en la muestra.", "id", "3.171 valores distintos"]]};
+const TYPE={num:"numérica",cat:"categórica",bool:"sí/no",fecha:"fecha",texto:"texto",id:"identificador",vacio:"vacía","vacío":"vacía"};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const det=document.getElementById("detail"), dbody=document.getElementById("dbody"), dfilter=document.getElementById("dfilter");
+let cur=null;
+function rows(){
+  const q=dfilter.value.trim().toLowerCase();
+  dbody.innerHTML=(COLS[cur]||[]).filter(r=>!q||(r[0]+" "+r[1]).toLowerCase().includes(q)).map(([c,d,k,v])=>
+    `<tr><td class="v">${esc(c)}</td><td>${esc(d)}</td><td><span class="t ${k}">${TYPE[k]||k}</span></td><td class="r">${esc(v)}</td></tr>`).join("")
+    ||`<tr><td colspan="4" class="r">Ninguna variable coincide con el filtro.</td></tr>`;
+}
+function show(name,scroll){
+  const t=T.find(x=>x[0]===name); if(!t) return;
+  cur=name; const g=G[t[1]];
+  det.style.setProperty("--c",`var(${g.c})`);
+  document.getElementById("dname").textContent=`${name} · ${COLS[name].length} variables`;
+  document.getElementById("ddesc").textContent=`${t[3]} Grano: ${t[4]}. ${fmt(t[2])} filas.`;
+  dfilter.value=""; rows();
+  ng.querySelectorAll(".node").forEach(n=>n.classList.toggle("sel",n.dataset.t===name));
+  if(scroll) det.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+dfilter.addEventListener("input",rows);
+ng.addEventListener("click",e=>{const n=e.target.closest(".node"); if(n) show(n.dataset.t,true)});
+ng.addEventListener("keydown",e=>{const n=e.target.closest(".node"); if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(n.dataset.t,true)}});
+box.addEventListener("click",e=>{const b=e.target.closest(".open"); if(b) show(b.dataset.t,true)});
+show("gp_apps_metadata",false);
+</script>
+
+</body></html>
