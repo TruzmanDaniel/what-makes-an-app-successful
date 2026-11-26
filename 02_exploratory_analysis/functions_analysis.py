@@ -2,6 +2,7 @@
 
 Works on the clean tables of notebook 2.1 (`functions_data.load_clean`). Every statistic takes the frame
 weight (`weight_screen` for the catalogue), so numbers describe the store catalogue, not our sample.
+The combined "truly successful" label (`truly_successful`) reuses `02_graph_analysis/functions_graphs.py`.
 Findings are associations, not causes.
 """
 import numpy as np
@@ -191,6 +192,55 @@ def reach_per_year(df, count_col, age_col, min_years=0.25):
     return np.log1p(df[count_col].astype(float) / years)
 
 
+def _graph_functions():
+    """Import functions_graphs.py from 02_graph_analysis (the success label is defined there, by the graph team)."""
+    import sys
+    from pathlib import Path
+    folder = str(Path(__file__).resolve().parent.parent / "02_graph_analysis")
+    if folder not in sys.path:
+        sys.path.append(folder)
+    import functions_graphs as fg
+    return fg
+
+
+def truly_successful(df, store, frame_index, hist=None, min_ratings=1):
+    """Combined success label of the graph analysis (02_graph_analysis/README, "Measuring success").
+
+    Same formulas and parameters, reused from functions_graphs.py:
+      reach     log ratings (Apple, us) / log installs (Play), residual of age + age² + genre (fitted on random apps)
+      quality   reliable rating = Bayesian average (m = 50, genre mean) − 1.645 · sigma / sqrt(n + m)
+      truly     top half of its genre in reach AND in quality; no ratings -> never truly successful;
+                apps younger than 180 days -> NaN
+    `df` must hold the raw rating (before `with_rating_rule`). Percentiles are computed on the rows of
+    `frame_index` (e.g. the catalogue frame). `min_ratings` > 1 gives quality only from that many ratings
+    (sensitivity check for a common threshold in both stores). Returns a DataFrame with reach_adj, quality,
+    reach_pct, quality_pct, quadrant and the three labels (truly, reach_only, geometric).
+    """
+    fg = _graph_functions()
+    age = "app_age_days_us" if store == "apple" else "app_age_days"
+    reach = "log_rating_count_us" if store == "apple" else "log_installs"
+    rand = df["in_random_screen"].fillna(False).astype(bool) & ~df["is_preorder"].fillna(False).astype(bool)
+    if store == "apple":
+        rand &= df["available_us"].fillna(False).astype(bool)
+    reach_adj, _ = fg.age_adjust(df[reach].astype(float), df[age].astype(float), df["genre_common"], rand)
+    n = df[RATING_COUNT[store]].astype(float).fillna(0)
+    R = df["averageUserRating_us"].astype(float)
+    rated = rand & n.gt(0)
+    C = df["genre_common"].map(R[rated].groupby(df.loc[rated, "genre_common"]).mean()).fillna(R[rated].mean())
+    hist = df if hist is None else hist
+    sd = fg.hist_sd(hist)
+    sigma = sd.fillna(sd[n >= 20].median())
+    quality, _ = fg.reliable_rating(R, n, C, m=50, sigma=sigma, z=1.645)
+    quality = quality.where(n >= min_ratings)
+    f = df.loc[frame_index]
+    out = pd.DataFrame({"reach_adj": reach_adj[frame_index], "quality": quality[frame_index]})
+    out["reach_pct"] = out["reach_adj"].groupby(f["genre_common"]).rank(pct=True)
+    out["quality_pct"] = out["quality"].groupby(f["genre_common"]).rank(pct=True)
+    out["quadrant"] = fg.quadrant(out["reach_pct"], out["quality_pct"])
+    labels = fg.success_labels(out["reach_adj"], out["quality"], f["genre_common"], f[age].astype(float))
+    return out.join(labels)
+
+
 # ---------------------------------------------------------------- 8. predictors
 def features(df, spec, dummies=True):
     """Model matrix from a predictor spec: log1p for `log`, 0/1 for `bool`, one-hot (or codes) for `cat`.
@@ -345,16 +395,55 @@ def wls_table(df, y, spec, w, ref_genre=None):
     return t.reindex(t["coef_per_sd"].abs().sort_values(ascending=False).index).round(3), fit
 
 
-def boosting_importance(df, y, spec, w, folds=5, seed=0, shap_rows=3000):
-    """Gradient boosting (weighted) with K-fold CV: out-of-fold R², grouped permutation importance and mean |SHAP|.
+def logit_table(df, y, spec, w):
+    """Weighted logistic regression of a 0/1 outcome on the standardised predictors (+ genre dummies), robust SE.
 
-    - Permutation: drop in weighted R² on the held-out fold when a predictor (all its genre dummies together)
+    `odds_ratio` is per 1 SD of a numeric predictor (or for having a yes/no trait, also standardised), holding the
+    others fixed: > 1 raises the odds of the outcome. Returns (table without the genre dummies, fitted model).
+    """
+    import statsmodels.api as sm
+    d = df[df[y].notna()]
+    X = fill_missing(features(d, spec))
+    genre = [c for c in X if c.startswith("genre_common=")]
+    if genre:
+        X = X.drop(columns=X[genre].sum().idxmax())
+    std_cols = [c for c in X if not c.startswith("genre_common=") and not c.endswith("_missing")]
+    ww = w[d.index].to_numpy(float)
+    ww = ww / ww.mean()
+    for c in std_cols:
+        m = np.average(X[c], weights=ww)
+        s = np.sqrt(np.average((X[c] - m) ** 2, weights=ww))
+        X[c] = (X[c] - m) / s if s > 0 else 0.0
+    X = X.loc[:, X.std() > 0]
+    fit = sm.GLM(d[y].astype(float), sm.add_constant(X), family=sm.families.Binomial(),
+                 var_weights=ww).fit(cov_type="HC1")
+    ci = fit.conf_int()
+    t = pd.DataFrame({"log_odds_per_sd": fit.params, "odds_ratio": np.exp(fit.params), "or_low": np.exp(ci[0]),
+                      "or_high": np.exp(ci[1]), "p": fit.pvalues}).drop(index="const")
+    t = t[[c in std_cols for c in t.index]]
+    t.index = [label(c) for c in t.index]
+    t["significant"] = t["p"] < 0.01
+    return t.reindex(t["log_odds_per_sd"].abs().sort_values(ascending=False).index).round(3), fit
+
+
+def wauc(y, p, w):
+    """Weighted ROC AUC: probability that a random positive app gets a higher score than a random negative one."""
+    from sklearn.metrics import roc_auc_score
+    return roc_auc_score(y, p, sample_weight=w)
+
+
+def boosting_importance(df, y, spec, w, folds=5, seed=0, shap_rows=3000, classify=False):
+    """Gradient boosting (weighted) with K-fold CV: out-of-fold score, grouped permutation importance and mean |SHAP|.
+
+    - Score: weighted R² (regression) or weighted AUC (`classify=True`, 0/1 outcome).
+    - Permutation: drop in the score on the held-out fold when a predictor (all its genre dummies together)
       is shuffled. Measures how much the model *needs* it.
-    - SHAP: average size of each predictor's contribution to the prediction (genre dummies summed).
+    - SHAP: average size of each predictor's contribution to the prediction (genre dummies summed; log-odds
+      when classifying).
     """
     import shap
-    from sklearn.ensemble import HistGradientBoostingRegressor
-    from sklearn.model_selection import KFold
+    from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+    from sklearn.model_selection import KFold, StratifiedKFold
     d = df[df[y].notna()]
     X = features(d, spec)
     yy, ww = d[y].astype(float).to_numpy(), w[d.index].to_numpy()
@@ -364,27 +453,45 @@ def boosting_importance(df, y, spec, w, folds=5, seed=0, shap_rows=3000):
     rng = np.random.default_rng(seed)
     oof = np.zeros(len(d))
     perm = {g: [] for g in groups}
+    params = dict(max_iter=300, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=40, l2_regularization=1.0,
+                  random_state=seed)
+    if classify:
+        yy = yy.astype(int)
+        splitter = StratifiedKFold(folds, shuffle=True, random_state=seed).split(X, yy)
+        make, score = (lambda: HistGradientBoostingClassifier(**params)), wauc
+        predict = lambda m, x: m.predict_proba(x)[:, 1]
+    else:
+        splitter = KFold(folds, shuffle=True, random_state=seed).split(X)
+        make, score = (lambda: HistGradientBoostingRegressor(**params)), wr2
+        predict = lambda m, x: m.predict(x)
     model = None
-    for tr, te in KFold(folds, shuffle=True, random_state=seed).split(X):
-        model = HistGradientBoostingRegressor(max_iter=300, learning_rate=0.05, max_leaf_nodes=31,
-                                              min_samples_leaf=40, l2_regularization=1.0, random_state=seed)
+    for tr, te in splitter:
+        model = make()
         model.fit(X.iloc[tr], yy[tr], sample_weight=ww[tr])
         Xte = X.iloc[te]
-        pred = model.predict(Xte)
+        pred = predict(model, Xte)
         oof[te] = pred
-        base = wr2(yy[te], pred, ww[te])
+        base = score(yy[te], pred, ww[te])
         for g, cols in groups.items():
             Xp = Xte.copy()
             Xp[cols] = Xte[cols].to_numpy()[rng.permutation(len(Xte))]
-            perm[g].append(base - wr2(yy[te], model.predict(Xp), ww[te]))
+            perm[g].append(base - score(yy[te], predict(model, Xp), ww[te]))
     idx = rng.choice(len(X), size=min(shap_rows, len(X)), replace=False)
     sv = shap.TreeExplainer(model).shap_values(X.iloc[idx])
+    if isinstance(sv, list):
+        sv = sv[-1]
+    sv = np.asarray(sv)
+    if sv.ndim == 3:
+        sv = sv[:, :, -1]
     sv = pd.DataFrame(np.abs(sv), columns=X.columns)
     shap_g = {g: sv[cols].sum(axis=1).mean() for g, cols in groups.items()}
-    t = pd.DataFrame({"permutation_dR2": {g: np.mean(v) for g, v in perm.items()}, "mean_abs_shap": shap_g})
+    key = "permutation_dAUC" if classify else "permutation_dR2"
+    t = pd.DataFrame({key: {g: np.mean(v) for g, v in perm.items()}, "mean_abs_shap": shap_g})
     t.index = [label(g) for g in t.index]
-    t = t.sort_values("permutation_dR2", ascending=False)
-    return t.round(4), {"cv_r2": wr2(yy, oof, ww), "n": len(d), "model": model, "X": X}
+    t = t.sort_values(key, ascending=False)
+    info = {"n": len(d), "model": model, "X": X}
+    info["cv_auc" if classify else "cv_r2"] = score(yy, oof, ww)
+    return t.round(4), info
 
 
 def consensus(tables):

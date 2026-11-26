@@ -8,7 +8,7 @@
 |---|---|
 | [`2.1_preprocessing_store_datasets.ipynb`](2.1_preprocessing_store_datasets.ipynb) | Outcomes vs predictors, preprocessing of each store, harmonised columns, analysis frames, cross-store tables |
 | [`functions_data.py`](functions_data.py) | Loading, cleaning, analysis frames and weighted statistics |
-| [`2.2_success_drivers.ipynb`](2.2_success_drivers.ipynb) | Sections 7–10 of the 2.1 roadmap: outcomes (what success is), predictors one by one, importance (weighted regression + boosting with permutation and SHAP), cross-store comparison and rating gap. See [Success drivers](#success-drivers-22) |
+| [`2.2_success_drivers.ipynb`](2.2_success_drivers.ipynb) | Sections 7–10 of the 2.1 roadmap: outcomes (what success is), predictors one by one, importance (weighted regression + boosting with permutation and SHAP), the combined "truly successful" label, cross-store comparison and rating gap. See [Success drivers](#success-drivers-22) |
 | [`functions_analysis.py`](functions_analysis.py) | Weighted correlations and quantiles, association tables, predictor sets, models and charts used by 2.2 |
 
 <p align="center"><img src="assets/tables.svg" alt="The relational database (App Store 19 tables, Google Play 9 tables, each with its own granularity) goes through the 2.1 notebook (clean, harmonise, join) into flat analysis tables in data/: per store, apple_apps_clean.csv (45,217 apps × 70 columns) and google_apps_clean.csv (16,937 matched apps × 85 columns); joined on trackId, cross_store_apps.csv (16,937 apps × 137, _apple/_google suffixes) and cross_store_long.csv (33,874 rows, one per app × store). Reviews, network, IAP items and version history stay as separate tables" width="100%"></p>
@@ -97,10 +97,12 @@ Runs on the clean tables of 2.1 in about 2 minutes. Needs `scikit-learn`, `stats
   - **Reach** is the main outcome: log ratings (us) on Apple and log installs on Play. Ratings are a valid proxy for installs (ρ 0.93 on Play).
   - **Average rating** (only with ≥ 10 ratings) measures quality. It is almost unrelated to reach.
   - **Winners** describe the top end of each store.
+  - **"Truly successful"** (the graph analysis label: top half of its genre in age-corrected reach **and** in reliable rating) is modelled as an extra outcome in 9.5, reusing `functions_graphs.py`. It covers 24 % of the App Store catalogue and 10 % on Play; with quality only from ≥ 10 ratings, 10.8 % and 9.7 %, so a common minimum makes the stores comparable.
 - **Drivers of reach:**
   - Most important: app age, genre (Games first), active maintenance (recent updates) and listing effort (size, description, screenshots).
   - On Play, also ads and in-app purchases.
   - Rating is barely predictable from these variables.
+  - The combined label is predicted well (AUC 0.74 Apple, 0.78 Play) and its drivers are close to those of reach. App age still leads because apps without ratings can never qualify.
 - **Across stores:** with the same apps, the drivers rank almost identically (ρ 0.98).
   - App age weighs more on Play.
   - Apple rates the same apps higher, by a median of 0.17★, in every genre.
