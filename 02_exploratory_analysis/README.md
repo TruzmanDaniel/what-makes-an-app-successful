@@ -17,7 +17,7 @@
 
 | Role | What it is | Examples |
 |---|---|---|
-| 🎯 **Outcome** | How success **shows**: a result we observe | see below |
+| 🎯 **Outcome** | How success **shows**: a result we observe | see below; also [Measuring success](../02_graph_analysis/README.md#measuring-success) (graphs): reach and quality combined into one label |
 | 🔧 **Predictor** | What the developer **chooses or does** | `price_us`, `genre_common`, `has_in_app_purchases`, `contains_ads` (Play), `days_since_update_us`, `n_languages`, `n_screenshots_iphone` |
 | **Design** | How the app was sampled | `weight_screen`, `in_*` flags, `page_sample` |
 | **Id** | Identifies the app | `trackId`, `bundleId`, `artistId` |
@@ -120,6 +120,14 @@ Runs on the clean tables of 2.1 in about 2 minutes. Needs `scikit-learn`, `stats
 
 - **Success:**
   - **Reach** is the main outcome of this study, but not the only one (see [Outcomes vs predictors](#outcomes-vs-predictors)): log ratings (us) on Apple and log installs on Play. Ratings are a valid proxy for installs (ρ 0.93 on Play).
+    <details><summary>⚖️ <b>Why reach holds as a measure of success</b></summary>
+
+    - **Standard in the literature:** demand-based studies measure success as downloads, market share or install bands (Garg & Telang 2013; Ghose & Han 2014; Kummer & Schulte 2019). It is also the only public demand signal in both stores.
+    - **Not a quality measure:** many installs do not mean the app is liked (Hyzy et al. 2024), so quality is a separate outcome (reliable rating).
+    - **"Huge but bad" apps are rare:** a low rating lowers demand (worse store ranking, fewer visitors install), so reach stops growing. In our data, apps with more ratings have *higher* average ratings and fewer 1★ in both stores. The few that exist are labelled *popular but poorly rated*, not truly successful.
+    - **Such an app still has commercial success** (users, likely revenue). What it lacks is satisfaction: a different dimension, kept apart.
+
+    </details>
   - **Average rating** (only with ≥ 10 ratings) measures quality. It is almost unrelated to reach.
   - **Winners** describe the top end of each store.
   - **"Truly successful"** (the graph analysis label: top half of its genre in age-corrected reach **and** in reliable rating) is modelled as an extra outcome in 9.5, reusing `functions_graphs.py`. About **1 in 10 catalogue apps** qualifies in both stores (10.8 % App Store, 9.7 % Play) when quality needs **≥ 10 ratings** in both.
