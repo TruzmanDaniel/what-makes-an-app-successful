@@ -1,6 +1,8 @@
 question,graph,answer
-Do successful apps share a profile?,"G1, G2","Yes: success 2-27 % by community (Apple), 4-22 % (Play); same communities in both (rho 0.84)"
+Do successful apps share a profile?,"G1, G2","Yes: success 7-45 % by community (Apple), 3-31 % (Play); same communities in both (rho 0.91)"
 Which profile?,"G1, G2, G4","Recently updated, more screenshots, in-app purchases, larger; not the genre"
 Does visibility in the store matter?,G3,PageRank vs age-adjusted installs rho 0.38
 Reach = quality?,"G3, G4","No: popularity homophily 0.8 / 0.58, rating 0.24 / 0.12 (Apple / Play)"
-Do the stores work alike?,G5,"Different neighbours (overlap 2.8 %), same winners (rho 0.75)"
+Do the stores work alike?,G5,"Different neighbours (overlap 5.5 % of comparable neighbours), same winners (rho 0.75)"
+Is reach the same as quality?,5.1,Related but different: reach vs reliable rating rho 0.21 (Play)
+What goes with a successful app recommending yours?,G6,"A–B · same developer (OR 5.85), B · installs (log) (OR 2.18), A–B · description similarity (OR 1.65)"

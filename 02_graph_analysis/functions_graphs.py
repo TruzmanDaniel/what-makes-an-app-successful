@@ -411,13 +411,14 @@ def export(fig, name):
 
 
 def circle_map(q, info, color, hover, title, colorbar="", label="label", keep_edges=0.3, edge_text=None,
-               colorscale="RdYlGn", highlight=None):
+               colorscale="RdYlGn", highlight=None, arrow_dir=None):
     """Readable graph of communities: nodes on a circle ordered by `color` (best at the top, clockwise),
     only the strongest `keep_edges` share of edges, edge width = weight, and hover on each edge
     (a dot at its middle) with `edge_text(a, b, weight)`.
 
     Use it instead of a force layout when nodes overlap: on a circle no node hides another and
-    every edge is visible."""
+    every edge is visible. arrow_dir(a, b, weight) may return (from, to) to draw an arrow on that edge
+    (e.g. when most recommendations go one way), or None for no arrow."""
     import plotly.graph_objects as go
     info = info.loc[[c for c in info.index if c in q]]
     order = info[color].sort_values(ascending=False).index
@@ -453,6 +454,9 @@ def circle_map(q, info, color, hover, title, colorbar="", label="label", keep_ed
     traces.append(go.Scatter(x=lx, y=ly, mode="text", text=info.loc[order, label], textposition=side, textfont={"size": 10},
                              hoverinfo="skip", showlegend=False))
     fig = go.Figure(traces)
+    if arrow_dir:
+        arrows = [arrow_dir(u, v, w) for u, v, w in edges]
+        add_arrows(fig, pos, [a for a in arrows if a], shorten=0.12, color="rgba(60,70,85,0.75)", width=1.6)
     fig.update_layout(title=title, template="plotly_white", height=720, hovermode="closest",
                       xaxis={"visible": False, "range": [-2.3, 2.3]},
                       yaxis={"visible": False, "range": [-1.35, 1.35]},
@@ -493,3 +497,96 @@ def show(fig, height=None):
 }})();
 </script>"""
     display(HTML(js))
+
+
+# ------------------------------------------------------------------ quality: reliable rating (S2)
+def hist_sd(hist, min_n=10):
+    """Standard deviation of the individual star ratings of each app, from its histogram.
+
+    hist: DataFrame with columns ratings_1 … ratings_5 (counts). NaN when the app has < min_n ratings."""
+    h = hist[[f"ratings_{i}" for i in range(1, 6)]].astype(float)
+    n = h.sum(axis=1)
+    stars = np.arange(1, 6)
+    mu = (h * stars).sum(axis=1) / n
+    var = (h * (stars - mu.to_numpy()[:, None]) ** 2).sum(axis=1) / n
+    return np.sqrt(var).where(n >= min_n)
+
+
+def reliable_rating(R, n, C, m=50, sigma=1.0, z=1.645):
+    """Rating you can trust: Bayesian average minus a penalty for having few ratings.
+
+        bayes    = (n*R + m*C) / (n + m)          pulls apps with few ratings to their genre mean C
+        reliable = bayes - z * sigma / sqrt(n+m)  "with 95 % confidence the true rating is at least this"
+
+    R average rating, n number of ratings, C genre mean rating (same store), m ratings of trust,
+    sigma spread of individual ratings (per app from its histogram, or a store-typical value), z confidence.
+    Returns (reliable, bayes). Apps with no ratings get NaN (no evidence, no quality)."""
+    R, n, C, sigma = (pd.Series(x) if not np.isscalar(x) else x for x in (R, n, C, sigma))
+    n = n.astype(float)
+    bayes = (n * R + m * C) / (n + m)
+    reliable = bayes - z * sigma / np.sqrt(n + m)
+    has = n > 0
+    return reliable.where(has), bayes.where(has)
+
+
+def quadrant(reach_pct, quality_pct, cut=0.5):
+    """Reach x quality quadrant from two percentiles (0-1): 'Truly successful', 'Popular but poorly rated',
+    'Niche gem', 'Unsuccessful'; NaN when quality is unknown (no ratings)."""
+    out = pd.Series(np.nan, index=reach_pct.index, dtype=object)
+    ok = reach_pct.notna() & quality_pct.notna()
+    hi_r, hi_q = reach_pct[ok] >= cut, quality_pct[ok] >= cut
+    out[ok] = np.select([hi_r & hi_q, hi_r & ~hi_q, ~hi_r & hi_q], ["Truly successful", "Popular but poorly rated", "Niche gem"],
+                        "Unsuccessful")
+    return out
+
+
+# ------------------------------------------------------------------ link prediction
+def logit_odds(X, y):
+    """Logistic regression (no penalty) with odds ratios, 95 % CI and p-values from the Hessian.
+
+    Numeric columns should be standardised before (odds ratio per 1 SD); 0/1 columns give the odds ratio
+    of having the trait. Returns a DataFrame sorted by odds ratio."""
+    from scipy.stats import norm
+    from sklearn.linear_model import LogisticRegression
+    X = pd.DataFrame(X).astype(float)
+    mdl = LogisticRegression(penalty=None, max_iter=5000).fit(X, y)
+    Xd = np.column_stack([np.ones(len(X)), X.to_numpy()])
+    p = mdl.predict_proba(X)[:, 1]
+    cov = np.linalg.pinv(Xd.T @ (Xd * (p * (1 - p))[:, None]))
+    beta = np.r_[mdl.intercept_, mdl.coef_[0]]
+    se = np.sqrt(np.diag(cov))
+    t = pd.DataFrame({"odds_ratio": np.exp(beta), "ci_low": np.exp(beta - 1.96 * se), "ci_high": np.exp(beta + 1.96 * se),
+                      "p": 2 * (1 - norm.cdf(np.abs(beta / se)))}, index=["(intercept)"] + list(X.columns))
+    return t.drop(index="(intercept)").sort_values("odds_ratio", ascending=False)
+
+
+# ------------------------------------------------------------------ arrows (directed graphs in plotly)
+def add_arrows(fig, pos, edges, shorten=0.07, color="rgba(70,80,95,0.6)", width=1.2):
+    """Draw directed edges u -> v as arrows (annotation per edge; the head stops `shorten` before v)."""
+    for u, v in edges:
+        (x0, y0), (x1, y1) = pos[u], pos[v]
+        d = np.hypot(x1 - x0, y1 - y0) or 1
+        xe, ye = x1 - shorten * (x1 - x0) / d, y1 - shorten * (y1 - y0) / d
+        fig.add_annotation(x=xe, y=ye, ax=x0, ay=y0, xref="x", yref="y", axref="x", ayref="y", text="",
+                           showarrow=True, arrowhead=3, arrowsize=1.2, arrowwidth=width, arrowcolor=color)
+    return fig
+
+
+# ------------------------------------------------------------------ success labels combining reach and quality
+def success_labels(reach, quality, genre, age_days, cut=0.5, top=0.9):
+    """Three 0/1 success labels for the same apps, percentiles computed within genre on the apps given.
+
+    reach_only  top 10 % of age-adjusted reach (the first definition, kept for comparison)
+    truly       MAIN: top half in reach AND top half in reliable rating ("adopted and liked")
+    geometric   robustness: top 10 % of sqrt(reach percentile x quality percentile)
+    Apps with no ratings have no proven quality: quality percentile 0 (they can never be 'truly' successful).
+    Apps younger than MIN_AGE_DAYS get NaN in every label (too new to judge)."""
+    ok = reach.notna() & (age_days >= CONFIG["MIN_AGE_DAYS"])
+    r = reach[ok].groupby(genre[ok]).rank(pct=True)
+    q = quality[ok].groupby(genre[ok]).rank(pct=True).fillna(0.0)
+    geo = np.sqrt(r * q)
+    out = pd.DataFrame(index=reach.index, columns=["reach_only", "truly", "geometric"], dtype=float)
+    out.loc[ok, "reach_only"] = (r >= top).astype(float)
+    out.loc[ok, "truly"] = ((r >= cut) & (q >= cut)).astype(float)
+    out.loc[ok, "geometric"] = geo.groupby(genre[ok]).transform(lambda s: s >= s.quantile(top)).astype(float)
+    return out
