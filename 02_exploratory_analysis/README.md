@@ -1,8 +1,6 @@
 # Phase 2 · Exploratory analysis
 
-> **Draft.** This README grows with the phase.
-
-**Idea.** Define success, find the variables most associated with it and show it with charts. Reusable functions are in [`functions_data.py`](functions_data.py).
+> **IDEA.** For each **perspective of success** (reach, quality, visibility…), find which variables influence it the most and show it with charts. Reusable functions are in [`functions_data.py`](functions_data.py).
 
 | File | Content |
 |---|---|
@@ -13,11 +11,38 @@
 
 <p align="center"><img src="assets/tables.svg" alt="The relational database (App Store 19 tables, Google Play 9 tables, each with its own granularity) goes through the 2.1 notebook (clean, harmonise, join) into flat analysis tables in data/: per store, apple_apps_clean.csv (45,217 apps × 70 columns) and google_apps_clean.csv (16,937 matched apps × 85 columns); joined on trackId, cross_store_apps.csv (16,937 apps × 137, _apple/_google suffixes) and cross_store_long.csv (33,874 rows, one per app × store). Reviews, network, IAP items and version history stay as separate tables" width="100%"></p>
 
+## Outcomes vs predictors
+
+**There is no single definition of success.** Each analysis looks at success from one angle (an **outcome**) and studies how the **predictors** go with it, and in which direction they point to more success. Associations, not causes.
+
+| Role | What it is | Examples |
+|---|---|---|
+| 🎯 **Outcome** | How success **shows**: a result we observe | see below |
+| 🔧 **Predictor** | What the developer **chooses or does** | `price_us`, `genre_common`, `has_in_app_purchases`, `contains_ads` (Play), `days_since_update_us`, `n_languages`, `n_screenshots_iphone` |
+| **Design** | How the app was sampled | `weight_screen`, `in_*` flags, `page_sample` |
+| **Id** | Identifies the app | `trackId`, `bundleId`, `artistId` |
+
+**Outcomes used so far**, one per perspective:
+
+| Perspective | Outcome | Question it answers |
+|---|---|---|
+| **Reach (US)** | `log_rating_count_us` (Apple) | How many people use it in the US? |
+| **Reach (global)** | `log_installs` (Play) | How many installed it worldwide? |
+| **Reach, fair to young apps** | ratings or installs **per year**, or reach residual after age + genre | Does it grow faster than apps of its age? |
+| **Quality** | `averageUserRating_us` with ≥ 10 ratings | Do users like it? |
+| **Reliable quality** | Bayesian rating − penalty for few ratings ([graphs](../02_graph_analysis/)) | Is the good rating backed by enough evidence? |
+| **Visibility** | chart presence / rank, `is_featured`, `editors_choice` | Does the store push it? |
+| **Combined** | "truly successful": top half in reach **and** reliable rating (graphs; modelled in 2.2 §9.5) | Adopted *and* liked? |
+
+- Revenue would be another outcome, but neither store publishes it.
+- ⚠️ An outcome is **never** a predictor (`rating_stratum`, `share_5_star`, `is_featured`…): it would explain success with success (*leakage*).
+- Every column's role: `fd.variable_roles(df, store)`.
+
 ## Database vs analysis tables
 
-- **The relational tables are the database.** They are listed in the [App Store](../01_data_collection/AppStore-DB-Map_en.html) and [Google Play](../01_data_collection/GooglePlay-DB-Map_en.html) DB maps. Each has its own **granularity**: one row per app, per app × country, per review, per developer, per similar-app link…
+- **The <u>relational tables</u> are the database.** They are listed in the [App Store](../01_data_collection/AppStore-DB-Map_en.html) and [Google Play](../01_data_collection/GooglePlay-DB-Map_en.html) DB maps. Each has its own **granularity**: one row per app, per app × country, per review, per developer, per similar-app link…
   - They are the **single source of truth**, kept exactly as collected. A new table can be added without breaking the others.
-- **The analysis tables are derived from them.** Models, charts and weights need **one row per app with all its variables**. So only the **one-row-per-app data is joined**: metadata, storefront metrics and page features.
+- **The <u>analysis table</u> are derived from them.** Models, charts and weights need **one row per app with all its variables**. So only the **one-row-per-app data is <u>joined</u>**: metadata, storefront metrics and page features.
   - Reviews, the recommendation network, IAP items and version history keep their own granularity and stay as **separate tables**, joined on `trackId` when an analysis needs them.
 
 ## Tables created in this phase
@@ -32,7 +57,7 @@ Saved in `data/` at the repo root (gitignored, like all collected data).
 | `cross_store_long.csv` | 33,874 rows (app × store) × 34 columns | Only the shared concepts, same names, with a `store` column |
 
 Every rule, with the number of rows affected, is in the notebook (sections 3–4 and 6).  
-How the two cross-store tables differ: [Cross-store tables](#cross-store-tables).
+> Read [CROSS-STORE TABLES](#cross-store-tables) to see how they differ and why both are needed.
 
 ### How to load them
 
@@ -94,10 +119,11 @@ In the wide table the same app is one row: `averageUserRating_apple = 4.7`, `ave
 Runs on the clean tables of 2.1 in about 2 minutes. Needs `scikit-learn`, `statsmodels` and `shap` besides pandas, matplotlib and seaborn (`pip install scikit-learn statsmodels shap`). All estimates use the `catalogue` frame with `weight_screen`.
 
 - **Success:**
-  - **Reach** is the main outcome: log ratings (us) on Apple and log installs on Play. Ratings are a valid proxy for installs (ρ 0.93 on Play).
+  - **Reach** is the main outcome of this study, but not the only one (see [Outcomes vs predictors](#outcomes-vs-predictors)): log ratings (us) on Apple and log installs on Play. Ratings are a valid proxy for installs (ρ 0.93 on Play).
   - **Average rating** (only with ≥ 10 ratings) measures quality. It is almost unrelated to reach.
   - **Winners** describe the top end of each store.
-  - **"Truly successful"** (the graph analysis label: top half of its genre in age-corrected reach **and** in reliable rating) is modelled as an extra outcome in 9.5, reusing `functions_graphs.py`. It covers 24 % of the App Store catalogue and 10 % on Play; with quality only from ≥ 10 ratings, 10.8 % and 9.7 %, so a common minimum makes the stores comparable.
+  - **"Truly successful"** (the graph analysis label: top half of its genre in age-corrected reach **and** in reliable rating) is modelled as an extra outcome in 9.5, reusing `functions_graphs.py`. About **1 in 10 catalogue apps** qualifies in both stores (10.8 % App Store, 9.7 % Play) when quality needs **≥ 10 ratings** in both.
+    - Why the threshold: Google Play shows no rating below 5 ratings, Apple does. Without the ≥ 10 minimum, Apple would count many more apps (24 % vs 10 %) only because their rating is visible, not because they are more successful.
 - **Drivers of reach:**
   - Most important: app age, genre (Games first), active maintenance (recent updates) and listing effort (size, description, screenshots).
   - On Play, also ads and in-app purchases.

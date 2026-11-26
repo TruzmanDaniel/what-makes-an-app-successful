@@ -11,6 +11,7 @@ Three deeper looks at success, using data that 2.2 did not use: Play reviews, Ap
 | [`2.3_reviews_quality.ipynb`](2.3_reviews_quality.ipynb) | What do users complain about, and does it explain the rating? Does replying to reviews help? | `gp_reviews` (161k reviews, Play only) |
 | [`2.4_update_cadence.ipynb`](2.4_update_cadence.ipynb) | Is it how often, how regularly or what an update says that goes with success? | `version_history` (28k versions, 2,059 App Store apps) |
 | [`2.5_description_nlp.ipynb`](2.5_description_nlp.ipynb) | Does what the description says matter beyond its length? Do apps tailor their text per store? | `apps_text`, `gp_apps_text` |
+| [`2.6_developers_portfolio.ipynb`](2.6_developers_portfolio.ipynb) | *Planned.* Does the developer (experience, previous hit, focus, number of apps) go with the app's success? | full portfolio by `artistId` (App Store lookup, ~2,700 developers) |
 | [`functions_extended.py`](functions_extended.py) | Feature builders: review aggregation, topic naming, release-note classifier, cadence rates, description features, cross-store text similarity | |
 
 ## Results
