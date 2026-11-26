@@ -1,0 +1,261 @@
+{
+  "success": {
+    "r2_apple": 0.16,
+    "r2_play": 0.44
+  },
+  "G1": {
+    "apps": 8413,
+    "communities": 20,
+    "communities_100": 16,
+    "modularity": 0.86,
+    "apple": {
+      "min_pct": 2,
+      "max_pct": 27,
+      "mean_pct": 10.1,
+      "perm_p": 0.0,
+      "perm_p_text": "< 0.003"
+    },
+    "play": {
+      "min_pct": 4,
+      "max_pct": 22,
+      "mean_pct": 10.2,
+      "perm_p": 0.0,
+      "perm_p_text": "< 0.003"
+    },
+    "assort_apple": 0.12,
+    "assort_play": 0.11,
+    "community_agreement_rho": 0.84,
+    "nmi_genre": 0.09,
+    "drivers": [
+      {
+        "feature": "screenshots",
+        "rho_success_apple": 0.82,
+        "p_success_apple": 0.0,
+        "rho_success_play": 0.76,
+        "p_success_play": 0.001
+      },
+      {
+        "feature": "iap",
+        "rho_success_apple": 0.66,
+        "p_success_apple": 0.005,
+        "rho_success_play": 0.63,
+        "p_success_play": 0.009
+      },
+      {
+        "feature": "size_mb",
+        "rho_success_apple": 0.65,
+        "p_success_apple": 0.006,
+        "rho_success_play": 0.62,
+        "p_success_play": 0.01
+      },
+      {
+        "feature": "data_shared",
+        "rho_success_apple": 0.31,
+        "p_success_apple": 0.246,
+        "rho_success_play": 0.43,
+        "p_success_play": 0.097
+      },
+      {
+        "feature": "languages",
+        "rho_success_apple": 0.14,
+        "p_success_apple": 0.605,
+        "rho_success_play": -0.14,
+        "p_success_play": 0.605
+      },
+      {
+        "feature": "video",
+        "rho_success_apple": -0.01,
+        "p_success_apple": 0.97,
+        "rho_success_play": 0.07,
+        "p_success_play": 0.792
+      },
+      {
+        "feature": "ads",
+        "rho_success_apple": -0.24,
+        "p_success_apple": 0.373,
+        "rho_success_play": 0.09,
+        "p_success_play": 0.733
+      },
+      {
+        "feature": "age_years",
+        "rho_success_apple": -0.29,
+        "p_success_apple": 0.269,
+        "rho_success_play": -0.38,
+        "p_success_play": 0.151
+      },
+      {
+        "feature": "permissions",
+        "rho_success_apple": -0.4,
+        "p_success_apple": 0.129,
+        "rho_success_play": -0.59,
+        "p_success_play": 0.017
+      },
+      {
+        "feature": "days_since_update",
+        "rho_success_apple": -0.78,
+        "p_success_apple": 0.0,
+        "rho_success_play": -0.71,
+        "p_success_play": 0.002
+      }
+    ]
+  },
+  "G2": {
+    "apps": 24354,
+    "communities": 25,
+    "modularity": 0.85,
+    "success": {
+      "min_pct": 2,
+      "max_pct": 29,
+      "mean_pct": 10.1,
+      "perm_p": 0.0,
+      "perm_p_text": "< 0.003"
+    },
+    "nmi_genre": 0.04,
+    "drivers": [
+      {
+        "feature": "days_since_update",
+        "rho_success": -0.73,
+        "p_success": 0.0
+      },
+      {
+        "feature": "screenshots",
+        "rho_success": 0.67,
+        "p_success": 0.0
+      },
+      {
+        "feature": "size_mb",
+        "rho_success": 0.82,
+        "p_success": 0.0
+      },
+      {
+        "feature": "languages",
+        "rho_success": 0.32,
+        "p_success": 0.115
+      },
+      {
+        "feature": "age_years",
+        "rho_success": -0.62,
+        "p_success": 0.001
+      }
+    ]
+  },
+  "G3": {
+    "nodes": 17135,
+    "edges": 45940,
+    "giant_pct": 99.9,
+    "rho_pagerank_installs_raw": 0.45,
+    "rho_pagerank_installs_adj": 0.38,
+    "n_sample": 8139,
+    "assort_installs": 0.58,
+    "assort_rating": 0.12,
+    "same_genre_pct": 44,
+    "communities": 36,
+    "modularity": 0.8,
+    "nmi_genre": 0.42,
+    "success": {
+      "min_pct": 0,
+      "max_pct": 41,
+      "mean_pct": 11.0,
+      "perm_p": 0.0,
+      "perm_p_text": "< 0.003"
+    },
+    "centrality_traits": [
+      {
+        "feature": "days_since_update",
+        "rho": -0.201,
+        "p": 0.0,
+        "n": 8407
+      },
+      {
+        "feature": "n_screenshots",
+        "rho": 0.18,
+        "p": 0.0,
+        "n": 8407
+      },
+      {
+        "feature": "has_video",
+        "rho": 0.175,
+        "p": 0.0,
+        "n": 8407
+      },
+      {
+        "feature": "has_in_app_purchases",
+        "rho": 0.165,
+        "p": 0.0,
+        "n": 8407
+      },
+      {
+        "feature": "contains_ads",
+        "rho": 0.075,
+        "p": 0.0,
+        "n": 8407
+      },
+      {
+        "feature": "n_permission_groups",
+        "rho": 0.092,
+        "p": 0.0,
+        "n": 8407
+      },
+      {
+        "feature": "target_sdk",
+        "rho": 0.059,
+        "p": 0.0,
+        "n": 8385
+      },
+      {
+        "feature": "app_age_days",
+        "rho": 0.263,
+        "p": 0.0,
+        "n": 8139
+      }
+    ]
+  },
+  "G4": {
+    "edges": 21511,
+    "components": 1651,
+    "assort_ratings": 0.8,
+    "assort_rating": 0.24,
+    "same_genre_pct": 94,
+    "gap_apps": 295,
+    "gap_beats_pct": 31,
+    "gap_traits": [
+      {
+        "feature": "updates_per_30d",
+        "rho": 0.273,
+        "p": 0.0,
+        "n": 263
+      },
+      {
+        "feature": "days_since_update_us",
+        "rho": -0.143,
+        "p": 0.014,
+        "n": 295
+      },
+      {
+        "feature": "size_mb",
+        "rho": 0.112,
+        "p": 0.054,
+        "n": 295
+      },
+      {
+        "feature": "n_languages",
+        "rho": -0.002,
+        "p": 0.979,
+        "n": 292
+      },
+      {
+        "feature": "privacy_track",
+        "rho": 0.12,
+        "p": 0.04,
+        "n": 295
+      }
+    ]
+  },
+  "G5": {
+    "apps_both_lists": 314,
+    "mean_jaccard_pct": 2.8,
+    "no_overlap_pct": 74,
+    "rho_play_pagerank_vs_apple_success": 0.44,
+    "rho_success_apple_vs_play": 0.75
+  }
+}

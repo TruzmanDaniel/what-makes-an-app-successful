@@ -1,0 +1,245 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Resultados de los grafos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<style>
+/* Layout: phone-first column. Answer first; one chapter per graph: question -> how to read the figure -> interactive figure (tap a node) -> what it means -> limits. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --fg: #17212d; --muted: #5d6a7a; --line: #dce2ea;
+  --accent: #2563d9; --accent-soft: #e4ecfb;
+  --good: #157347; --good-soft: #e1f3e8; --warn: #9a5b00; --warn-soft: #fbf0dc;
+  --fig-bg: #ffffff;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141c; --surface: #17202b; --fg: #e5ebf2; --muted: #9ba8b7; --line: #2a3644;
+    --accent: #7aa7ff; --accent-soft: #1b2a43; --good: #5fd197; --good-soft: #14301f; --warn: #f0b45a; --warn-soft: #342812;
+    --fig-bg: #ffffff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e141c; --surface: #17202b; --fg: #e5ebf2; --muted: #9ba8b7; --line: #2a3644;
+  --accent: #7aa7ff; --accent-soft: #1b2a43; --good: #5fd197; --good-soft: #14301f; --warn: #f0b45a; --warn-soft: #342812;
+  --fig-bg: #ffffff; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 28px 64px; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.05rem; margin-top: 6px; }
+p { margin: 0; }
+code { font-family: var(--mono); font-size: .84em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font: 500 .75rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lede { color: var(--muted); font-size: 1.03rem; }
+.answer { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--good); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.answer ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 8px; display: flex; gap: 6px; overflow-x: auto; }
+nav.tabs a { flex: none; font: 500 .82rem var(--body); color: var(--accent); text-decoration: none; border: 1px solid var(--line); background: var(--surface); padding: 6px 11px; border-radius: 99px; }
+nav.tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.key { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; font-size: .92rem; margin: 0; }
+.key dt { font: 500 .72rem/1.9 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.key dd { margin: 0; min-width: 0; }
+.read { background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; font-size: .9rem; display: flex; flex-direction: column; gap: 4px; }
+.read b.tag { font: 500 .72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.fig { background: var(--fig-bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-height: 200px; }
+.fig .loading { color: #5d6a7a; font-size: .85rem; padding: 16px; }
+.cap { font-size: .84rem; color: var(--muted); }
+.note { border-radius: 10px; padding: 12px 14px; font-size: .94rem; display: flex; flex-direction: column; gap: 6px; }
+.note .tag { font: 500 .72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.note.mean { background: var(--good-soft); } .note.mean .tag { color: var(--good); }
+.note.warn { background: var(--warn-soft); } .note.warn .tag { color: var(--warn); }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat b { display: block; font: 700 1.4rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.stat span { font-size: .8rem; color: var(--muted); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; min-width: 460px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 .7rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.foot { font-size: .8rem; color: var(--muted); }
+</style>
+
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:12px">
+  <p class="eyebrow">What makes an app successful? · Fase 2 · <code>2.2_graph_analysis.ipynb</code></p>
+  <h1>Resultados de los grafos</h1>
+  <p class="lede">Cinco grafos sobre Apple y Google Play (tienda US, noviembre 2026). Las figuras son interactivas: <b>toca o pasa el ratón por un punto</b> para ver su información y pellizca para hacer zoom.</p>
+</header>
+
+<section>
+  <div class="answer">
+    <p class="eyebrow">Respuesta en tres frases</p>
+    <ol>
+      <li><b>Hay "tipos" de app con mucho más éxito y son los mismos en las dos tiendas:</b> apps con compras in-app, ficha cuidada (más capturas), grandes y actualizadas. Los tipos con menos éxito son apps pequeñas sin actualizar. La categoría casi no importa.</li>
+      <li><b>Que la tienda te recomiende va con muchas más descargas.</b> Las apps que no aparecen en la lista de "similares" de nadie tienen muchas menos instalaciones de las esperadas para su edad.</li>
+      <li><b>Las tiendas juntan a las grandes con las grandes, no a las buenas con las buenas.</b> Popularidad y calidad son cosas distintas.</li>
+    </ol>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Secciones">
+  <a href="#exito">Éxito</a><a href="#g1">G1 Perfiles</a><a href="#g3">G3 Red Play</a><a href="#g4">G4 Apple</a><a href="#g5">G5 Comparación</a><a href="#cierre">Conclusión</a>
+</nav>
+
+<section id="exito">
+  <p class="eyebrow">Antes de los grafos</p>
+  <h2>Qué es "éxito" aquí</h2>
+  <p><b>Apple:</b> número de valoraciones. <b>Play:</b> número de instalaciones. Las dos se <b>corrigen por edad</b>: una app vieja acumula más solo por llevar más tiempo, así que comparamos cada app con lo normal para su edad y su género. Una app es <b>exitosa</b> si está en el 10 % que más supera lo esperado dentro de su género (las de menos de 6 meses no se juzgan).</p>
+  <div class="note warn"><span class="tag">Regla</span><p>Los grupos se forman sin mirar el éxito. Solo después contamos cuántas exitosas hay en cada grupo. Así, si salen grupos con mucho éxito, es un hallazgo y no una trampa.</p></div>
+</section>
+
+<!-- G1 -->
+<section id="g1">
+  <p class="eyebrow">G1 · el principal</p>
+  <h2>¿Hay perfiles de app exitosa?</h2>
+  <dl class="key"><dt>Punto</dt><dd>un grupo (comunidad) de apps hechas de forma parecida</dd><dt>Línea</dt><dd>los dos grupos se parecen (muchas apps de uno tienen vecinas en el otro)</dd><dt>Datos</dt><dd>8.413 apps aleatorias que están en las dos tiendas</dd></dl>
+  <div class="read"><b class="tag">Cómo leerlo</b>
+    <p>El nombre de cada grupo son <b>sus dos rasgos más distintivos</b> (por ejemplo "in-app purchases + share user data" = casi todas tienen compras in-app y comparten datos). <b>Verde</b> = muchas apps exitosas, <b>rojo</b> = pocas. La estrella marca el grupo con más éxito. Al tocar un grupo ves su éxito en Apple y en Play, sus géneros, la app típica y ejemplos de apps exitosas.</p></div>
+  <div class="fig" id="G1_map"><p class="loading">Cargando figura…</p></div>
+  <div class="fig" id="G1_bars"><p class="loading">Cargando figura…</p></div>
+  <p class="cap">Gris = éxito en Apple, verde = éxito en Play. La línea discontinua es la media (10 %).</p>
+  <div class="stats">
+    <div class="stat"><b>2 – 27 %</b><span>de apps exitosas según el grupo (media 10 %)</span></div>
+    <div class="stat"><b>0,84</b><span>los grupos con éxito en Apple también lo tienen en Play</span></div>
+    <div class="stat"><b>0,09</b><span>parecido entre grupos y géneros (0 = nada)</span></div>
+  </div>
+  <div class="note mean"><span class="tag">Qué significa</span>
+    <ul>
+      <li><b>Más éxito (19–27 %):</b> grupos con compras in-app y muchas capturas (salud, educación) y juegos grandes con vídeo o anuncios.</li>
+      <li><b>Menos éxito (2–3 %):</b> apps pequeñas que llevan meses sin actualizarse.</li>
+      <li>Las barras grises y verdes van casi a la par: el perfil ganador es el mismo en las dos tiendas.</li>
+      <li>Cada grupo mezcla muchos géneros: lo que importa es cómo está hecha la app, no su categoría.</li>
+    </ul>
+  </div>
+  <div class="note warn"><span class="tag">Límites</span><p>Solo apps que están en las dos tiendas (la versión solo-Apple con 24.354 apps da lo mismo: 2–29 %). Es asociación, no causa.</p></div>
+</section>
+
+<!-- G3 -->
+<section id="g3">
+  <p class="eyebrow">G3 · el otro principal</p>
+  <h2>¿Que Play te recomiende va con el éxito?</h2>
+  <dl class="key"><dt>Punto</dt><dd>una app de Play</dd><dt>Línea</dt><dd>Play muestra esa app en "Similar apps" de la otra (45.940 recomendaciones reales)</dd></dl>
+  <p><b>PageRank</b> mide lo central que es una app en esa red: cuántas apps la recomiendan, contando más las recomendaciones que vienen de apps a su vez centrales.</p>
+
+  <h3>1 · Las apps más centrales</h3>
+  <div class="fig" id="G3_top15"><p class="loading">Cargando figura…</p></div>
+  <p class="cap">Solo apps de nuestra muestra: de las demás solo vemos las flechas que les llegan y su centralidad sale inflada. La más central es <b>Workday</b> (24 M instalaciones), seguida de TheFork Manager, Health Optimizer de CVS, ReelShort, bunq, Gmail y Google.</p>
+
+  <h3>2 · Ser recomendada va con muchas más instalaciones</h3>
+  <div class="fig" id="G3_recommended"><p class="loading">Cargando figura…</p></div>
+  <div class="read"><b class="tag">Cómo leerlo</b><p>Cada barra es un grupo de apps según cuántas apps las recomiendan. La altura es cuántas veces más instalaciones tienen que lo esperado para su edad (×1 = lo normal). Escala logarítmica.</p></div>
+  <div class="stats">
+    <div class="stat"><b>79 %</b><span>de nuestras apps no aparecen en los "similares" de nadie</span></div>
+    <div class="stat"><b>×1,5</b><span>apps aleatorias no recomendadas: casi lo esperado</span></div>
+    <div class="stat"><b>×250</b><span>apps aleatorias recomendadas por al menos una</span></div>
+  </div>
+
+  <h3>3 · El núcleo de la red</h3>
+  <div class="fig" id="G3_core"><p class="loading">Cargando figura…</p></div>
+  <p class="cap">Las apps más centrales de la muestra y quién recomienda a quién. Tamaño = PageRank, color = instalaciones (amarillo = muchas), estrella = Workday. Hay nombres en las 10 primeras; toca cualquier otra para verla.</p>
+
+  <h3>4 · Los barrios de la red</h3>
+  <div class="fig" id="G3_map"><p class="loading">Cargando figura…</p></div>
+  <div class="read"><b class="tag">Cómo leerlo</b><p>Cada punto es un barrio (comunidad) de apps que Play recomienda entre sí. La etiqueta es su categoría principal <b>con su porcentaje</b> (por ejemplo "Productivity 22%" = solo el 22 % es de productividad, el resto se reparte). Al tocarlo ves la mezcla de categorías, las instalaciones típicas y sus 3 apps más centrales.</p></div>
+  <div class="note mean"><span class="tag">Qué significa</span>
+    <ul>
+      <li><b>Estar en la red de recomendaciones va de la mano del éxito.</b> La gran diferencia está entre "nadie te recomienda" y "al menos una app te recomienda".</li>
+      <li>El barrio con más éxito (41 %) es el de Workday, Gmail y Google (productividad y comunicación). Los barrios con menos éxito son apps de empresa y de nicho médico con miles de instalaciones.</li>
+      <li>Juegos y apps forman dos mundos separados: Play casi nunca recomienda un juego desde una app.</li>
+    </ul>
+  </div>
+  <div class="note warn"><span class="tag">Límites</span><p>No sabemos qué va primero: te recomiendan porque tienes éxito y tienes éxito porque te recomiendan. Con pocas apps aleatorias en los grupos de "10 o más" (7 apps), esa barra es poco fiable.</p></div>
+</section>
+
+<!-- G4 -->
+<section id="g4">
+  <p class="eyebrow">G4 · Apple</p>
+  <h2>¿A quién pone Apple al lado de cada app?</h2>
+  <dl class="key"><dt>Punto</dt><dd>una app de Apple</dd><dt>Línea</dt><dd>"You might also like" en su ficha</dd></dl>
+  <p>En Apple solo tenemos la ficha de 2.210 apps y sus recomendaciones casi no se cruzan, así que no hay una red grande que analizar: miramos cada app con sus vecinas.</p>
+  <div class="fig" id="G4_homophily"><p class="loading">Cargando figura…</p></div>
+  <div class="read"><b class="tag">Cómo leerlo</b><p>Cada punto es una app. Eje horizontal: sus valoraciones. Eje vertical: las valoraciones típicas de las apps que Apple le pone al lado. Si los puntos siguen la diagonal, Apple junta apps del mismo tamaño. Toca un punto para ver qué app es.</p></div>
+  <div class="fig" id="G4_egos"><p class="loading">Cargando figura…</p></div>
+  <div class="read"><b class="tag">Cómo leerlo</b><p>Usa el <b>desplegable</b> de arriba a la izquierda para cambiar de app. La app central lleva una estrella roja; alrededor, lo que Apple muestra en su ficha. Tamaño y color = valoraciones; gris = sin datos. Las cuatro apps se eligen con una regla fija:</p>
+    <ul>
+      <li><b>YouTube</b> (50 M valoraciones): la app de charts con más valoraciones.</li>
+      <li><b>Amazon Flex</b> (461 mil): una app de charts típica.</li>
+      <li><b>Victor cam</b> (1 valoración): una app aleatoria típica.</li>
+      <li><b>Sulinae Days</b> (0 valoraciones): la app aleatoria con menos.</li>
+    </ul></div>
+  <div class="note mean"><span class="tag">Qué significa</span><p>YouTube está rodeada de gigantes y las apps sin valoraciones, de apps sin valoraciones (correlación 0,78). Apple junta por <b>tamaño</b> y por <b>tema</b> (94 % del mismo género), pero no por nota (0,24). Entre las apps aleatorias, la única característica que va con superar a sus vecinas es <b>actualizar a menudo</b>.</p></div>
+</section>
+
+<!-- G5 -->
+<section id="g5">
+  <p class="eyebrow">G5 · entre tiendas</p>
+  <h2>¿Apple y Play recomiendan igual?</h2>
+  <div class="fig" id="G5_compare"><p class="loading">Cargando figura…</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Vecinas en común (misma app en las dos tiendas)</td><td class="n">3 %; el 74 % no comparte ninguna</td></tr>
+      <tr><td>Centralidad en Play vs éxito en Apple</td><td class="n">ρ 0,44</td></tr>
+      <tr><td>Éxito en Apple vs éxito en Play</td><td class="n">ρ 0,75</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note mean"><span class="tag">Qué significa</span><p>Cada tienda tiene su algoritmo: Apple recomienda casi siempre del mismo tema y Play mezcla mucho más. Las dos juntan a las grandes con las grandes y ninguna a las buenas con las buenas. Y una app que va bien en una tienda suele ir bien en la otra: <b>el éxito es de la app, no de la tienda</b>.</p></div>
+</section>
+
+<section id="cierre">
+  <p class="eyebrow">Conclusión</p>
+  <h2>Qué aportan los grafos a la pregunta</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Pregunta</th><th>Grafo</th><th>Respuesta</th></tr></thead>
+    <tbody>
+      <tr><td>¿Hay perfiles de app exitosa?</td><td>G1</td><td>Sí, los mismos en las dos tiendas, y no son las categorías</td></tr>
+      <tr><td>¿Qué perfil?</td><td>G1, G4</td><td>Compras in-app, ficha cuidada, apps grandes, actualizadas</td></tr>
+      <tr><td>¿Importa la visibilidad en la tienda?</td><td>G3</td><td>Sí: ser recomendada va con muchas más instalaciones</td></tr>
+      <tr><td>¿Popularidad = calidad?</td><td>G3, G4, G5</td><td>No: las tiendas juntan por tamaño, no por nota</td></tr>
+      <tr><td>¿Las tiendas funcionan igual?</td><td>G5</td><td>Algoritmos distintos, mismas apps ganadoras</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Todo son asociaciones de una sola foto. Las figuras se generan en <code>02_graph_analysis/2.2_graph_analysis.ipynb</code> (salen también como .html en <code>output/interactive/</code>).</p>
+</section>
+
+</div>
+
+<script>
+const FIGS = ["G1_map", "G1_bars", "G3_top15", "G3_recommended", "G3_core", "G3_map", "G4_homophily", "G4_egos", "G5_compare"];
+const narrow = () => window.innerWidth < 640;
+async function draw(id) {
+  const box = document.getElementById(id);
+  try {
+    const f = await (await fetch(`fig/${id}.json`)).json();
+    const lay = Object.assign({}, f.layout, { autosize: true, width: null });
+    if (narrow()) {
+      lay.height = Math.min(lay.height || 520, id.endsWith("bars") ? lay.height : 520);
+      lay.margin = Object.assign({}, lay.margin, { l: 6, r: 6 });
+      if (lay.title) lay.title = Object.assign({}, typeof lay.title === "string" ? { text: lay.title } : lay.title, { font: { size: 12 } });
+    }
+    box.innerHTML = "";
+    await Plotly.newPlot(box, f.data, lay, { responsive: true, displaylogo: false, scrollZoom: false,
+      modeBarButtonsToRemove: ["lasso2d", "select2d", "toImage"] });
+  } catch (e) {
+    box.innerHTML = '<p class="loading">No se pudo cargar esta figura.</p>';
+  }
+}
+if (window.Plotly) FIGS.forEach(draw);
+else FIGS.forEach(id => { document.getElementById(id).innerHTML = '<p class="loading">No se pudo cargar la librería de gráficos.</p>'; });
+</script>
+
+</body></html>
