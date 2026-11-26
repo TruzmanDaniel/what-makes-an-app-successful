@@ -458,3 +458,38 @@ def circle_map(q, info, color, hover, title, colorbar="", label="label", keep_ed
                       yaxis={"visible": False, "range": [-1.35, 1.35]},
                       margin={"l": 10, "r": 10, "t": 80, "b": 10}, hoverlabel={"align": "left"})
     return fig
+
+
+def show(fig, height=None):
+    """Show an interactive figure in a way that survives exporting the notebook (File > Export as HTML,
+    nbconvert, VS Code): the figure is embedded as plain HTML + JavaScript that loads plotly.js from its CDN.
+
+    Why not fig.show(): the default Jupyter renderer leaves exported notebooks blank, and the exported page
+    loads require.js, which makes plotly.js register as an AMD module instead of the global `Plotly`.
+    Here `define` is hidden while plotly.js loads, and all figures share one download."""
+    import json
+    import uuid
+    from IPython.display import HTML, display
+    from plotly.offline import get_plotlyjs_version
+    div = "fig-" + uuid.uuid4().hex[:10]
+    h = height or fig.layout.height or 520
+    src = f"https://cdn.plot.ly/plotly-{get_plotlyjs_version()}.min.js"
+    js = f"""
+<div id="{div}" style="width:100%;height:{h}px"></div>
+<script>
+(function () {{
+  var fig = {fig.to_json()};
+  function draw() {{ Plotly.newPlot("{div}", fig.data, fig.layout, {{displaylogo: false, responsive: true}}); }}
+  if (window.Plotly) {{ draw(); return; }}
+  if (!window.__plotlyLoading) {{
+    window.__plotlyLoading = new Promise(function (ok) {{
+      var amd = window.define; window.define = undefined;   // avoid the require.js / AMD clash
+      var s = document.createElement("script"); s.src = "{src}";
+      s.onload = function () {{ window.define = amd; ok(); }};
+      document.head.appendChild(s);
+    }});
+  }}
+  window.__plotlyLoading.then(draw);
+}})();
+</script>"""
+    display(HTML(js))
