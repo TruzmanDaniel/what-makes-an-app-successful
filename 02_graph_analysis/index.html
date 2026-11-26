@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
 <style>
 /* Layout: phone-first column. Answer first; one chapter per graph: question -> how to read the figure -> interactive figure (tap a node) -> what it means -> limits. */
 :root {
@@ -108,7 +108,8 @@ tr:last-child td { border-bottom: 0; }
   <h2>¿Hay perfiles de app exitosa?</h2>
   <dl class="key"><dt>Punto</dt><dd>un grupo (comunidad) de apps hechas de forma parecida</dd><dt>Línea</dt><dd>los dos grupos se parecen (muchas apps de uno tienen vecinas en el otro)</dd><dt>Datos</dt><dd>8.413 apps aleatorias que están en las dos tiendas</dd></dl>
   <div class="read"><b class="tag">Cómo leerlo</b>
-    <p>El nombre de cada grupo son <b>sus dos rasgos más distintivos</b> (por ejemplo "in-app purchases + share user data" = casi todas tienen compras in-app y comparten datos). <b>Verde</b> = muchas apps exitosas, <b>rojo</b> = pocas. La estrella marca el grupo con más éxito. Al tocar un grupo ves su éxito en Apple y en Play, sus géneros, la app típica y ejemplos de apps exitosas.</p></div>
+    <p><b>Los grupos están en círculo ordenados por éxito:</b> arriba el que más, y bajando en el sentido de las agujas del reloj hasta el que menos. Junto a cada uno, su % de apps exitosas y sus <b>dos rasgos más distintivos</b> ("in-app purchases + share user data" = casi todas tienen compras in-app y comparten datos). <b>Verde</b> = mucho éxito, <b>rojo</b> = poco.</p>
+    <p><b>Las líneas:</b> unen grupos <b>vecinos</b>, con perfiles parecidos (muchas apps de uno tienen sus apps más parecidas en el otro). Solo se dibuja el 30 % más fuerte; más gruesa = más parecidos. <b>Toca el punto gris en medio de una línea</b> y verás en qué se diferencian esos dos grupos y su éxito. Al tocar un grupo ves su éxito en Apple y en Play, sus géneros, la app típica y ejemplos.</p></div>
   <div class="fig" id="G1_map"><p class="loading">Cargando figura…</p></div>
   <div class="fig" id="G1_bars"><p class="loading">Cargando figura…</p></div>
   <p class="cap">Gris = éxito en Apple, verde = éxito en Play. La línea discontinua es la media (10 %).</p>
@@ -148,13 +149,13 @@ tr:last-child td { border-bottom: 0; }
     <div class="stat"><b>×250</b><span>apps aleatorias recomendadas por al menos una</span></div>
   </div>
 
-  <h3>3 · El núcleo de la red</h3>
+  <h3>3 · ¿Por qué Workday es la más central?</h3>
   <div class="fig" id="G3_core"><p class="loading">Cargando figura…</p></div>
-  <p class="cap">Las apps más centrales de la muestra y quién recomienda a quién. Tamaño = PageRank, color = instalaciones (amarillo = muchas), estrella = Workday. Hay nombres en las 10 primeras; toca cualquier otra para verla.</p>
+  <p class="cap">En el centro, Workday. Alrededor, las 32 apps que la muestran en su lista de "Similar apps": Slack, Microsoft Teams, Outlook, LinkedIn, SAP SuccessFactors, ADP, UKG… Color = instalaciones (amarillo = muchas). Es central porque la recomiendan apps de trabajo muy instaladas.</p>
 
   <h3>4 · Los barrios de la red</h3>
   <div class="fig" id="G3_map"><p class="loading">Cargando figura…</p></div>
-  <div class="read"><b class="tag">Cómo leerlo</b><p>Cada punto es un barrio (comunidad) de apps que Play recomienda entre sí. La etiqueta es su categoría principal <b>con su porcentaje</b> (por ejemplo "Productivity 22%" = solo el 22 % es de productividad, el resto se reparte). Al tocarlo ves la mezcla de categorías, las instalaciones típicas y sus 3 apps más centrales.</p></div>
+  <div class="read"><b class="tag">Cómo leerlo</b><p>Cada punto es un barrio (comunidad) de apps que Play recomienda entre sí. <b>Están en círculo ordenados por éxito:</b> arriba el que más, y bajando en el sentido de las agujas del reloj hasta el que menos. La etiqueta es su % de éxito y su categoría principal <b>con su porcentaje</b> ("Productivity 22%" = solo el 22 % es de productividad). Una línea = Play recomienda mucho entre esos dos barrios (solo el 30 % más fuerte); <b>toca el punto gris en medio de una línea</b> para ver qué une. Se muestran los 5 barrios con más éxito y los 15 más grandes.</p></div>
   <div class="note mean"><span class="tag">Qué significa</span>
     <ul>
       <li><b>Estar en la red de recomendaciones va de la mano del éxito.</b> La gran diferencia está entre "nadie te recomienda" y "al menos una app te recomienda".</li>
