@@ -14,3 +14,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Old local scraper folder (raw App Store data must not be published)
+AppStore/
+
+# Zipped downloads of the results page (the same files are already in 02_graph_analysis/)
+02_graph_analysis/*.zip
