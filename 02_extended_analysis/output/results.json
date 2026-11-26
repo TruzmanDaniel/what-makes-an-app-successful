@@ -1,0 +1,314 @@
+{
+  "2.3_reviews_quality": {
+    "reviews": 161035,
+    "reviews_modelled": 154693,
+    "apps_with_reviews": 10966,
+    "k": 15,
+    "coherence": {
+      "12": -3.384,
+      "15": -3.217,
+      "18": -3.341,
+      "20": -3.383
+    },
+    "topics": {
+      "Doesn't work": {
+        "share_of_reviews": 0.054,
+        "mean_stars": 1.924
+      },
+      "Broken after update / won't open": {
+        "share_of_reviews": 0.119,
+        "mean_stars": 1.957
+      },
+      "Customer service & refunds": {
+        "share_of_reviews": 0.062,
+        "mean_stars": 2.128
+      },
+      "Too many ads": {
+        "share_of_reviews": 0.073,
+        "mean_stars": 2.178
+      },
+      "Paywall / subscription": {
+        "share_of_reviews": 0.062,
+        "mean_stars": 2.185
+      },
+      "Waste of time / slow": {
+        "share_of_reviews": 0.082,
+        "mean_stars": 2.274
+      },
+      "Wants & money (requests)": {
+        "share_of_reviews": 0.144,
+        "mean_stars": 2.774
+      },
+      "Fun / gameplay": {
+        "share_of_reviews": 0.081,
+        "mean_stars": 3.228
+      },
+      "Good (generic)": {
+        "share_of_reviews": 0.049,
+        "mean_stars": 3.593
+      },
+      "User-friendly interface": {
+        "share_of_reviews": 0.034,
+        "mean_stars": 3.665
+      },
+      "Nice & useful": {
+        "share_of_reviews": 0.031,
+        "mean_stars": 3.822
+      },
+      "Works great": {
+        "share_of_reviews": 0.071,
+        "mean_stars": 3.971
+      },
+      "Love it": {
+        "share_of_reviews": 0.067,
+        "mean_stars": 4.206
+      },
+      "Easy & fast": {
+        "share_of_reviews": 0.037,
+        "mean_stars": 4.29
+      },
+      "Best / would recommend": {
+        "share_of_reviews": 0.034,
+        "mean_stars": 4.345
+      }
+    },
+    "apps_topic_model": 1397,
+    "r2_rating": {
+      "listing variables (2.2)": 0.163,
+      "review topics + genre": 0.403,
+      "both": 0.428
+    },
+    "topic_coef_per_sd": {
+      "Broken after update / won't open": -0.361,
+      "Doesn't work": -0.207,
+      "Paywall / subscription": -0.1,
+      "Wants & money (requests)": -0.084,
+      "Customer service & refunds": -0.071,
+      "Waste of time / slow": -0.056,
+      "Too many ads": -0.032,
+      "Fun / gameplay": -0.025,
+      "Works great": 0.022,
+      "Best / would recommend": 0.015,
+      "Nice & useful": -0.008,
+      "Love it": -0.004,
+      "Easy & fast": 0.003,
+      "User-friendly interface": -0.002
+    },
+    "reply": {
+      "review_reply_rate": 0.342,
+      "apps_replying_weighted": 0.508,
+      "median_delay_days": 2.5,
+      "reply_share_negative": 0.571,
+      "reply_share_positive": 0.424,
+      "coef_reply_share_per_sd": 0.003,
+      "p_reply_share": 0.918,
+      "rating_by_reply_share": {
+        "none": 4.013,
+        "\u226425 %": 4.053,
+        "25\u201350 %": 3.991,
+        "50\u201375 %": 4.005,
+        ">75 %": 4.135
+      }
+    }
+  },
+  "2.4_update_cadence": {
+    "versions": 28107,
+    "apps": 2059,
+    "capped_share": 0.33,
+    "classifier_holdout": {
+      "judged": 51,
+      "correct": 42,
+      "accuracy": 0.82
+    },
+    "note_kinds": {
+      "boilerplate": 0.453,
+      "feature": 0.32,
+      "unknown": 0.175,
+      "empty": 0.052
+    },
+    "by_stratum": {
+      "E0": {
+        "updates_per_year": 1.5,
+        "gap_cv": 0.71,
+        "boilerplate_share": 0.11,
+        "mean_note_length": 131.0,
+        "major_bumps_per_year": 0.0,
+        "capped_share": 0.02,
+        "apps": 43
+      },
+      "E1": {
+        "updates_per_year": 1.0,
+        "gap_cv": 1.08,
+        "boilerplate_share": 0.6,
+        "mean_note_length": 118.57,
+        "major_bumps_per_year": 0.0,
+        "capped_share": 0.15,
+        "apps": 46
+      },
+      "E2": {
+        "updates_per_year": 0.5,
+        "gap_cv": 1.09,
+        "boilerplate_share": 0.69,
+        "mean_note_length": 95.05,
+        "major_bumps_per_year": 0.0,
+        "capped_share": 0.22,
+        "apps": 46
+      },
+      "E3": {
+        "updates_per_year": 2.5,
+        "gap_cv": 0.83,
+        "boilerplate_share": 0.6,
+        "mean_note_length": 92.65,
+        "major_bumps_per_year": 0.0,
+        "capped_share": 0.43,
+        "apps": 49
+      },
+      "E4": {
+        "updates_per_year": 4.0,
+        "gap_cv": 1.03,
+        "boilerplate_share": 0.6,
+        "mean_note_length": 56.42,
+        "major_bumps_per_year": 0.0,
+        "capped_share": 0.65,
+        "apps": 49
+      },
+      "E5": {
+        "updates_per_year": 12.02,
+        "gap_cv": 0.67,
+        "boilerplate_share": 0.51,
+        "mean_note_length": 116.92,
+        "major_bumps_per_year": 0.0,
+        "capped_share": 0.94,
+        "apps": 47
+      }
+    },
+    "reach_catalogue": {
+      "n": 1481,
+      "r2_listing": 0.101,
+      "r2_plus_cadence": 0.11,
+      "spearman": {
+        "updates_per_year": 0.04,
+        "gap_cv": 0.05,
+        "boilerplate_share": -0.01,
+        "mean_note_length": 0.06,
+        "major_bumps_per_year": 0.07,
+        "history_capped": 0.22,
+        "days since update": -0.02
+      }
+    },
+    "rating_pages": {
+      "n": 800,
+      "spearman": {
+        "updates_per_year": 0.4,
+        "gap_cv": -0.24,
+        "boilerplate_share": -0.0,
+        "mean_note_length": 0.04,
+        "major_bumps_per_year": 0.12,
+        "days since update": -0.33
+      },
+      "coef_per_sd": {
+        "updates_per_year": 0.139,
+        "gap_cv": -0.02,
+        "boilerplate_share": -0.032,
+        "mean_note_length": -0.098,
+        "major_bumps_per_year": 0.032
+      },
+      "mean_rating_by_frequency": {
+        "\u2264 1": 4.175,
+        "1\u20132": 4.338,
+        "2\u20134": 4.342,
+        "4\u201312": 4.308,
+        "> 12 (monthly+)": 4.673
+      }
+    }
+  },
+  "2.5_description_nlp": {
+    "r2_reach": {
+      "App Store": {
+        "+ text": 0.438,
+        "+ text without language proxy": 0.422,
+        "+ text without social proof": 0.437,
+        "2.2 listing (baseline)": 0.394
+      },
+      "Google Play": {
+        "+ text": 0.53,
+        "+ text without language proxy": 0.53,
+        "+ text without social proof": 0.528,
+        "2.2 listing (baseline)": 0.523
+      }
+    },
+    "r2_rating": {
+      "App Store": {
+        "+ text": 0.1,
+        "2.2 listing (baseline)": 0.081
+      },
+      "Google Play": {
+        "+ text": -0.025,
+        "2.2 listing (baseline)": -0.027
+      }
+    },
+    "text_importance": {
+      "App Store": {
+        "non_ascii_share": 0.0469,
+        "mean_word_length": 0.018,
+        "has_contact": 0.0103,
+        "mentions_subscription": 0.0055,
+        "title_word_rate": 0.0049,
+        "mean_sentence_words": 0.0045,
+        "n_social_proof": 0.0024,
+        "caps_share": 0.0017,
+        "n_bullets": 0.0006,
+        "has_call_to_action": 0.0004
+      },
+      "Google Play": {
+        "non_ascii_share": 0.0138,
+        "mean_word_length": 0.0144,
+        "has_contact": 0.0002,
+        "mentions_subscription": 0.0001,
+        "title_word_rate": 0.0051,
+        "mean_sentence_words": 0.0021,
+        "n_social_proof": 0.0,
+        "caps_share": 0.0043,
+        "has_call_to_action": -0.0002,
+        "n_emojis": 0.001
+      }
+    },
+    "profile_weighted_means": {
+      "App Store": {
+        "n_bullets": 4.309,
+        "n_emojis": 0.0,
+        "n_social_proof": 0.167,
+        "has_call_to_action": 0.031,
+        "mentions_subscription": 0.162,
+        "has_contact": 0.248,
+        "mean_sentence_words": 12.169,
+        "mean_word_length": 5.39,
+        "caps_share": 0.053,
+        "title_word_rate": 3.977,
+        "non_ascii_share": 0.114
+      },
+      "Google Play": {
+        "n_bullets": 0.006,
+        "n_emojis": 0.684,
+        "n_social_proof": 0.136,
+        "has_call_to_action": 0.032,
+        "mentions_subscription": 0.118,
+        "has_contact": 0.158,
+        "mean_sentence_words": 20.951,
+        "mean_word_length": 5.369,
+        "caps_share": 0.051,
+        "title_word_rate": 3.966,
+        "non_ascii_share": 0.097
+      }
+    },
+    "tailoring": {
+      "copy_share": 0.58,
+      "tailored_share": 0.17,
+      "spearman_reach_pct_apple": -0.019,
+      "spearman_reach_pct_google": -0.016,
+      "coef_per_sd_play_reach": -0.053,
+      "p": 0.044,
+      "r2_play_plus_similarity": 0.531
+    }
+  }
+}
