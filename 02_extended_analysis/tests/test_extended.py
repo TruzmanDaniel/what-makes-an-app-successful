@@ -83,3 +83,92 @@ def test_save_results_merges_sections(tmp_path):
     fx.save_results("a", {"x": np.int64(1)}, p)
     r = fx.save_results("b", {"y": 2.5}, p)
     assert r == {"a": {"x": 1}, "b": {"y": 2.5}}
+
+
+# ---------------------------------------------------------------- 2.8 genre map
+
+
+def test_play_propensity_factors_and_small_genre_fallback():
+    gp = pd.DataFrame({
+        "genre_common": ["A"] * 4 + ["B"] * 4 + ["C"] * 2,
+        "installs_exact": [1000 * 10] * 8 + [10000, 10000],
+        "userRatingCount_global": [100] * 4 + [400] * 4 + [1, 1]})
+    p = fx.play_propensity(gp, min_apps=4).set_index("genre")
+    assert np.isclose(p.loc["A", "p_g"], 0.01) and np.isclose(p.loc["B", "p_g"], 0.04)
+    assert np.isclose(p.loc["A", "factor_g"], p.loc["A", "p_overall"] / 0.01)
+    assert p.loc["A", "factor_g"] > p.loc["B", "factor_g"] > 0   # rates less -> larger factor
+    assert p.loc["C", "factor_g"] == 1.0                          # fewer than min_apps
+
+
+def test_weighted_success_and_bootstrap():
+    assert np.isclose(fx.weighted_success([5, 50, 500], [1, 1, 2], 50), 3 / 4)
+    assert np.isnan(fx.weighted_success([], [], 10))
+    b = fx.bootstrap_success(np.array([0, 0, 100, 100]), np.ones(4), (50, 1000), n_boot=100, seed=0)
+    assert b[50][0] == 0.5 and b[50][1] <= 0.5 <= b[50][2] and b[1000] == (0.0, 0.0, 0.0)
+    assert fx.bootstrap_success(np.array([1, 2]), np.ones(2), (1,), 50, 0) == fx.bootstrap_success(
+        np.array([1, 2]), np.ones(2), (1,), 50, 0)  # fixed seed -> reproducible
+
+
+def _toy_cat():
+    n = 6
+    return pd.DataFrame({
+        "genre_common": ["A"] * n + ["B"] * n,
+        "weight_screen": [1, 1, 1, 1, 2, 2] + [1] * n,
+        "userRatingCount_us": [0, 5, 20, 2000, 2000, 50] + [0] * 5 + [100],
+        "days_since_update_us": [10, 400, 800, 10, 10, 10] + [10] * n,
+        "averageUserRating_us": [np.nan, 4.0, 4.0, 4.5, 4.5, 3.0] + [np.nan] * 5 + [4.0],
+        "is_free_us": [True, True, False, True, True, True] + [True] * n,
+        "release_date": pd.to_datetime(["2021-01-01"] * 12)})
+
+
+def test_genre_map_table_kish_active_and_percentiles():
+    cat = _toy_cat()
+    t = fx.genre_map_table(cat, pd.Series({"A": 2.0}), min_apps=3, n_boot=20)
+    cuts = fx.store_cutoffs(cat, pd.Series({"A": 2.0}))
+    a = t[(t.genre == "A") & (t["mode"] == "users") & (t.cohort == "all") & (t.threshold == "top10")].iloc[0]
+    w = np.array([1, 1, 1, 1, 2, 2.0])
+    assert np.isclose(a.n_eff, w.sum() ** 2 / (w ** 2).sum())
+    assert np.isclose(a.supply_active, 1 + 1 + 2 + 2)  # app 2 (400 days) is not active
+    assert np.isclose(a.share_stale_2y, 1 / 8)
+    assert np.isclose(a.share_paid, 1 / 8)
+    assert a.threshold_pct == 10 and np.isclose(a.threshold_count, cuts["users"]["top10"])
+    # success = weighted share with count (ratings x 2) >= the store-wide cutoff
+    cnt = np.array([0, 5, 20, 2000, 2000, 50.0]) * 2
+    assert np.isclose(a.success_rate, (w * (cnt >= a.threshold_count)).sum() / w.sum())
+    pop = t[(t.genre == "A") & (t["mode"] == "popularity") & (t.cohort == "all") & (t.threshold == "top5")].iloc[0]
+    raw = np.array([0, 5, 20, 2000, 2000, 50.0])
+    assert np.isclose(pop.success_rate, (w * (raw >= pop.threshold_count)).sum() / w.sum())
+    assert len(t) == 2 * 2 * 3 * 3
+    assert set(t.threshold) == {"top10", "top5", "top1"} and set(t.threshold_pct) == {10, 5, 1}
+    full = t[t.cohort.isin(["all", "2020-2023"])]   # 2016-2019 is empty in this toy table -> NaN rates
+    assert full["success_lo"].le(full["success_rate"]).all() and full["opportunity_score"].between(0, 1).all()
+    assert t[t.cohort == "2016-2019"]["success_rate"].isna().all()
+
+
+def test_store_wide_cutoff_same_across_genres_differs_between_lenses():
+    cat = _toy_cat()
+    factors = pd.Series({"A": 2.0})
+    t = fx.genre_map_table(cat, factors, min_apps=3, n_boot=20)
+    for mode in ("users", "popularity"):
+        for lab in ("top10", "top5", "top1"):
+            c = t[(t["mode"] == mode) & (t.threshold == lab)]["threshold_count"]
+            assert c.nunique() == 1                      # same cutoff for every genre and cohort
+    u = t[(t["mode"] == "users")].groupby("threshold")["threshold_count"].first()
+    p = t[(t["mode"] == "popularity")].groupby("threshold")["threshold_count"].first()
+    assert (u != p).any()                                # the lenses count differently
+    assert u["top10"] <= u["top5"] <= u["top1"]
+    # cutoffs use the whole frame: with min_apps=100 every genre is dropped, cutoffs are still defined
+    cuts = fx.store_cutoffs(cat, factors)
+    assert np.isclose(cuts["popularity"]["top1"], fa_wq(cat, 0.99))
+
+
+def fa_wq(cat, q):
+    import functions_analysis as fa
+    return float(fa.wquantile(cat["userRatingCount_us"].astype(float), cat["weight_screen"].astype(float), q)[0])
+
+
+def test_pct_rank_inversion_and_quadrants():
+    assert list(fx.pct_rank([1, 2, 3, 4])) == [0.25, 0.5, 0.75, 1.0]
+    assert list(fx.pct_rank([1, 2, 3, 4], invert=True)) == [1.0, 0.75, 0.5, 0.25]
+    q = fx.assign_quadrant([1, 2, 10, 20], [0.9, 0.1, 0.8, 0.2])
+    assert list(q) == ["Blue ocean", "Niche", "Battlefield", "Saturated"]

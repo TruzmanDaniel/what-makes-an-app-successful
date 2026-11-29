@@ -12,6 +12,7 @@ Three deeper looks at success, using data that 2.2 did not use: Play reviews, Ap
 | [`2.4_update_cadence.ipynb`](2.4_update_cadence.ipynb) | Is it how often, how regularly or what an update says that goes with success? | `version_history` (28k versions, 2,059 App Store apps) |
 | [`2.5_description_nlp.ipynb`](2.5_description_nlp.ipynb) | Does what the description says matter beyond its length? Do apps tailor their text per store? | `apps_text`, `gp_apps_text` |
 | [`2.6_developers_portfolio.ipynb`](2.6_developers_portfolio.ipynb) | *Planned.* Does the developer (experience, previous hit, focus, number of apps) go with the app's success? | full portfolio by `artistId` (App Store lookup, ~2,700 developers) |
+| [`2.8_map_by_genres.ipynb`](2.8_map_by_genres.ipynb) | Where should a new app compete? Genre opportunity map: supply, demand, chance of success for recent launches, quality bar, concentration | Apple catalogue (weighted) + Play installs for the rating propensity |
 | [`functions_extended.py`](functions_extended.py) | Feature builders: review aggregation, topic naming, release-note classifier, cadence rates, description features, cross-store text similarity | |
 
 ## Results
@@ -22,6 +23,7 @@ Three deeper looks at success, using data that 2.2 did not use: Play reviews, Ap
 | **Replying to reviews ≠ better rating** (2.3) | Developers reply to 34 % of reviews, mostly negative ones (57 % vs 42 % of positive), with a median delay of 2 days. Replies go with **bigger apps** (6× the installs), but have **no association with rating** after controls (p = 0.92). |
 | **The top updates monthly** (2.4) | Median updates per year: 0.5–1.5 in strata E0–E2, **12 in E5**. Frequency goes with **rating** (+0.14★ per SD, p = 0.016). Regularity and boilerplate notes ("bug fixes and performance improvements") show no association. Cadence adds nothing to reach beyond 2.2's variables. |
 | **Text adds a little, on Apple only** (2.5) | App Store reach R² 0.394 → 0.422 from writing signals: simpler words, contact details, subscription transparency, repeating the title's keywords. On Play: 0.523 → 0.530. ⚠️ The language of the text (`non_ascii_share`) looks like a driver of *US* reach but is a **market effect**, so it is reported separately. |
+| **Games is the only clear outlier** (2.8) | **17.7 %** of the games launched in 2020–23 reach the top 5 % of the store (next: Photo & Video, 10.1 %), but Games is also the most crowded and most abandoned genre. Business and Food & Drink are the hardest (1.5 %). Dashboard tables in `output/2.8_*.csv`. |
 | **Most apps copy their description** (2.5) | 58 % of the apps on both stores use the same text; tailoring shows **no association with reach**. |
 
 **Together.** Reach follows the listing (2.2). **Quality follows whether the app works**: reliability complaints, frequent updates. The store page cannot show that, which is why 2.2 could not predict rating.

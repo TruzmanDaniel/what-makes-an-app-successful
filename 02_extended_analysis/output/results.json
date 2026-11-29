@@ -310,5 +310,122 @@
       "p": 0.044,
       "r2_play_plus_similarity": 0.531
     }
+  },
+  "2.8_map_by_genres": {
+    "default_view": {
+      "mode": "users",
+      "cohort": "2020-2023",
+      "threshold": "top5"
+    },
+    "store_cutoffs": {
+      "users": {
+        "top10": 45.2,
+        "top5": 260.4,
+        "top1": 7242.8
+      },
+      "popularity": {
+        "top10": 42.0,
+        "top5": 244.4,
+        "top1": 6888.3
+      }
+    },
+    "genres_kept": [
+      "Games",
+      "Education",
+      "Business",
+      "Utilities",
+      "Lifestyle",
+      "Health & Fitness",
+      "Productivity",
+      "Food & Drink",
+      "Finance",
+      "Entertainment",
+      "Shopping",
+      "Travel",
+      "Sports",
+      "Photo & Video",
+      "Music",
+      "Social Networking",
+      "Medical",
+      "Reference",
+      "News",
+      "Book",
+      "Navigation"
+    ],
+    "genres_dropped": {
+      "Graphics & Design": 133,
+      "Weather": 93,
+      "Developer Tools": 54,
+      "Stickers": 50,
+      "Magazines & Newspapers": 48
+    },
+    "propensity": {
+      "p_overall": 0.009911220148841719,
+      "factor_min": 0.6158422527450794,
+      "factor_min_genre": "Finance",
+      "factor_max": 1.4665749767458682,
+      "factor_max_genre": "Utilities"
+    },
+    "top5_opportunity": {
+      "Photo & Video": 0.762,
+      "Games": 0.738,
+      "Book": 0.726,
+      "Reference": 0.679,
+      "Entertainment": 0.643
+    },
+    "quadrants": {
+      "Blue ocean": [
+        "Book",
+        "Entertainment",
+        "News",
+        "Photo & Video",
+        "Reference"
+      ],
+      "Battlefield": [
+        "Education",
+        "Games",
+        "Health & Fitness",
+        "Lifestyle",
+        "Shopping",
+        "Utilities"
+      ],
+      "Niche": [
+        "Medical",
+        "Music",
+        "Navigation",
+        "Social Networking",
+        "Sports",
+        "Travel"
+      ],
+      "Saturated": [
+        "Business",
+        "Finance",
+        "Food & Drink",
+        "Productivity"
+      ]
+    },
+    "success_rate_default": {
+      "Games": 0.1768,
+      "Education": 0.0373,
+      "Business": 0.0154,
+      "Utilities": 0.063,
+      "Lifestyle": 0.0378,
+      "Health & Fitness": 0.0512,
+      "Productivity": 0.0328,
+      "Food & Drink": 0.0154,
+      "Finance": 0.0361,
+      "Entertainment": 0.0493,
+      "Shopping": 0.0508,
+      "Travel": 0.0364,
+      "Sports": 0.0275,
+      "Photo & Video": 0.1008,
+      "Music": 0.0286,
+      "Social Networking": 0.0365,
+      "Medical": 0.025,
+      "Reference": 0.0544,
+      "News": 0.0434,
+      "Book": 0.0596,
+      "Navigation": 0.014
+    }
   }
 }

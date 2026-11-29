@@ -1,4 +1,5 @@
-"""Feature builders for the extended analyses (notebooks 2.3-2.5): reviews, update cadence, description text.
+"""Feature builders for the extended analyses (notebooks 2.3-2.5, 2.8): reviews, update cadence, description text,
+genre opportunity map (2.8).
 
 Pure functions on DataFrames / strings, so they can be unit-tested; loading, frames, weights and models come from
 `functions_data` (fd) and `functions_analysis` (fa) in ../02_exploratory_analysis. Findings are associations.
@@ -258,3 +259,308 @@ def paired_cosine(texts_a, texts_b, min_df=2):
     sim = np.asarray(A.multiply(B).sum(axis=1)).ravel()  # rows are L2-normalised -> dot product = cosine
     sim[(pd.Series(a).str.strip() == "").to_numpy() | (pd.Series(b).str.strip() == "").to_numpy()] = np.nan
     return sim
+
+
+# ---- genre map (2.8)
+
+MODES = ("users", "popularity")
+COHORTS = {"all": None, "2016-2019": (2016, 2019), "2020-2023": (2020, 2023)}
+THRESHOLDS = {"top10": 10, "top5": 5, "top1": 1}   # label -> store-wide top share (%)
+DEFAULT_VIEW = ("users", "2020-2023", "top5")
+MODE_LABEL = {"users": "Users", "popularity": "Popularity"}
+SCORE_PARTS = ["pct_supply_active", "pct_demand_per_active_app", "pct_success_rate", "pct_concentration"]
+QUADRANT_NAMES = {(True, True): "Blue ocean", (False, True): "Battlefield", (True, False): "Niche",
+                  (False, False): "Saturated"}  # key: (low supply, high success)
+
+
+def play_propensity(gp, min_installs=1000, min_apps=150):
+    """Ratings per install by genre on Google Play, and the factor that turns Apple ratings into 'users'.
+
+    gp: clean Play table (genre_common, installs_exact, userRatingCount_global). Only apps with more than
+    `min_installs` installs and a rating count are used. p_g = median(ratings / installs) by genre;
+    factor_g = p_overall / p_g (1 for genres with fewer than `min_apps` such apps). Columns: genre, n_play, p_g,
+    factor_g, p_overall.
+    """
+    d = gp[(gp["installs_exact"] > min_installs) & gp["userRatingCount_global"].notna()].copy()
+    d["ratio"] = d["userRatingCount_global"].astype(float) / d["installs_exact"].astype(float)
+    p_all = d["ratio"].median()
+    g = d.groupby("genre_common")["ratio"].agg(n_play="size", p_g="median").reset_index()
+    g = g.rename(columns={"genre_common": "genre"})
+    g["factor_g"] = np.where(g["n_play"] >= min_apps, p_all / g["p_g"], 1.0)
+    g["p_overall"] = p_all
+    return g
+
+
+def pct_rank(values, invert=False):
+    """Percentile rank across genres in (0, 1]; 1 = best. invert=True: lower values are better."""
+    return pd.Series(values, dtype=float).rank(pct=True, ascending=not invert).to_numpy()
+
+
+def assign_quadrant(x, y):
+    """Quadrant by medians across genres: x = active supply (low = left), y = success rate (high = top).
+
+    Blue ocean = low supply and high success; Battlefield = high and high; Niche = low and low;
+    Saturated = high supply and low success. Values at the median count as low supply / high success.
+    """
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    if np.isnan(x).all() or np.isnan(y).all():
+        return np.full(len(x), None, dtype=object)
+    mx, my = np.nanmedian(x), np.nanmedian(y)
+    out = [QUADRANT_NAMES[(xi <= mx, yi >= my)] if not (np.isnan(xi) or np.isnan(yi)) else None
+           for xi, yi in zip(x, y)]
+    return np.array(out, dtype=object)
+
+
+def store_cutoffs(cat, factors, quantiles=THRESHOLDS):
+    """Store-wide success cutoffs per lens: weighted (1 - top %) quantile of the count over the WHOLE catalogue.
+
+    cat: catalogue frame (genre_common, weight_screen, userRatingCount_us), all genres and launch years.
+    Users lens count = ratings x genre factor (missing genres use 1); popularity = raw ratings. Returns
+    {mode: {label: cutoff}}; the same cutoff then applies to every genre and cohort of that lens.
+    """
+    import functions_analysis as fa
+    raw = cat["userRatingCount_us"].astype(float).fillna(0).to_numpy()
+    w = cat["weight_screen"].astype(float).to_numpy()
+    f = cat["genre_common"].map(factors).fillna(1.0).to_numpy()
+    out = {}
+    for mode, cnt in (("users", raw * f), ("popularity", raw)):
+        out[mode] = {lab: float(fa.wquantile(cnt, w, 1 - pct / 100)[0]) for lab, pct in quantiles.items()}
+    return out
+
+
+def weighted_success(count, w, threshold):
+    """Weighted share of apps whose count reaches the threshold."""
+    count, w = np.asarray(count, float), np.asarray(w, float)
+    return float(np.sum(w * (count >= threshold)) / np.sum(w)) if len(w) and np.sum(w) > 0 else np.nan
+
+
+def bootstrap_success(count, w, thresholds, n_boot=200, seed=0):
+    """Weighted success rate per threshold with a 95 % percentile bootstrap CI (apps resampled, weights carried).
+
+    Returns {threshold: (rate, lo, hi)}. All thresholds share the same resamples.
+    """
+    count, w = np.asarray(count, float), np.asarray(w, float)
+    n = len(w)
+    if n == 0:
+        return {t: (np.nan, np.nan, np.nan) for t in thresholds}
+    idx = np.random.default_rng(seed).integers(0, n, size=(n_boot, n))
+    wb, cb = w[idx], count[idx]
+    out = {}
+    for t in thresholds:
+        boot = (wb * (cb >= t)).sum(axis=1) / wb.sum(axis=1)
+        out[t] = (weighted_success(count, w, t), *np.percentile(boot, [2.5, 97.5]))
+    return out
+
+
+def launch_year_cohort(year, cohort):
+    """Boolean mask: launch year inside the cohort ('all' keeps everything)."""
+    rng = COHORTS[cohort]
+    return np.ones(len(year), bool) if rng is None else ((year >= rng[0]) & (year <= rng[1])).to_numpy()
+
+
+def genre_map_table(cat, factors, min_apps=200, n_boot=200, seed=0, active_days=365, stale_days=730):
+    """Long opportunity table: one row per genre x mode x cohort x threshold (see notebook 2.8, section 9).
+
+    cat: catalogue frame (genre_common, weight_screen, userRatingCount_us, days_since_update_us,
+    averageUserRating_us, is_free_us, release_date). factors: Series genre -> factor_g for the 'users' mode
+    (missing genres use 1). Genres with fewer than `min_apps` sample apps are dropped.
+    Success = reaching the store-wide cutoff (`store_cutoffs`, computed on the whole `cat` before dropping genres):
+    `threshold` is "top10" / "top5" / "top1", with `threshold_pct` and `threshold_count` (the cutoff of that lens).
+    """
+    import functions_analysis as fa
+    d = cat.copy()
+    d["w"] = d["weight_screen"].astype(float)
+    d["raw"] = d["userRatingCount_us"].astype(float).fillna(0)
+    d["year"] = d["release_date"].dt.year
+    cuts = store_cutoffs(cat, factors)
+    keep = d["genre_common"].value_counts()
+    keep = keep[keep >= min_apps].index
+    rows = []
+    for genre in keep:
+        g = d[d["genre_common"] == genre]
+        w = g["w"].to_numpy()
+        active = (g["days_since_update_us"] <= active_days).to_numpy()
+        base = {
+            "genre": genre, "n_sample": len(g), "n_eff": float(w.sum() ** 2 / (w ** 2).sum()),
+            "supply_total": w.sum(), "supply_active": w[active].sum(),
+            "share_active": w[active].sum() / w.sum(),
+            "share_stale_2y": w[(g["days_since_update_us"] > stale_days).to_numpy()].sum() / w.sum(),
+            "share_paid": w[(g["is_free_us"] == False).to_numpy()].sum() / w.sum(),  # noqa: E712
+        }
+        rated = (g["raw"] >= 10).to_numpy() & g["averageUserRating_us"].notna().to_numpy()
+        base["quality_bar"] = (float(fa.wquantile(g["averageUserRating_us"].to_numpy()[rated], w[rated], 0.5)[0])
+                               if rated.any() else np.nan)
+        for mode in MODES:
+            f = float(factors.get(genre, 1.0)) if mode == "users" else 1.0
+            cnt = g["raw"].to_numpy() * f
+            demand = float(np.sum(w * cnt))
+            conc = fa.top_share(pd.DataFrame({"c": cnt}), "c", w, top=0.01)
+            for cohort in COHORTS:
+                m = launch_year_cohort(g["year"], cohort)
+                boot = bootstrap_success(cnt[m], w[m], list(cuts[mode].values()), n_boot, seed)
+                for t, pct in THRESHOLDS.items():
+                    r, lo, hi = boot[cuts[mode][t]]
+                    rows.append({**base, "mode": mode, "cohort": cohort, "threshold": t, "threshold_pct": pct,
+                                 "threshold_count": cuts[mode][t], "n_cohort": int(m.sum()),
+                                 "demand_total": demand, "demand_per_app": demand / w.sum(),
+                                 "demand_per_active_app": demand / base["supply_active"],
+                                 "success_rate": r, "success_lo": lo, "success_hi": hi, "concentration": conc})
+    out = pd.DataFrame(rows)
+    keys = ["mode", "cohort", "threshold"]
+    grp = out.groupby(keys)
+    out["pct_supply_active"] = grp["supply_active"].transform(lambda s: pct_rank(s, invert=True))
+    out["pct_demand_per_active_app"] = grp["demand_per_active_app"].transform(pct_rank)
+    out["pct_success_rate"] = grp["success_rate"].transform(pct_rank)
+    out["pct_concentration"] = grp["concentration"].transform(lambda s: pct_rank(s, invert=True))
+    out["opportunity_score"] = out[SCORE_PARTS].mean(axis=1, skipna=False)
+    out["quadrant"] = None
+    for _, ix in grp.groups.items():
+        out.loc[ix, "quadrant"] = assign_quadrant(out.loc[ix, "supply_active"], out.loc[ix, "success_rate"])
+    return out
+
+
+def genre_launches(cat, genres, factors, active_days=365, top="top5", years=range(2008, 2027)):
+    """Weighted launches per genre x launch year: all, still active, and reaching each lens's store-wide `top` cutoff."""
+    cuts = store_cutoffs(cat, factors)
+    d = cat[cat["genre_common"].isin(genres)].copy()
+    d["w"] = d["weight_screen"].astype(float)
+    d["year"] = d["release_date"].dt.year
+    raw = d["userRatingCount_us"].astype(float).fillna(0)
+    f = d["genre_common"].map(factors).fillna(1.0)
+    d["launches"] = d["w"]
+    d["launches_active"] = d["w"] * (d["days_since_update_us"] <= active_days)
+    d[f"hits_{top}_users"] = d["w"] * ((raw * f) >= cuts["users"][top])
+    d[f"hits_{top}_popularity"] = d["w"] * (raw >= cuts["popularity"][top])
+    cols = ["launches", "launches_active", f"hits_{top}_users", f"hits_{top}_popularity"]
+    t = d[d["year"].isin(list(years))].groupby(["genre_common", "year"])[cols].sum()
+    t.index.names = ["genre", "year"]
+    full = pd.MultiIndex.from_product([sorted(genres), list(years)], names=["genre", "year"])
+    return t.reindex(full, fill_value=0.0).reset_index()
+
+
+def label_positions(xy, labels, ax, radii_px, fontsize=8):
+    """Greedy label placement: per bubble try offsets around it (outside its radius), keep the least overlapping.
+
+    Overlap = area shared with already placed labels + penalty for covering any bubble (display coordinates).
+    """
+    fig = ax.figure
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    pts = ax.transData.transform(np.asarray(xy, float))
+    radii = np.asarray(radii_px, float)
+    boxes = []
+    for i in np.argsort(-radii):  # big bubbles first
+        r = radii[i] + 9
+        offsets = [(0, r), (0, -r), (r + 25, 0), (-r - 25, 0), (r * 0.75 + 20, r * 0.75), (-r * 0.75 - 20, r * 0.75),
+                   (r * 0.75 + 20, -r * 0.75), (-r * 0.75 - 20, -r * 0.75), (0, r + 14), (0, -r - 14)]
+        best = None
+        for dx, dy in offsets:
+            t = ax.annotate(labels[i], xy=xy[i], xytext=(dx, dy), textcoords="offset pixels", fontsize=fontsize,
+                            ha="center", va="center", zorder=6)
+            bb = t.get_window_extent(renderer)
+            overlap = sum(max(0, min(bb.x1, b.x1) - max(bb.x0, b.x0)) * max(0, min(bb.y1, b.y1) - max(bb.y0, b.y0))
+                          for b in boxes)
+            for j, p in enumerate(pts):  # distance from bubble centre to the label box
+                cx, cy = min(max(p[0], bb.x0), bb.x1), min(max(p[1], bb.y0), bb.y1)
+                if j != i and np.hypot(p[0] - cx, p[1] - cy) < radii[j] + 2:
+                    overlap += 500
+            if best is None or overlap < best[0]:
+                if best is not None:
+                    best[1].remove()
+                best = (overlap, t, bb)
+            else:
+                t.remove()
+            if overlap == 0:
+                break
+        boxes.append(best[2])
+    return boxes
+
+
+def plot_opportunity_map(view, ax, title=None):
+    """Static bubble chart of one view (rows = genres): x active supply (log), y success rate, size demand per
+    active app, colour quality bar, dashed median lines and quadrant names."""
+    from matplotlib.ticker import FuncFormatter, MultipleLocator, PercentFormatter
+    v = view.dropna(subset=["supply_active", "success_rate"]).reset_index(drop=True)
+    mx, my = v["supply_active"].median(), v["success_rate"].median()
+    size = 80 + 1400 * np.sqrt(v["demand_per_active_app"] / v["demand_per_active_app"].max())
+    sc = ax.scatter(v["supply_active"], v["success_rate"], s=size, c=v["quality_bar"], cmap="viridis", alpha=0.75,
+                    edgecolor="white", linewidth=0.8, zorder=3)
+    ax.set_xscale("log")
+    ax.axvline(mx, color="#8e8e93", ls="--", lw=1, zorder=1)
+    ax.axhline(my, color="#8e8e93", ls="--", lw=1, zorder=1)
+    ax.margins(x=0.12)
+    ax.set_ylim(-0.004, v["success_rate"].max() * 1.18)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:,.0f}"))
+    ax.xaxis.set_minor_formatter(FuncFormatter(lambda x, _: f"{x:,.0f}" if x / 10 ** np.floor(np.log10(x)) in (2, 3, 5) else ""))
+    xl, yl = ax.get_xlim(), ax.get_ylim()
+    for (low, high), name in QUADRANT_NAMES.items():
+        x = xl[0] * 1.05 if low else xl[1] / 1.05
+        y = yl[1] - (yl[1] - yl[0]) * 0.03 if high else yl[0] + (yl[1] - yl[0]) * 0.03
+        ax.text(x, y, name.upper(), color="#8e8e93", fontsize=10, fontweight="bold", ha="left" if low else "right",
+                va="top" if high else "bottom", zorder=2)
+    radii = np.sqrt(size / np.pi) * ax.figure.dpi / 72
+    label_positions(list(zip(v["supply_active"], v["success_rate"])), list(v["genre"]), ax, radii)
+    ax.set_xlabel("Active apps (updated in the last 12 months, log scale)")
+    ax.set_ylabel("Chance of success (share of launches in the top of the store)")
+    ax.yaxis.set_major_locator(MultipleLocator(0.02))
+    ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    if title:
+        ax.set_title(title)
+    return sc
+
+
+def opportunity_html(long, path, default=DEFAULT_VIEW):
+    """Interactive Plotly bubble chart (one dropdown: lens x cohort x store-wide top share) written to `path` (CDN plotly.js)."""
+    import plotly.graph_objects as go
+    combos = [(m, c, t) for m in MODES for c in COHORTS for t in THRESHOLDS]
+    combos.sort(key=lambda k: k != default)  # default first (visible at load)
+    fig = go.Figure()
+    for (m, c, t) in combos:
+        v = long[(long["mode"] == m) & (long["cohort"] == c) & (long["threshold"] == t)].dropna(
+            subset=["supply_active", "success_rate"])
+        size = 12 + 48 * np.sqrt(v["demand_per_active_app"] / v["demand_per_active_app"].max())
+        cd = v[["quadrant", "n_sample", "supply_active", "share_active", "share_stale_2y", "demand_per_active_app",
+                "success_rate", "success_lo", "success_hi", "quality_bar", "concentration", "share_paid",
+                "opportunity_score"]].to_numpy()
+        fig.add_trace(go.Scatter(
+            x=v["supply_active"], y=v["success_rate"], mode="markers+text", text=v["genre"],
+            textposition="top center", textfont=dict(size=10), customdata=cd, visible=(m, c, t) == default,
+            marker=dict(size=size, sizemode="diameter", color=v["quality_bar"], coloraxis="coloraxis", opacity=0.8,
+                        line=dict(color="white", width=1)),
+            hovertemplate=("<b>%{text}</b> (%{customdata[0]})<br>sample apps: %{customdata[1]:,.0f}<br>"
+                           "active apps: %{customdata[2]:,.0f} (%{customdata[3]:.0%} of genre; stale 2y+: "
+                           "%{customdata[4]:.0%})<br>demand per active app: %{customdata[5]:,.0f}<br>"
+                           "chance of success: %{customdata[6]:.1%} [%{customdata[7]:.1%}, %{customdata[8]:.1%}]<br>"
+                           "quality bar (median rating): %{customdata[9]:.2f}<br>top-1% concentration: "
+                           "%{customdata[10]:.0%}<br>paid apps: %{customdata[11]:.1%}<br>"
+                           "opportunity score: %{customdata[12]:.2f}<extra></extra>")))
+
+    def shapes(m, c, t):
+        v = long[(long["mode"] == m) & (long["cohort"] == c) & (long["threshold"] == t)]
+        my, mxx = v["success_rate"].median(), v["supply_active"].median()
+        line = dict(color="#8e8e93", dash="dash", width=1)
+        return [dict(type="line", xref="x", yref="paper", x0=mxx, x1=mxx, y0=0, y1=1, line=line),
+                dict(type="line", xref="paper", yref="y", x0=0, x1=1, y0=my, y1=my, line=line)]
+
+    def title(m, c, t):
+        return f"Genre opportunity map: {MODE_LABEL[m]} lens, launched {c}, success = top {THRESHOLDS[t]} % of the store"
+
+    buttons = []
+    for i, (m, c, t) in enumerate(combos):
+        vis = [j == i for j in range(len(combos))]
+        buttons.append(dict(label=f"{MODE_LABEL[m]} | launched {c} | top {THRESHOLDS[t]} % of store", method="update",
+                            args=[{"visible": vis}, {"shapes": shapes(m, c, t), "title.text": title(m, c, t)}]))
+    ymax = long["success_rate"].max() * 1.15
+    fig.update_layout(
+        title=title(*default),
+        xaxis=dict(title="Active apps (updated in the last 12 months, log scale)", type="log"),
+        yaxis=dict(title="Chance of success", tickformat=".0%", dtick=0.02, range=[0, ymax]),
+        coloraxis=dict(colorscale="Viridis", colorbar=dict(title="Quality bar<br>(median rating)")),
+        shapes=shapes(*default), template="plotly_white", height=720, margin=dict(t=120),
+        updatemenus=[dict(buttons=buttons, direction="down", x=0, y=1.12, xanchor="left", yanchor="top",
+                          active=0, showactive=True)],
+        annotations=[dict(text="Bubble size = demand per active app. Dashed lines = medians across genres.",
+                          xref="paper", yref="paper", x=1, y=1.08, xanchor="right", showarrow=False,
+                          font=dict(size=11, color="#6e6e73"))])
+    fig.write_html(str(path), include_plotlyjs="cdn")
+    return fig
