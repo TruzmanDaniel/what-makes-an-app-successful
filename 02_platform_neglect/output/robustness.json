@@ -1,0 +1,30 @@
+[
+ {
+  "group":"both current",
+  "weighted catalogue · n":578.0,
+  "weighted catalogue · gap_weighted":-0.1741467053,
+  "≥ 50 ratings each · n":4613,
+  "≥ 50 ratings each · gap_mean":-0.2506025848
+ },
+ {
+  "group":"Android neglected",
+  "weighted catalogue · n":22.0,
+  "weighted catalogue · gap_weighted":-0.4088437662,
+  "≥ 50 ratings each · n":72,
+  "≥ 50 ratings each · gap_mean":-0.4835306111
+ },
+ {
+  "group":"iOS neglected",
+  "weighted catalogue · n":75.0,
+  "weighted catalogue · gap_weighted":-0.045328824,
+  "≥ 50 ratings each · n":199,
+  "≥ 50 ratings each · gap_mean":-0.1691872106
+ },
+ {
+  "group":"both stale",
+  "weighted catalogue · n":316.0,
+  "weighted catalogue · gap_weighted":-0.1855353006,
+  "≥ 50 ratings each · n":630,
+  "≥ 50 ratings each · gap_mean":-0.280752777
+ }
+]

@@ -1,0 +1,242 @@
+{
+  "apps_both_stores": 16937,
+  "apps_rated_both": 7065,
+  "fresh_days": 90,
+  "stale_days": [
+    180,
+    365
+  ],
+  "gap_all_apps": -0.236,
+  "groups": {
+    "> 6 months | both current": {
+      "n": 5078,
+      "gap_mean": -0.24,
+      "change_vs_baseline": 0.0,
+      "change_ci_low": 0.0,
+      "change_ci_high": 0.0,
+      "reliable": true
+    },
+    "> 6 months | Android neglected": {
+      "n": 86,
+      "gap_mean": -0.434,
+      "change_vs_baseline": -0.193,
+      "change_ci_low": -0.319,
+      "change_ci_high": -0.068,
+      "reliable": true
+    },
+    "> 6 months | iOS neglected": {
+      "n": 260,
+      "gap_mean": -0.108,
+      "change_vs_baseline": 0.132,
+      "change_ci_low": 0.071,
+      "change_ci_high": 0.191,
+      "reliable": true
+    },
+    "> 6 months | both stale": {
+      "n": 843,
+      "gap_mean": -0.229,
+      "change_vs_baseline": 0.011,
+      "change_ci_low": -0.031,
+      "change_ci_high": 0.053,
+      "reliable": true
+    },
+    "> 1 year | both current": {
+      "n": 5078,
+      "gap_mean": -0.24,
+      "change_vs_baseline": 0.0,
+      "change_ci_low": 0.0,
+      "change_ci_high": 0.0,
+      "reliable": true
+    },
+    "> 1 year | Android neglected": {
+      "n": 43,
+      "gap_mean": -0.529,
+      "change_vs_baseline": -0.289,
+      "change_ci_low": -0.49,
+      "change_ci_high": -0.094,
+      "reliable": true
+    },
+    "> 1 year | iOS neglected": {
+      "n": 155,
+      "gap_mean": -0.14,
+      "change_vs_baseline": 0.1,
+      "change_ci_low": 0.033,
+      "change_ci_high": 0.167,
+      "reliable": true
+    },
+    "> 1 year | both stale": {
+      "n": 397,
+      "gap_mean": -0.221,
+      "change_vs_baseline": 0.019,
+      "change_ci_low": -0.046,
+      "change_ci_high": 0.08,
+      "reliable": true
+    }
+  },
+  "regression": [
+    {
+      "group": "Android neglected",
+      "coef_stars": -0.207,
+      "ci_low": -0.336,
+      "ci_high": -0.079,
+      "p": 0.002,
+      "n": 86,
+      "definition": "> 6 months",
+      "model": "A: genre + age + size",
+      "r2": 0.03,
+      "n_model": 6267
+    },
+    {
+      "group": "iOS neglected",
+      "coef_stars": 0.122,
+      "ci_low": 0.059,
+      "ci_high": 0.185,
+      "p": 0.0,
+      "n": 260,
+      "definition": "> 6 months",
+      "model": "A: genre + age + size",
+      "r2": 0.03,
+      "n_model": 6267
+    },
+    {
+      "group": "both stale",
+      "coef_stars": 0.004,
+      "ci_low": -0.044,
+      "ci_high": 0.051,
+      "p": 0.883,
+      "n": 843,
+      "definition": "> 6 months",
+      "model": "A: genre + age + size",
+      "r2": 0.03,
+      "n_model": 6267
+    },
+    {
+      "group": "Android neglected",
+      "coef_stars": -0.15,
+      "ci_low": -0.275,
+      "ci_high": -0.025,
+      "p": 0.019,
+      "n": 86,
+      "definition": "> 6 months",
+      "model": "B: A + relative reach",
+      "r2": 0.053,
+      "n_model": 6267
+    },
+    {
+      "group": "iOS neglected",
+      "coef_stars": 0.11,
+      "ci_low": 0.049,
+      "ci_high": 0.172,
+      "p": 0.0,
+      "n": 260,
+      "definition": "> 6 months",
+      "model": "B: A + relative reach",
+      "r2": 0.053,
+      "n_model": 6267
+    },
+    {
+      "group": "both stale",
+      "coef_stars": 0.011,
+      "ci_low": -0.035,
+      "ci_high": 0.058,
+      "p": 0.629,
+      "n": 843,
+      "definition": "> 6 months",
+      "model": "B: A + relative reach",
+      "r2": 0.053,
+      "n_model": 6267
+    },
+    {
+      "group": "Android neglected",
+      "coef_stars": -0.272,
+      "ci_low": -0.472,
+      "ci_high": -0.072,
+      "p": 0.008,
+      "n": 43,
+      "definition": "> 1 year",
+      "model": "A: genre + age + size",
+      "r2": 0.029,
+      "n_model": 5673
+    },
+    {
+      "group": "iOS neglected",
+      "coef_stars": 0.1,
+      "ci_low": 0.029,
+      "ci_high": 0.171,
+      "p": 0.006,
+      "n": 155,
+      "definition": "> 1 year",
+      "model": "A: genre + age + size",
+      "r2": 0.029,
+      "n_model": 5673
+    },
+    {
+      "group": "both stale",
+      "coef_stars": 0.02,
+      "ci_low": -0.047,
+      "ci_high": 0.087,
+      "p": 0.561,
+      "n": 397,
+      "definition": "> 1 year",
+      "model": "A: genre + age + size",
+      "r2": 0.029,
+      "n_model": 5673
+    },
+    {
+      "group": "Android neglected",
+      "coef_stars": -0.226,
+      "ci_low": -0.42,
+      "ci_high": -0.033,
+      "p": 0.022,
+      "n": 43,
+      "definition": "> 1 year",
+      "model": "B: A + relative reach",
+      "r2": 0.051,
+      "n_model": 5673
+    },
+    {
+      "group": "iOS neglected",
+      "coef_stars": 0.082,
+      "ci_low": 0.013,
+      "ci_high": 0.152,
+      "p": 0.021,
+      "n": 155,
+      "definition": "> 1 year",
+      "model": "B: A + relative reach",
+      "r2": 0.051,
+      "n_model": 5673
+    },
+    {
+      "group": "both stale",
+      "coef_stars": 0.022,
+      "ci_low": -0.044,
+      "ci_high": 0.089,
+      "p": 0.513,
+      "n": 397,
+      "definition": "> 1 year",
+      "model": "B: A + relative reach",
+      "r2": 0.051,
+      "n_model": 5673
+    }
+  ],
+  "genres_in_filter": [
+    "All genres",
+    "Business",
+    "Education",
+    "Entertainment",
+    "Finance",
+    "Food & Drink",
+    "Games",
+    "Health & Fitness",
+    "Lifestyle",
+    "Medical",
+    "Music",
+    "Photo & Video",
+    "Productivity",
+    "Shopping",
+    "Social Networking",
+    "Sports",
+    "Travel",
+    "Utilities"
+  ]
+}

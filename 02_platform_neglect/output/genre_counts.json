@@ -1,0 +1,274 @@
+[
+ {
+  "genre":"Business",
+  "both current":241,
+  "Android neglected":3,
+  "iOS neglected":8,
+  "both stale":20,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Education",
+  "both current":339,
+  "Android neglected":12,
+  "iOS neglected":16,
+  "both stale":60,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Entertainment",
+  "both current":213,
+  "Android neglected":2,
+  "iOS neglected":4,
+  "both stale":37,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Finance",
+  "both current":445,
+  "Android neglected":4,
+  "iOS neglected":7,
+  "both stale":27,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Food & Drink",
+  "both current":152,
+  "Android neglected":2,
+  "iOS neglected":5,
+  "both stale":20,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Games",
+  "both current":1505,
+  "Android neglected":25,
+  "iOS neglected":143,
+  "both stale":425,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Health & Fitness",
+  "both current":358,
+  "Android neglected":8,
+  "iOS neglected":13,
+  "both stale":37,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Lifestyle",
+  "both current":122,
+  "Android neglected":3,
+  "iOS neglected":5,
+  "both stale":24,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Medical",
+  "both current":74,
+  "Android neglected":1,
+  "iOS neglected":3,
+  "both stale":15,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Music",
+  "both current":144,
+  "Android neglected":2,
+  "iOS neglected":2,
+  "both stale":17,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Photo & Video",
+  "both current":147,
+  "Android neglected":2,
+  "iOS neglected":4,
+  "both stale":13,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Productivity",
+  "both current":198,
+  "Android neglected":4,
+  "iOS neglected":3,
+  "both stale":25,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Shopping",
+  "both current":242,
+  "Android neglected":1,
+  "iOS neglected":2,
+  "both stale":16,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Social Networking",
+  "both current":169,
+  "Android neglected":2,
+  "iOS neglected":6,
+  "both stale":15,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Sports",
+  "both current":75,
+  "Android neglected":0,
+  "iOS neglected":5,
+  "both stale":7,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Travel",
+  "both current":278,
+  "Android neglected":5,
+  "iOS neglected":7,
+  "both stale":15,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Utilities",
+  "both current":102,
+  "Android neglected":3,
+  "iOS neglected":9,
+  "both stale":27,
+  "definition":"> 6 months"
+ },
+ {
+  "genre":"Business",
+  "both current":241,
+  "Android neglected":2,
+  "iOS neglected":5,
+  "both stale":11,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Education",
+  "both current":339,
+  "Android neglected":5,
+  "iOS neglected":6,
+  "both stale":32,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Entertainment",
+  "both current":213,
+  "Android neglected":2,
+  "iOS neglected":2,
+  "both stale":19,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Finance",
+  "both current":445,
+  "Android neglected":1,
+  "iOS neglected":5,
+  "both stale":10,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Food & Drink",
+  "both current":152,
+  "Android neglected":2,
+  "iOS neglected":3,
+  "both stale":8,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Games",
+  "both current":1505,
+  "Android neglected":9,
+  "iOS neglected":86,
+  "both stale":182,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Health & Fitness",
+  "both current":358,
+  "Android neglected":6,
+  "iOS neglected":6,
+  "both stale":17,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Lifestyle",
+  "both current":122,
+  "Android neglected":1,
+  "iOS neglected":4,
+  "both stale":14,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Medical",
+  "both current":74,
+  "Android neglected":0,
+  "iOS neglected":3,
+  "both stale":7,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Music",
+  "both current":144,
+  "Android neglected":2,
+  "iOS neglected":1,
+  "both stale":11,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Photo & Video",
+  "both current":147,
+  "Android neglected":2,
+  "iOS neglected":3,
+  "both stale":5,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Productivity",
+  "both current":198,
+  "Android neglected":1,
+  "iOS neglected":3,
+  "both stale":19,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Shopping",
+  "both current":242,
+  "Android neglected":1,
+  "iOS neglected":1,
+  "both stale":7,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Social Networking",
+  "both current":169,
+  "Android neglected":2,
+  "iOS neglected":3,
+  "both stale":7,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Sports",
+  "both current":75,
+  "Android neglected":0,
+  "iOS neglected":4,
+  "both stale":3,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Travel",
+  "both current":278,
+  "Android neglected":3,
+  "iOS neglected":4,
+  "both stale":7,
+  "definition":"> 1 year"
+ },
+ {
+  "genre":"Utilities",
+  "both current":102,
+  "Android neglected":2,
+  "iOS neglected":3,
+  "both stale":16,
+  "definition":"> 1 year"
+ }
+]
