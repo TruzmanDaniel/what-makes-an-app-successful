@@ -5,23 +5,23 @@
   },
   "quality": {
     "play_quadrants_pct": {
-      "Unsuccessful": 36.6,
-      "Popular but poorly rated": 31.1,
-      "Truly successful": 20.9,
-      "Niche gem": 11.4
+      "Unsuccessful": 33.9,
+      "Popular but poorly rated": 32.9,
+      "Truly successful": 21.8,
+      "Niche gem": 11.5
     },
-    "rho_reach_quality_play": 0.21,
-    "rho_reach_quality_apple": 0.49
+    "rho_reach_quality_play": 0.2,
+    "rho_reach_quality_apple": 0.48
   },
   "G1_definitions": [
     {
       "definition": "truly successful (main)",
-      "apps successful %": 23.5,
-      "Apple min-max %": "7-45",
+      "apps successful %": 11.4,
+      "Apple min-max %": "2-30",
       "Apple p": "< 0.003",
       "Play min-max %": "3-31",
       "Play p": "< 0.003",
-      "Apple vs Play (rho)": 0.91
+      "Apple vs Play (rho)": 0.94
     },
     {
       "definition": "reach only (first version)",
@@ -34,12 +34,12 @@
     },
     {
       "definition": "geometric mean (robustness)",
-      "apps successful %": 10.1,
-      "Apple min-max %": "1-26",
+      "apps successful %": 20.9,
+      "Apple min-max %": "11-31",
       "Apple p": "< 0.003",
       "Play min-max %": "3-22",
       "Play p": "< 0.003",
-      "Apple vs Play (rho)": 0.94
+      "Apple vs Play (rho)": 0.52
     }
   ],
   "G1": {
@@ -48,93 +48,93 @@
     "communities_100": 16,
     "modularity": 0.86,
     "apple": {
-      "min_pct": 7,
-      "max_pct": 45,
-      "mean_pct": 23.5,
+      "min_pct": 2,
+      "max_pct": 30,
+      "mean_pct": 11.4,
       "perm_p": 0.0,
       "perm_p_text": "< 0.003"
     },
     "play": {
       "min_pct": 3,
       "max_pct": 31,
-      "mean_pct": 11.1,
+      "mean_pct": 10.7,
       "perm_p": 0.0,
       "perm_p_text": "< 0.003"
     },
-    "assort_apple": 0.16,
+    "assort_apple": 0.19,
     "assort_play": 0.16,
-    "community_agreement_rho": 0.91,
+    "community_agreement_rho": 0.94,
     "nmi_genre": 0.09,
     "drivers": [
       {
         "feature": "screenshots",
-        "rho_success_apple": 0.86,
-        "p_success_apple": 0.0,
+        "rho_success_apple": 0.76,
+        "p_success_apple": 0.001,
         "rho_success_play": 0.74,
         "p_success_play": 0.001
       },
       {
         "feature": "iap",
-        "rho_success_apple": 0.55,
-        "p_success_apple": 0.028,
-        "rho_success_play": 0.55,
-        "p_success_play": 0.029
+        "rho_success_apple": 0.44,
+        "p_success_apple": 0.085,
+        "rho_success_play": 0.52,
+        "p_success_play": 0.039
       },
       {
         "feature": "size_mb",
-        "rho_success_apple": 0.54,
-        "p_success_apple": 0.033,
-        "rho_success_play": 0.72,
-        "p_success_play": 0.002
+        "rho_success_apple": 0.66,
+        "p_success_apple": 0.006,
+        "rho_success_play": 0.68,
+        "p_success_play": 0.004
       },
       {
         "feature": "data_shared",
-        "rho_success_apple": 0.34,
-        "p_success_apple": 0.199,
-        "rho_success_play": 0.38,
-        "p_success_play": 0.15
+        "rho_success_apple": 0.41,
+        "p_success_apple": 0.115,
+        "rho_success_play": 0.41,
+        "p_success_play": 0.11
       },
       {
         "feature": "languages",
         "rho_success_apple": -0.03,
         "p_success_apple": 0.918,
-        "rho_success_play": 0.03,
-        "p_success_play": 0.918
+        "rho_success_play": -0.08,
+        "p_success_play": 0.757
       },
       {
         "feature": "video",
-        "rho_success_apple": -0.01,
-        "p_success_apple": 0.97,
+        "rho_success_apple": 0.08,
+        "p_success_apple": 0.778,
         "rho_success_play": 0.08,
         "p_success_play": 0.778
       },
       {
         "feature": "ads",
-        "rho_success_apple": -0.27,
-        "p_success_apple": 0.314,
-        "rho_success_play": 0.04,
-        "p_success_play": 0.885
+        "rho_success_apple": -0.04,
+        "p_success_apple": 0.876,
+        "rho_success_play": 0.07,
+        "p_success_play": 0.786
       },
       {
         "feature": "age_years",
-        "rho_success_apple": -0.43,
-        "p_success_apple": 0.097,
-        "rho_success_play": -0.24,
-        "p_success_play": 0.362
+        "rho_success_apple": -0.23,
+        "p_success_apple": 0.393,
+        "rho_success_play": -0.23,
+        "p_success_play": 0.387
       },
       {
         "feature": "permissions",
-        "rho_success_apple": -0.48,
-        "p_success_apple": 0.062,
-        "rho_success_play": -0.52,
-        "p_success_play": 0.039
+        "rho_success_apple": -0.49,
+        "p_success_apple": 0.056,
+        "rho_success_play": -0.57,
+        "p_success_play": 0.021
       },
       {
         "feature": "days_since_update",
-        "rho_success_apple": -0.78,
-        "p_success_apple": 0.0,
-        "rho_success_play": -0.69,
-        "p_success_play": 0.003
+        "rho_success_apple": -0.65,
+        "p_success_apple": 0.006,
+        "rho_success_play": -0.64,
+        "p_success_play": 0.008
       }
     ]
   },
@@ -143,9 +143,9 @@
     "communities": 25,
     "modularity": 0.85,
     "success": {
-      "min_pct": 8,
-      "max_pct": 47,
-      "mean_pct": 25.0,
+      "min_pct": 1,
+      "max_pct": 29,
+      "mean_pct": 11.8,
       "perm_p": 0.0,
       "perm_p_text": "< 0.003"
     },
@@ -153,28 +153,28 @@
     "drivers": [
       {
         "feature": "days_since_update",
-        "rho_success": -0.55,
-        "p_success": 0.005
+        "rho_success": -0.51,
+        "p_success": 0.008
       },
       {
         "feature": "screenshots",
-        "rho_success": 0.71,
+        "rho_success": 0.65,
         "p_success": 0.0
       },
       {
         "feature": "size_mb",
-        "rho_success": 0.61,
-        "p_success": 0.001
+        "rho_success": 0.72,
+        "p_success": 0.0
       },
       {
         "feature": "languages",
-        "rho_success": 0.36,
-        "p_success": 0.08
+        "rho_success": 0.42,
+        "p_success": 0.038
       },
       {
         "feature": "age_years",
-        "rho_success": -0.4,
-        "p_success": 0.048
+        "rho_success": -0.37,
+        "p_success": 0.066
       }
     ]
   },
@@ -299,107 +299,107 @@
     "rho_success_apple_vs_play": 0.75
   },
   "G6": {
-    "sources": 1920,
-    "positives": 3930,
-    "negatives": 19649,
+    "sources": 1895,
+    "positives": 3889,
+    "negatives": 19444,
     "odds": [
       {
         "variable": "A\u2013B \u00b7 same developer",
-        "odds_ratio": 5.854,
-        "ci_low": 4.203,
-        "ci_high": 8.153,
+        "odds_ratio": 5.07,
+        "ci_low": 3.716,
+        "ci_high": 6.917,
         "p": 0.0
       },
       {
         "variable": "B \u00b7 installs (log)",
-        "odds_ratio": 2.176,
-        "ci_low": 2.02,
-        "ci_high": 2.344,
+        "odds_ratio": 2.115,
+        "ci_low": 1.966,
+        "ci_high": 2.275,
         "p": 0.0
       },
       {
         "variable": "A\u2013B \u00b7 description similarity",
-        "odds_ratio": 1.646,
-        "ci_low": 1.574,
-        "ci_high": 1.721,
+        "odds_ratio": 1.596,
+        "ci_low": 1.527,
+        "ci_high": 1.668,
         "p": 0.0
       },
       {
         "variable": "A\u2013B \u00b7 same age rating",
-        "odds_ratio": 1.364,
-        "ci_low": 1.228,
-        "ci_high": 1.516,
+        "odds_ratio": 1.396,
+        "ci_low": 1.256,
+        "ci_high": 1.55,
         "p": 0.0
       },
       {
         "variable": "B \u00b7 reliable rating",
-        "odds_ratio": 1.288,
-        "ci_low": 1.22,
-        "ci_high": 1.36,
+        "odds_ratio": 1.295,
+        "ci_low": 1.226,
+        "ci_high": 1.367,
         "p": 0.0
       },
       {
         "variable": "A\u2013B \u00b7 same ads",
-        "odds_ratio": 1.209,
-        "ci_low": 1.093,
-        "ci_high": 1.338,
-        "p": 0.0
+        "odds_ratio": 1.138,
+        "ci_low": 1.029,
+        "ci_high": 1.259,
+        "p": 0.012
       },
       {
         "variable": "B \u00b7 app age (log)",
-        "odds_ratio": 1.037,
-        "ci_low": 0.98,
-        "ci_high": 1.097,
-        "p": 0.205
-      },
-      {
-        "variable": "A\u2013B \u00b7 same in-app purchases",
-        "odds_ratio": 1.027,
-        "ci_low": 0.917,
-        "ci_high": 1.151,
-        "p": 0.642
+        "odds_ratio": 1.029,
+        "ci_low": 0.973,
+        "ci_high": 1.088,
+        "p": 0.314
       },
       {
         "variable": "B \u00b7 screenshots",
-        "odds_ratio": 1.01,
-        "ci_low": 0.962,
-        "ci_high": 1.061,
-        "p": 0.683
+        "odds_ratio": 1.016,
+        "ci_low": 0.967,
+        "ci_high": 1.067,
+        "p": 0.526
       },
       {
-        "variable": "B \u00b7 in-app purchases",
-        "odds_ratio": 0.977,
-        "ci_low": 0.87,
-        "ci_high": 1.096,
-        "p": 0.687
+        "variable": "A\u2013B \u00b7 same in-app purchases",
+        "odds_ratio": 0.995,
+        "ci_low": 0.888,
+        "ci_high": 1.115,
+        "p": 0.933
       },
       {
         "variable": "B \u00b7 target SDK",
-        "odds_ratio": 0.966,
-        "ci_low": 0.913,
-        "ci_high": 1.021,
-        "p": 0.222
+        "odds_ratio": 0.983,
+        "ci_low": 0.928,
+        "ci_high": 1.042,
+        "p": 0.571
+      },
+      {
+        "variable": "B \u00b7 in-app purchases",
+        "odds_ratio": 0.944,
+        "ci_low": 0.841,
+        "ci_high": 1.058,
+        "p": 0.321
       },
       {
         "variable": "B \u00b7 days since update (log)",
-        "odds_ratio": 0.728,
-        "ci_low": 0.689,
-        "ci_high": 0.77,
+        "odds_ratio": 0.725,
+        "ci_low": 0.686,
+        "ci_high": 0.767,
+        "p": 0.0
+      },
+      {
+        "variable": "B \u00b7 has video",
+        "odds_ratio": 0.699,
+        "ci_low": 0.631,
+        "ci_high": 0.775,
         "p": 0.0
       },
       {
         "variable": "A\u2013B \u00b7 same price model",
-        "odds_ratio": 0.692,
-        "ci_low": 0.446,
-        "ci_high": 1.075,
-        "p": 0.102
-      },
-      {
-        "variable": "B \u00b7 has video",
-        "odds_ratio": 0.679,
-        "ci_low": 0.613,
-        "ci_high": 0.753,
-        "p": 0.0
+        "odds_ratio": 0.557,
+        "ci_low": 0.359,
+        "ci_high": 0.865,
+        "p": 0.009
       },
       {
         "variable": "A\u2013B \u00b7 installs gap (log)",
@@ -410,9 +410,9 @@
       },
       {
         "variable": "B \u00b7 ads",
-        "odds_ratio": 0.308,
-        "ci_low": 0.275,
-        "ci_high": 0.343,
+        "odds_ratio": 0.321,
+        "ci_low": 0.288,
+        "ci_high": 0.359,
         "p": 0.0
       }
     ]

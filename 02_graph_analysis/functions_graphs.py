@@ -30,6 +30,7 @@ CONFIG = {
     "K": 10,               # neighbours per app in the kNN graphs
     "MIN_AGE_DAYS": 180,   # apps younger than this get no success label (too new to judge)
     "N_PERM": 300,         # permutations in the concentration test
+    "MIN_RATINGS": 10,     # team rule: measurable quality only with >= 10 ratings (both stores)
 }
 RNG = np.random.default_rng(CONFIG["SEED"])
 
@@ -579,7 +580,7 @@ def success_labels(reach, quality, genre, age_days, cut=0.5, top=0.9):
     reach_only  top 10 % of age-adjusted reach (the first definition, kept for comparison)
     truly       MAIN: top half in reach AND top half in reliable rating ("adopted and liked")
     geometric   robustness: top 10 % of sqrt(reach percentile x quality percentile)
-    Apps with no ratings have no proven quality: quality percentile 0 (they can never be 'truly' successful).
+    Apps without measurable quality (NaN: fewer than MIN_RATINGS ratings) get quality percentile 0: never 'truly' successful.
     Apps younger than MIN_AGE_DAYS get NaN in every label (too new to judge)."""
     ok = reach.notna() & (age_days >= CONFIG["MIN_AGE_DAYS"])
     r = reach[ok].groupby(genre[ok]).rank(pct=True)

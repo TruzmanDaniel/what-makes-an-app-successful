@@ -1,17 +1,17 @@
 ,odds_ratio,ci_low,ci_high,p
-A–B · same developer,5.854,4.203,8.153,0.0
-B · installs (log),2.176,2.02,2.344,0.0
-A–B · description similarity,1.646,1.574,1.721,0.0
-A–B · same age rating,1.364,1.228,1.516,0.0
-B · reliable rating,1.288,1.22,1.36,0.0
-A–B · same ads,1.209,1.093,1.338,0.0
-B · app age (log),1.037,0.98,1.097,0.205
-A–B · same in-app purchases,1.027,0.917,1.151,0.642
-B · screenshots,1.01,0.962,1.061,0.683
-B · in-app purchases,0.977,0.87,1.096,0.687
-B · target SDK,0.966,0.913,1.021,0.222
-B · days since update (log),0.728,0.689,0.77,0.0
-A–B · same price model,0.692,0.446,1.075,0.102
-B · has video,0.679,0.613,0.753,0.0
+A–B · same developer,5.07,3.716,6.917,0.0
+B · installs (log),2.115,1.966,2.275,0.0
+A–B · description similarity,1.596,1.527,1.668,0.0
+A–B · same age rating,1.396,1.256,1.55,0.0
+B · reliable rating,1.295,1.226,1.367,0.0
+A–B · same ads,1.138,1.029,1.259,0.012
+B · app age (log),1.029,0.973,1.088,0.314
+B · screenshots,1.016,0.967,1.067,0.526
+A–B · same in-app purchases,0.995,0.888,1.115,0.933
+B · target SDK,0.983,0.928,1.042,0.571
+B · in-app purchases,0.944,0.841,1.058,0.321
+B · days since update (log),0.725,0.686,0.767,0.0
+B · has video,0.699,0.631,0.775,0.0
+A–B · same price model,0.557,0.359,0.865,0.009
 A–B · installs gap (log),0.462,0.428,0.498,0.0
-B · ads,0.308,0.275,0.343,0.0
+B · ads,0.321,0.288,0.359,0.0

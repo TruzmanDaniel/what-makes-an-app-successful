@@ -43,7 +43,7 @@ flowchart LR
 
 | Label | Rule | Use |
 |---|---|---|
-| **Truly successful** | top half of its genre in reach **and** in reliable rating; apps with no ratings cannot prove quality, so they never qualify | **main label** (G1, G2, G6) |
+| **Truly successful** | top half of its genre in reach **and** in reliable rating; apps with fewer than **10 ratings** cannot prove quality, so they never qualify (team rule, same as `2.2_success_drivers`) | **main label** (G1, G2, G6) |
 | Reach only | top 10 % of its genre in reach | first version, kept for comparison |
 | Geometric mean | top 10 % of its genre in √(reach percentile × quality percentile) | robustness check |
 
@@ -119,22 +119,22 @@ The penalty fades as ratings accumulate: an app rated 5★ needs about 55 rating
 | 100 – 999 | 4.7 % | 5.7 % |
 | 1,000 + | 3.7 % | 7.6 % |
 | **With a measurable quality** | **41.3 %** | **20.1 %** |
-| **With 5 + ratings** | **23.5 %** | **20.1 %** |
+| **With 10 + ratings (rule applied)** | **18.1 %** | **18.7 %** |
 
 The gap (41 % vs 20 %) comes almost entirely from the apps with 1–4 ratings, which Apple shows and Play hides. Apps without a Play rating are small (median 384 installs vs 50,486 for apps with a rating).
 
-**Consequence.** Apps without a rating cannot prove quality, so they are never *truly successful*. With the current rule an Apple app with 2 ratings can compete while the same app on Play cannot, which is why the share of truly successful apps is lower on Play (11 % vs 23.5 % in G1). **The shares are therefore not comparable between stores**; what is compared is which communities succeed (ρ 0.91 between stores).
+**Rule applied: an app has a measurable quality only with ≥ 10 ratings, in both stores** (`fg.CONFIG["MIN_RATINGS"]`, the same threshold the team uses in `2.2_success_drivers`). Below that it gets no quality and can never be *truly successful*.
 
-> **Next step (agreed, not applied yet):** use Play's threshold in both stores, *an app has a measurable quality only with ≥ 5 ratings*, so the rule is the same in Apple and Play (≈ 23 % vs 20 % of apps with measurable quality) and the shares become comparable. One or two ratings are not evidence anyway.
+**Why.** With "any rating counts", an Apple app with 2 ratings could compete while the same app on Play could not (Play hides it), so Play looked less successful (11 % vs 23.5 % truly successful in G1). With the common threshold both stores have the same share of apps with measurable quality (18 % vs 19 %) and **the shares become comparable**: 11.4 % truly successful on Apple, 10.7 % on Play. One to nine ratings are not evidence anyway.
 
 ### Reach × quality
 
-Reach and quality are related but different (ρ = 0.21 on Play, 0.49 on Apple). Crossing the two percentiles gives four kinds of apps:
+Reach and quality are related but different (ρ = 0.20 on Play, 0.48 on Apple). Crossing the two percentiles gives four kinds of apps:
 
 | | High quality | Low quality |
 |---|---|---|
-| **High reach** | **Truly successful** · 21 % | **Popular but poorly rated** · 31 % |
-| **Low reach** | **Niche gem** · 11 % | **Unsuccessful** · 37 % |
+| **High reach** | **Truly successful** · 22 % | **Popular but poorly rated** · 33 % |
+| **Low reach** | **Niche gem** · 12 % | **Unsuccessful** · 34 % |
 
 ![Reach × quality quadrants](assets/quality_quadrants.png)
 
@@ -179,11 +179,11 @@ So App Y is not "big, therefore criticised": with 3.5★ it sits below the worst
 
 | Question | Graph | Answer |
 |---|---|---|
-| Do successful apps share a profile? | G1, G2 | Yes: 7–45 % truly successful apps per community on Apple (mean 23.5 %), 3–31 % on Play (mean 11 %), far from chance; **the same communities win in both stores** (ρ 0.91); not the genres (NMI 0.09). With reach only or the geometric mean the same communities are on top (ρ 0.93–0.96) |
-| Which profile? | G1, G2, G4 | More screenshots (ρ 0.86), recently updated (−0.78), larger apps, in-app purchases, fewer permissions; the worst are small apps not updated for months |
+| Do successful apps share a profile? | G1, G2 | Yes: 2–30 % truly successful apps per community on Apple (mean 11.4 %), 3–31 % on Play (mean 10.7 %), far from chance; **the same communities win in both stores** (ρ 0.94); not the genres (NMI 0.09). With reach only the same communities are on top (ρ 0.92); the geometric mean agrees less (ρ 0.53) |
+| Which profile? | G1, G2, G4 | More screenshots (ρ 0.76), larger apps (0.66), recently updated (−0.65), fewer permissions (−0.49 Apple, −0.57 Play), in-app purchases (weaker); the worst are small apps not updated for months |
 | Does being recommended go with success? | G3 | 79 % of sample apps are in nobody's "Similar apps"; random apps that are have ~250× the installs expected for their age |
 | Do stores group by popularity or quality? | G3, G4 | Popularity (homophily 0.58 Play, 0.80 Apple), not rating (0.12, 0.24) |
 | Do both stores recommend alike? | G5 | No: only 5.5 % of comparable neighbours coincide, but success in one store goes with success in the other (ρ 0.75) |
-| What goes with a truly successful app recommending yours? | G6 | Same developer (OR 5.9), more installs (2.2), similar description (1.65), same age rating (1.4), better reliable rating (1.3), similar size (installs gap 0.46 per SD), recent updates; ads go against (0.31) |
+| What goes with a truly successful app recommending yours? | G6 | Same developer (OR 5.1), more installs (2.1), similar description (1.6), same age rating (1.4), better reliable rating (1.3), similar size (installs gap 0.46 per SD), recent updates (0.73); ads go against (0.32) |
 
 > All results are **associations from one snapshot** (November 2026), not causes. The Play network is seen from the 8,384 Apple-matched apps whose pages were scraped, not the whole store.
