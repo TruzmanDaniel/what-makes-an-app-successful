@@ -13,7 +13,9 @@ Three deeper looks at success, using data that 2.2 did not use: Play reviews, Ap
 | [`2.5_description_nlp.ipynb`](2.5_description_nlp.ipynb) | Does what the description says matter beyond its length? Do apps tailor their text per store? | `apps_text`, `gp_apps_text` |
 | [`2.6_developers_portfolio.ipynb`](2.6_developers_portfolio.ipynb) | *Planned.* Does the developer (experience, previous hit, focus, number of apps) go with the app's success? | full portfolio by `artistId` (App Store lookup, ~2,700 developers) |
 | [`2.8_map_by_genres.ipynb`](2.8_map_by_genres.ipynb) | Where should a new app compete? Genre opportunity map: supply, demand, chance of success for recent launches, quality bar, concentration | Apple catalogue (weighted) + Play installs for the rating propensity |
+| [`2.10_ios_vs_android.ipynb`](2.10_ios_vs_android.ipynb) | iOS or Android first? In which genres and with which characteristics do apps do better on each store? Where does *your* app fall, and which store does it fit better (model)? | `cross_store_apps` (7,065 apps with ≥ 10 ratings in both stores) |
 | [`functions_extended.py`](functions_extended.py) | Feature builders: review aggregation, topic naming, release-note classifier, cadence rates, description features, cross-store text similarity | |
+| [`functions_store_fit.py`](functions_store_fit.py) | 2.10 for the dashboard: gap table, plotly charts, `where_is_your_app(profile, d)`, `fit_store_model` / `predict_store_fit` (input: the app's characteristics) | |
 
 ## Results
 
@@ -25,6 +27,7 @@ Three deeper looks at success, using data that 2.2 did not use: Play reviews, Ap
 | **Text adds a little, on Apple only** (2.5) | App Store reach R² 0.394 → 0.422 from writing signals: simpler words, contact details, subscription transparency, repeating the title's keywords. On Play: 0.523 → 0.530. ⚠️ The language of the text (`non_ascii_share`) looks like a driver of *US* reach but is a **market effect**, so it is reported separately. |
 | **Games is the only clear outlier** (2.8) | **17.7 %** of the games launched in 2020–23 reach the top 5 % of the store (next: Photo & Video, 10.1 %), but Games is also the most crowded and most abandoned genre. Business and Food & Drink are the hardest (1.5 %). Dashboard tables in `output/2.8_*.csv`. |
 | **Most apps copy their description** (2.5) | 58 % of the apps on both stores use the same text; tailoring shows **no association with reach**. |
+| **iOS or Android depends on the genre** (2.10) | Gap = the app's percentile by ratings on Android − on iOS, same apps. **iOS:** Health & Fitness (−10 points), Medical, Food & Drink, Shopping, Finance, Business, Sports. **Android:** Games (+4). A promo video leans to Android in most genres; IAP only looks Android-leaning because games have it. The propensity correction changes nothing (same factor in both stores). ⚠️ "Android" partly means "outside the US" (Play ratings are global): ρ 0.42 with the share of Spanish Apple ratings. The model is a hint: **AUC 0.63**, driven by genre. |
 
 **Together.** Reach follows the listing (2.2). **Quality follows whether the app works**: reliability complaints, frequent updates. The store page cannot show that, which is why 2.2 could not predict rating.
 

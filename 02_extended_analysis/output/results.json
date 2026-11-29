@@ -427,5 +427,43 @@
       "Book": 0.0596,
       "Navigation": 0.014
     }
+  },
+  "2.10_ios_vs_android": {
+    "apps": 7065,
+    "median_gap": -0.65,
+    "genre_gap": {
+      "Book": -0.44,
+      "Business": -7.28,
+      "Education": -4.35,
+      "Entertainment": 0.81,
+      "Finance": -8.15,
+      "Food & Drink": -9.53,
+      "Games": 3.75,
+      "Graphics & Design": 0.74,
+      "Health & Fitness": -10.05,
+      "Lifestyle": -0.82,
+      "Medical": -12.21,
+      "Music": -2.09,
+      "Navigation": 4.35,
+      "News": -1.17,
+      "Photo & Video": 0.94,
+      "Productivity": -0.45,
+      "Reference": -2.94,
+      "Shopping": -9.04,
+      "Social Networking": 0.52,
+      "Sports": -7.0,
+      "Travel": -3.72,
+      "Utilities": -1.85,
+      "Weather": -15.02
+    },
+    "propensity_r_gap": 0.999,
+    "spearman_gap_share_spain": 0.422,
+    "model": {
+      "auc_store": 0.63,
+      "r2_ios": 0.164,
+      "r2_android": 0.26,
+      "n": 7065.0,
+      "base_share_android": 0.479
+    }
   }
 }

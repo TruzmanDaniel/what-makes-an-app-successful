@@ -1,0 +1,83 @@
+key,characteristic,level,median_gap,ci_low,ci_high,share_android,n,version
+genre,Genre,Book,-0.435,-3.397,4.802,0.464,56,raw
+genre,Genre,Business,-7.282,-9.441,-3.655,0.341,290,raw
+genre,Genre,Education,-4.352,-5.393,-2.406,0.406,497,raw
+genre,Genre,Entertainment,0.807,-0.729,2.795,0.516,281,raw
+genre,Genre,Finance,-8.149,-10.977,-5.761,0.392,546,raw
+genre,Genre,Food & Drink,-9.526,-13.843,-6.214,0.31,203,raw
+genre,Genre,Games,3.751,3.171,4.452,0.622,2390,raw
+genre,Genre,Graphics & Design,0.743,-3.878,4.735,0.536,69,raw
+genre,Genre,Health & Fitness,-10.053,-11.422,-7.958,0.282,454,raw
+genre,Genre,Lifestyle,-0.821,-3.503,0.47,0.453,181,raw
+genre,Genre,Medical,-12.212,-18.924,-7.594,0.269,108,raw
+genre,Genre,Music,-2.095,-4.876,0.516,0.438,192,raw
+genre,Genre,Navigation,4.345,-3.333,9.915,0.576,59,raw
+genre,Genre,News,-1.175,-4.091,4.586,0.468,79,raw
+genre,Genre,Photo & Video,0.941,-2.08,3.654,0.526,192,raw
+genre,Genre,Productivity,-0.453,-1.628,1.26,0.49,253,raw
+genre,Genre,Reference,-2.937,-11.15,0.368,0.372,43,raw
+genre,Genre,Shopping,-9.038,-12.169,-6.4,0.307,270,raw
+genre,Genre,Social Networking,0.524,-1.967,2.534,0.526,213,raw
+genre,Genre,Sports,-6.999,-13.064,-2.781,0.376,101,raw
+genre,Genre,Travel,-3.723,-6.393,-1.5,0.415,337,raw
+genre,Genre,Utilities,-1.847,-3.766,-0.17,0.429,161,raw
+genre,Genre,Weather,-15.025,-20.113,-2.13,0.345,55,raw
+price,Price,Free,-0.637,-1.023,-0.23,0.48,6911,raw
+price,Price,$0.99–2.99,-2.095,-4.084,3.475,0.49,49,raw
+price,Price,$3–9.99,-0.538,-3.551,2.024,0.47,83,raw
+has_iap,In-app purchases,No,-3.779,-4.646,-2.912,0.407,2736,raw
+has_iap,In-app purchases,Yes,0.948,0.425,1.437,0.525,4329,raw
+has_video,Promo video,No,-2.774,-3.484,-2.102,0.429,4802,raw
+has_video,Promo video,Yes,3.071,2.3,3.752,0.587,2263,raw
+age_rating,Age rating,4+,-1.599,-2.169,-0.895,0.462,4058,raw
+age_rating,Age rating,9+,4.713,2.845,6.624,0.641,359,raw
+age_rating,Age rating,12+,0.311,-0.212,1.218,0.508,1513,raw
+age_rating,Age rating,17+,-1.585,-3.114,-0.63,0.452,1135,raw
+title_length,Title length,< 15 chars,-1.044,-1.704,-0.343,0.457,1554,raw
+title_length,Title length,15–24,-0.793,-1.946,-0.055,0.475,1830,raw
+title_length,Title length,25–30,-0.382,-0.999,0.311,0.491,3681,raw
+description_length,Description length,< 1k chars,-2.024,-2.92,-1.136,0.443,1489,raw
+description_length,Description length,1–2k,-0.679,-1.288,0.11,0.482,2263,raw
+description_length,Description length,2–3k,0.913,-0.212,1.669,0.518,1732,raw
+description_length,Description length,3–4k,-1.125,-1.855,-0.212,0.468,1581,raw
+genre,Genre,Book,-0.379,-3.581,4.708,0.5,56,corrected
+genre,Genre,Business,-7.137,-9.506,-4.255,0.338,290,corrected
+genre,Genre,Education,-4.176,-5.393,-2.265,0.404,497,corrected
+genre,Genre,Entertainment,0.51,-0.778,2.477,0.52,281,corrected
+genre,Genre,Finance,-7.594,-10.834,-5.079,0.399,546,corrected
+genre,Genre,Food & Drink,-9.299,-13.263,-5.732,0.315,203,corrected
+genre,Genre,Games,3.9,3.27,4.608,0.624,2390,corrected
+genre,Genre,Graphics & Design,0.679,-3.496,4.501,0.536,69,corrected
+genre,Genre,Health & Fitness,-10.042,-11.469,-8.063,0.284,454,corrected
+genre,Genre,Lifestyle,-0.828,-3.503,0.568,0.464,181,corrected
+genre,Genre,Medical,-12.236,-18.762,-7.959,0.259,108,corrected
+genre,Genre,Music,-2.045,-5.039,0.513,0.438,192,corrected
+genre,Genre,Navigation,4.303,-3.425,10.191,0.576,59,corrected
+genre,Genre,News,-1.359,-4.232,4.275,0.468,79,corrected
+genre,Genre,Photo & Video,1.033,-2.212,3.581,0.526,192,corrected
+genre,Genre,Productivity,-0.311,-1.483,0.977,0.486,253,corrected
+genre,Genre,Reference,-3.298,-11.193,0.637,0.372,43,corrected
+genre,Genre,Shopping,-8.91,-11.823,-6.25,0.315,270,corrected
+genre,Genre,Social Networking,0.51,-1.67,2.251,0.526,213,corrected
+genre,Genre,Sports,-6.759,-13.347,-2.449,0.376,101,corrected
+genre,Genre,Travel,-4.006,-6.171,-1.172,0.412,337,corrected
+genre,Genre,Utilities,-1.783,-4.413,-0.113,0.429,161,corrected
+genre,Genre,Weather,-15.131,-19.929,-1.231,0.345,55,corrected
+price,Price,Free,-0.609,-1.027,-0.209,0.482,6911,corrected
+price,Price,$0.99–2.99,-1.196,-3.984,3.439,0.469,49,corrected
+price,Price,$3–9.99,-0.545,-3.758,2.449,0.458,83,corrected
+has_iap,In-app purchases,No,-3.928,-4.749,-3.14,0.409,2736,corrected
+has_iap,In-app purchases,Yes,1.005,0.495,1.486,0.527,4329,corrected
+has_video,Promo video,No,-2.792,-3.585,-2.265,0.429,4802,corrected
+has_video,Promo video,Yes,3.213,2.335,3.892,0.593,2263,corrected
+age_rating,Age rating,4+,-1.642,-2.187,-0.917,0.463,4058,corrected
+age_rating,Age rating,9+,4.869,3.241,7.056,0.646,359,corrected
+age_rating,Age rating,12+,0.467,-0.149,1.147,0.512,1513,corrected
+age_rating,Age rating,17+,-1.67,-3.171,-0.533,0.454,1135,corrected
+title_length,Title length,< 15 chars,-1.062,-1.819,-0.425,0.458,1554,corrected
+title_length,Title length,15–24,-0.927,-2.017,0.067,0.478,1830,corrected
+title_length,Title length,25–30,-0.396,-0.952,0.355,0.493,3681,corrected
+description_length,Description length,< 1k chars,-2.166,-3.001,-1.104,0.444,1489,corrected
+description_length,Description length,1–2k,-0.637,-1.304,0.156,0.484,2263,corrected
+description_length,Description length,2–3k,0.771,-0.166,1.741,0.518,1732,corrected
+description_length,Description length,3–4k,-1.132,-1.847,-0.119,0.471,1581,corrected
