@@ -264,11 +264,11 @@ def paired_cosine(texts_a, texts_b, min_df=2):
 # ---- genre map (2.8)
 
 MODES = ("users", "popularity")
-COHORTS = {"all": None, "2016-2019": (2016, 2019), "2020-2023": (2020, 2023)}
+COHORTS = {"all": None, "2016-2019": (2016, 2019), "2022-2025": (2022, 2025)}
 THRESHOLDS = {"top10": 10, "top5": 5, "top1": 1}   # label -> store-wide top share (%)
-DEFAULT_VIEW = ("users", "2020-2023", "top5")
+DEFAULT_VIEW = ("users", "2022-2025", "top5")
 MODE_LABEL = {"users": "Users", "popularity": "Popularity"}
-SCORE_PARTS = ["pct_supply_active", "pct_demand_per_active_app", "pct_success_rate", "pct_concentration"]
+SCORE_PARTS = ["pct_supply_active", "pct_demand_open_per_active_app", "pct_success_rate", "pct_concentration"]
 QUADRANT_NAMES = {(True, True): "Blue ocean", (False, True): "Battlefield", (True, False): "Niche",
                   (False, False): "Saturated"}  # key: (low supply, high success)
 
@@ -395,6 +395,10 @@ def genre_map_table(cat, factors, min_apps=200, n_boot=200, seed=0, active_days=
             cnt = g["raw"].to_numpy() * f
             demand = float(np.sum(w * cnt))
             conc = fa.top_share(pd.DataFrame({"c": cnt}), "c", w, top=0.01)
+            order = np.argsort(-cnt)                       # same weighted top 1 % as fa.top_share
+            top_mask = (np.cumsum(w[order]) / w.sum()) <= 0.01
+            demand_open = demand - float(np.sum((cnt[order] * w[order])[top_mask]))
+            assert np.isclose(demand_open, demand * (1 - conc), rtol=1e-9, atol=1e-9) or np.isnan(conc)
             for cohort in COHORTS:
                 m = launch_year_cohort(g["year"], cohort)
                 boot = bootstrap_success(cnt[m], w[m], list(cuts[mode].values()), n_boot, seed)
@@ -404,12 +408,14 @@ def genre_map_table(cat, factors, min_apps=200, n_boot=200, seed=0, active_days=
                                  "threshold_count": cuts[mode][t], "n_cohort": int(m.sum()),
                                  "demand_total": demand, "demand_per_app": demand / w.sum(),
                                  "demand_per_active_app": demand / base["supply_active"],
+                                 "demand_open": demand_open,
+                                 "demand_open_per_active_app": demand_open / base["supply_active"],
                                  "success_rate": r, "success_lo": lo, "success_hi": hi, "concentration": conc})
     out = pd.DataFrame(rows)
     keys = ["mode", "cohort", "threshold"]
     grp = out.groupby(keys)
     out["pct_supply_active"] = grp["supply_active"].transform(lambda s: pct_rank(s, invert=True))
-    out["pct_demand_per_active_app"] = grp["demand_per_active_app"].transform(pct_rank)
+    out["pct_demand_open_per_active_app"] = grp["demand_open_per_active_app"].transform(pct_rank)
     out["pct_success_rate"] = grp["success_rate"].transform(pct_rank)
     out["pct_concentration"] = grp["concentration"].transform(lambda s: pct_rank(s, invert=True))
     out["opportunity_score"] = out[SCORE_PARTS].mean(axis=1, skipna=False)
@@ -436,6 +442,21 @@ def genre_launches(cat, genres, factors, active_days=365, top="top5", years=rang
     t.index.names = ["genre", "year"]
     full = pd.MultiIndex.from_product([sorted(genres), list(years)], names=["genre", "year"])
     return t.reindex(full, fill_value=0.0).reset_index()
+
+
+def launch_year_table(cat, cutoff, years=range(2016, 2027)):
+    """Per launch year: weighted launches, weighted number of apps reaching `cutoff` (raw US ratings) and their share.
+
+    cat: catalogue frame (weight_screen, userRatingCount_us, release_date). Columns: launches, successes, share.
+    """
+    d = cat.copy()
+    d["year"] = d["release_date"].dt.year
+    w = d["weight_screen"].astype(float)
+    d["launches"] = w
+    d["successes"] = w * (d["userRatingCount_us"].astype(float).fillna(0) >= cutoff)
+    t = d[d["year"].isin(list(years))].groupby("year")[["launches", "successes"]].sum().reindex(list(years), fill_value=0.0)
+    t["share"] = t["successes"] / t["launches"].where(t["launches"] > 0)
+    return t
 
 
 def label_positions(xy, labels, ax, radii_px, fontsize=8):
@@ -482,9 +503,13 @@ def plot_opportunity_map(view, ax, title=None):
     from matplotlib.ticker import FuncFormatter, MultipleLocator, PercentFormatter
     v = view.dropna(subset=["supply_active", "success_rate"]).reset_index(drop=True)
     mx, my = v["supply_active"].median(), v["success_rate"].median()
-    size = 80 + 1400 * np.sqrt(v["demand_per_active_app"] / v["demand_per_active_app"].max())
+    dmax = v["demand_per_active_app"].max()
+    size = 80 + 1400 * np.sqrt(v["demand_per_active_app"] / dmax)
+    inner = np.maximum(6, 1400 * np.sqrt(v["demand_open_per_active_app"] / dmax))   # same scale, always <= outer
     sc = ax.scatter(v["supply_active"], v["success_rate"], s=size, c=v["quality_bar"], cmap="viridis", alpha=0.75,
                     edgecolor="white", linewidth=0.8, zorder=3)
+    ax.scatter(v["supply_active"], v["success_rate"], s=inner, facecolor="white", alpha=0.6, edgecolor="#333333",
+               linewidth=0.6, zorder=4)
     ax.set_xscale("log")
     ax.axvline(mx, color="#8e8e93", ls="--", lw=1, zorder=1)
     ax.axhline(my, color="#8e8e93", ls="--", lw=1, zorder=1)
@@ -500,6 +525,8 @@ def plot_opportunity_map(view, ax, title=None):
                 va="top" if high else "bottom", zorder=2)
     radii = np.sqrt(size / np.pi) * ax.figure.dpi / 72
     label_positions(list(zip(v["supply_active"], v["success_rate"])), list(v["genre"]), ax, radii)
+    ax.text(0.5, -0.11, "Bubble = total demand per active app · white inner circle = open demand (without the top 1 % apps)",
+            transform=ax.transAxes, ha="center", va="top", fontsize=8, color="#6e6e73")
     ax.set_xlabel("Active apps (updated in the last 12 months, log scale)")
     ax.set_ylabel("Chance of success (share of launches in the top of the store)")
     ax.yaxis.set_major_locator(MultipleLocator(0.02))
@@ -518,22 +545,31 @@ def opportunity_html(long, path, default=DEFAULT_VIEW):
     for (m, c, t) in combos:
         v = long[(long["mode"] == m) & (long["cohort"] == c) & (long["threshold"] == t)].dropna(
             subset=["supply_active", "success_rate"])
-        size = 12 + 48 * np.sqrt(v["demand_per_active_app"] / v["demand_per_active_app"].max())
+        dmax = v["demand_per_active_app"].max()
+        size = 12 + 48 * np.sqrt(v["demand_per_active_app"] / dmax)
+        inner = np.maximum(3, 48 * np.sqrt(v["demand_open_per_active_app"] / dmax))   # same scale, always <= outer
         cd = v[["quadrant", "n_sample", "supply_active", "share_active", "share_stale_2y", "demand_per_active_app",
                 "success_rate", "success_lo", "success_hi", "quality_bar", "concentration", "share_paid",
-                "opportunity_score"]].to_numpy()
+                "opportunity_score", "demand_open_per_active_app"]].to_numpy()
         fig.add_trace(go.Scatter(
             x=v["supply_active"], y=v["success_rate"], mode="markers+text", text=v["genre"],
             textposition="top center", textfont=dict(size=10), customdata=cd, visible=(m, c, t) == default,
             marker=dict(size=size, sizemode="diameter", color=v["quality_bar"], coloraxis="coloraxis", opacity=0.8,
                         line=dict(color="white", width=1)),
-            hovertemplate=("<b>%{text}</b> (%{customdata[0]})<br>sample apps: %{customdata[1]:,.0f}<br>"
+            hovertemplate=("<b>%{text}</b> (%{customdata[0]})<br>"
+                           "<b>opportunity score: %{customdata[12]:.2f}</b><br>"
+                           "sample apps: %{customdata[1]:,.0f}<br>"
                            "active apps: %{customdata[2]:,.0f} (%{customdata[3]:.0%} of genre; stale 2y+: "
-                           "%{customdata[4]:.0%})<br>demand per active app: %{customdata[5]:,.0f}<br>"
+                           "%{customdata[4]:.0%})<br>demand per active app: %{customdata[5]:,.0f} (open, without the top 1%: "
+                           "%{customdata[13]:,.0f})<br>"
                            "chance of success: %{customdata[6]:.1%} [%{customdata[7]:.1%}, %{customdata[8]:.1%}]<br>"
                            "quality bar (median rating): %{customdata[9]:.2f}<br>top-1% concentration: "
-                           "%{customdata[10]:.0%}<br>paid apps: %{customdata[11]:.1%}<br>"
-                           "opportunity score: %{customdata[12]:.2f}<extra></extra>")))
+                           "%{customdata[10]:.0%}<br>paid apps: %{customdata[11]:.1%}<extra></extra>")))
+        fig.add_trace(go.Scatter(   # inner circle: open demand, no hover (the outer bubble carries it)
+            x=v["supply_active"], y=v["success_rate"], mode="markers", hoverinfo="skip", showlegend=False,
+            visible=(m, c, t) == default,
+            marker=dict(size=inner, sizemode="diameter", color="white", opacity=0.6,
+                        line=dict(color="#333333", width=1))))
 
     def shapes(m, c, t):
         v = long[(long["mode"] == m) & (long["cohort"] == c) & (long["threshold"] == t)]
@@ -547,7 +583,7 @@ def opportunity_html(long, path, default=DEFAULT_VIEW):
 
     buttons = []
     for i, (m, c, t) in enumerate(combos):
-        vis = [j == i for j in range(len(combos))]
+        vis = [j // 2 == i for j in range(2 * len(combos))]   # two traces per combination (bubble + inner circle)
         buttons.append(dict(label=f"{MODE_LABEL[m]} | launched {c} | top {THRESHOLDS[t]} % of store", method="update",
                             args=[{"visible": vis}, {"shapes": shapes(m, c, t), "title.text": title(m, c, t)}]))
     ymax = long["success_rate"].max() * 1.15
@@ -559,7 +595,8 @@ def opportunity_html(long, path, default=DEFAULT_VIEW):
         shapes=shapes(*default), template="plotly_white", height=720, margin=dict(t=120),
         updatemenus=[dict(buttons=buttons, direction="down", x=0, y=1.12, xanchor="left", yanchor="top",
                           active=0, showactive=True)],
-        annotations=[dict(text="Bubble size = demand per active app. Dashed lines = medians across genres.",
+        annotations=[dict(text="Bubble = total demand per active app; white inner circle = open demand (without the top 1 % apps). "
+                               "Dashed lines = medians across genres.",
                           xref="paper", yref="paper", x=1, y=1.08, xanchor="right", showarrow=False,
                           font=dict(size=11, color="#6e6e73"))])
     fig.write_html(str(path), include_plotlyjs="cdn")

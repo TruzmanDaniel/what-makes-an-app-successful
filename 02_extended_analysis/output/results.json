@@ -314,7 +314,7 @@
   "2.8_map_by_genres": {
     "default_view": {
       "mode": "users",
-      "cohort": "2020-2023",
+      "cohort": "2022-2025",
       "threshold": "top5"
     },
     "store_cutoffs": {
@@ -367,65 +367,72 @@
       "factor_max_genre": "Utilities"
     },
     "top5_opportunity": {
-      "Photo & Video": 0.762,
-      "Games": 0.738,
-      "Book": 0.726,
-      "Reference": 0.679,
-      "Entertainment": 0.643
+      "Photo & Video": 0.869,
+      "Navigation": 0.845,
+      "Games": 0.762,
+      "Entertainment": 0.738,
+      "Book": 0.702
+    },
+    "top5_open_demand_per_active_app": {
+      "Games": 1336,
+      "Photo & Video": 255,
+      "News": 228,
+      "Entertainment": 167,
+      "Navigation": 133
     },
     "quadrants": {
       "Blue ocean": [
-        "Book",
         "Entertainment",
+        "Medical",
+        "Music",
+        "Navigation",
         "News",
-        "Photo & Video",
-        "Reference"
+        "Photo & Video"
       ],
       "Battlefield": [
-        "Education",
+        "Finance",
         "Games",
         "Health & Fitness",
-        "Lifestyle",
         "Shopping",
         "Utilities"
       ],
       "Niche": [
-        "Medical",
-        "Music",
-        "Navigation",
+        "Book",
+        "Reference",
         "Social Networking",
         "Sports",
         "Travel"
       ],
       "Saturated": [
         "Business",
-        "Finance",
+        "Education",
         "Food & Drink",
+        "Lifestyle",
         "Productivity"
       ]
     },
     "success_rate_default": {
-      "Games": 0.1768,
-      "Education": 0.0373,
-      "Business": 0.0154,
-      "Utilities": 0.063,
-      "Lifestyle": 0.0378,
-      "Health & Fitness": 0.0512,
-      "Productivity": 0.0328,
-      "Food & Drink": 0.0154,
-      "Finance": 0.0361,
-      "Entertainment": 0.0493,
-      "Shopping": 0.0508,
-      "Travel": 0.0364,
-      "Sports": 0.0275,
-      "Photo & Video": 0.1008,
-      "Music": 0.0286,
-      "Social Networking": 0.0365,
-      "Medical": 0.025,
-      "Reference": 0.0544,
-      "News": 0.0434,
-      "Book": 0.0596,
-      "Navigation": 0.014
+      "Games": 0.1283,
+      "Education": 0.0167,
+      "Business": 0.0076,
+      "Utilities": 0.0461,
+      "Lifestyle": 0.0187,
+      "Health & Fitness": 0.0273,
+      "Productivity": 0.0094,
+      "Food & Drink": 0.0018,
+      "Finance": 0.0275,
+      "Entertainment": 0.0394,
+      "Shopping": 0.0312,
+      "Travel": 0.0078,
+      "Sports": 0.0163,
+      "Photo & Video": 0.0501,
+      "Music": 0.023,
+      "Social Networking": 0.0111,
+      "Medical": 0.0439,
+      "Reference": 0.0143,
+      "News": 0.0188,
+      "Book": 0.012,
+      "Navigation": 0.0259
     }
   },
   "2.10_ios_vs_android": {

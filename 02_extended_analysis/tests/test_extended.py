@@ -118,7 +118,7 @@ def _toy_cat():
         "days_since_update_us": [10, 400, 800, 10, 10, 10] + [10] * n,
         "averageUserRating_us": [np.nan, 4.0, 4.0, 4.5, 4.5, 3.0] + [np.nan] * 5 + [4.0],
         "is_free_us": [True, True, False, True, True, True] + [True] * n,
-        "release_date": pd.to_datetime(["2021-01-01"] * 12)})
+        "release_date": pd.to_datetime(["2023-01-01"] * 12)})
 
 
 def test_genre_map_table_kish_active_and_percentiles():
@@ -140,9 +140,30 @@ def test_genre_map_table_kish_active_and_percentiles():
     assert np.isclose(pop.success_rate, (w * (raw >= pop.threshold_count)).sum() / w.sum())
     assert len(t) == 2 * 2 * 3 * 3
     assert set(t.threshold) == {"top10", "top5", "top1"} and set(t.threshold_pct) == {10, 5, 1}
-    full = t[t.cohort.isin(["all", "2020-2023"])]   # 2016-2019 is empty in this toy table -> NaN rates
+    full = t[t.cohort.isin(["all", "2022-2025"])]   # 2016-2019 is empty in this toy table -> NaN rates
     assert full["success_lo"].le(full["success_rate"]).all() and full["opportunity_score"].between(0, 1).all()
     assert t[t.cohort == "2016-2019"]["success_rate"].isna().all()
+
+
+def test_demand_open_is_total_minus_top1_and_score_uses_it():
+    n = 150                                            # 1 app = 0.67 % of the weight -> the top 1 % is exactly the biggest app
+    cnt = [0.0] * (n - 2) + [100.0, 10000.0]
+    cat = pd.DataFrame({
+        "genre_common": ["A"] * n + ["B"] * n, "weight_screen": [1.0] * (2 * n),
+        "userRatingCount_us": cnt + [50.0] * n, "days_since_update_us": [10] * (n // 2) + [900] * (n // 2) + [10] * n,
+        "averageUserRating_us": [4.0] * (2 * n), "is_free_us": [True] * (2 * n),
+        "release_date": pd.to_datetime(["2023-01-01"] * (2 * n))})
+    t = fx.genre_map_table(cat, pd.Series({"A": 1.0}), min_apps=3, n_boot=10)
+    a = t[(t.genre == "A") & (t["mode"] == "users") & (t.cohort == "all") & (t.threshold == "top5")].iloc[0]
+    assert np.isclose(a.demand_total, 10100) and np.isclose(a.demand_open, 100)
+    assert np.isclose(a.demand_open, a.demand_total * (1 - a.concentration))
+    assert np.isclose(a.demand_open_per_active_app, a.demand_open / a.supply_active)
+    b = t[(t.genre == "B") & (t["mode"] == "users") & (t.cohort == "all") & (t.threshold == "top5")].iloc[0]
+    assert np.isclose(b.demand_open, b.demand_total - 50)   # flat genre: the top 1 % is one app of 50
+    assert (t["demand_open"] <= t["demand_total"] + 1e-9).all()
+    assert "pct_demand_open_per_active_app" in fx.SCORE_PARTS and "pct_demand_per_active_app" not in t.columns
+    sc = t[["pct_supply_active", "pct_demand_open_per_active_app", "pct_success_rate", "pct_concentration"]].mean(axis=1, skipna=False)
+    assert np.allclose(sc.dropna(), t.loc[sc.notna(), "opportunity_score"])
 
 
 def test_store_wide_cutoff_same_across_genres_differs_between_lenses():
@@ -172,3 +193,12 @@ def test_pct_rank_inversion_and_quadrants():
     assert list(fx.pct_rank([1, 2, 3, 4], invert=True)) == [1.0, 0.75, 0.5, 0.25]
     q = fx.assign_quadrant([1, 2, 10, 20], [0.9, 0.1, 0.8, 0.2])
     assert list(q) == ["Blue ocean", "Niche", "Battlefield", "Saturated"]
+
+
+def test_launch_year_table_counts_weighted_launches_and_successes():
+    cat = pd.DataFrame({"weight_screen": [1.0, 2.0, 3.0, 4.0], "userRatingCount_us": [10, 500, np.nan, 900],
+                        "release_date": pd.to_datetime(["2022-05-01", "2022-06-01", "2023-01-01", "2030-01-01"])})
+    t = fx.launch_year_table(cat, 100, years=range(2022, 2025))
+    assert t.loc[2022, "launches"] == 3 and t.loc[2022, "successes"] == 2 and np.isclose(t.loc[2022, "share"], 2 / 3)
+    assert t.loc[2023, "successes"] == 0 and t.loc[2023, "share"] == 0
+    assert t.loc[2024, "launches"] == 0 and np.isnan(t.loc[2024, "share"])   # nothing launched -> NaN, not 0
