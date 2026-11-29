@@ -1,6 +1,6 @@
 # Phase 2 · Extended analysis
 
-Three deeper looks at success, using data that 2.2 did not use: Play reviews, Apple version history and description texts. They run on the clean tables of [2.1](../02_exploratory_analysis/), reuse its helpers (`functions_data`, `functions_analysis`) and follow 2.2's rules:
+Deeper looks at success, using data that 2.2 did not use: Play reviews, Apple version history, description texts and (2.9) the top-grossing charts. They run on the clean tables of [2.1](../02_exploratory_analysis/), reuse its helpers (`functions_data`, `functions_analysis`) and follow 2.2's rules:
 - weighted `catalogue` frame;
 - rating only with ≥ 10 ratings;
 - no outcome used as a predictor;
@@ -13,9 +13,12 @@ Three deeper looks at success, using data that 2.2 did not use: Play reviews, Ap
 | [`2.5_description_nlp.ipynb`](2.5_description_nlp.ipynb) | Does what the description says matter beyond its length? Do apps tailor their text per store? | `apps_text`, `gp_apps_text` |
 | [`2.6_developers_portfolio.ipynb`](2.6_developers_portfolio.ipynb) | *Planned.* Does the developer (experience, previous hit, focus, number of apps) go with the app's success? | full portfolio by `artistId` (App Store lookup, ~2,700 developers) |
 | [`2.8_map_by_genres.ipynb`](2.8_map_by_genres.ipynb) | Where should a new app compete? Genre opportunity map: supply, demand, chance of success for recent launches, quality bar, concentration | Apple catalogue (weighted) + Play installs for the rating propensity |
+| [`2.9_revenue_drivers.ipynb`](2.9_revenue_drivers/2.9_revenue_drivers.ipynb) | What separates the apps that **earn** from the ones that only get **downloaded**, and how do they make the money? | `chart_ranks` (US top-grossing 1,200 + top-free 1,199, 12 genres), Play listing of the same apps, `similar_apps` (21.5k links) |
 | [`2.10_ios_vs_android.ipynb`](2.10_ios_vs_android.ipynb) | iOS or Android first? In which genres and with which characteristics do apps do better on each store? Where does *your* app fall, and which store does it fit better (model)? | `cross_store_apps` (7,065 apps with ≥ 10 ratings in both stores) |
 | [`functions_extended.py`](functions_extended.py) | Feature builders: review aggregation, topic naming, release-note classifier, cadence rates, description features, cross-store text similarity | |
 | [`functions_store_fit.py`](functions_store_fit.py) | 2.10 for the dashboard: gap table, plotly charts, `where_is_your_app(profile, d)`, `fit_store_model` / `predict_store_fit` (input: the app's characteristics) | |
+| [`2.9_revenue_results_en.html`](2.9_revenue_drivers/2.9_revenue_results_en.html) · [`_es`](2.9_revenue_drivers/2.9_revenue_results_es.html) | 2.9 results page (English / Spanish), self-contained, opens in any browser | |
+| [`functions_revenue.py`](2.9_revenue_drivers/functions_revenue.py) | 2.9 helpers: revenue groups, monetisation model, within-genre gaps, network measures and mixing test, money by genre, plotly export | |
 
 ## Results
 
@@ -33,12 +36,63 @@ Three deeper looks at success, using data that 2.2 did not use: Play reviews, Ap
 
 Headline numbers of every notebook are in [`output/results.json`](output/results.json); figures are in [`output/`](output/).
 
+## 2.9 · What makes an app earn money
+
+**Commercial success** = being in the **US top-grossing top 100 of your genre** (Apple, 2026-11-22, 12 genres). It counts only money **paid through the App Store** (in-app purchases, subscriptions, price): Walmart's sales or PayPal's fees never reach the chart. It is a rank, not dollars, and one day.
+
+**Groups**, always compared inside the same genre:
+
+| Group | What it is | Apps |
+|---|---|---|
+| **A · Only earn** | top-grossing, not top-free | 797 |
+| **B · Earn and download** | in both charts | 403 |
+| **C · Only download** | top-free, not top-grossing | 796 |
+| **D · Catalogue** | weighted random sample of the same genres (the typical app) | 16,422 |
+
+**How the groups and the overlap are computed** (`fr.revenue_groups`):
+1. From `chart_ranks` (Apple, 2026-11-22) keep the **US** legacy charts: `legacy_top_grossing` (100 apps × 12 genres = 1,200 rows) and `legacy_top_free` (1,199 rows: Productivity has 99).
+2. **Outer join on `trackId`** (Apple's unique app id, not the name), so every app in at least one chart is kept, with `rank_grossing` and `rank_free` (empty when the app is not in that chart).
+3. **Group:** in grossing only → A; in both → B; in free only → C.
+4. **Overlap per genre** = B / (A + B) = B / 100: of the 100 top-grossing apps, the share that is also top-free. Example: Shopping, B = 3 → 3 %.
+
+Checks: the chart genre equals the app's primary genre for 100 % of the apps, so each app is compared inside one genre. As a result, in every genre **A = C = 100 − B** (Productivity: C = 49, because of the missing free app).
+
+**Reading the overlap.** More overlap = in that genre the most downloaded apps also earn inside the app (freemium and subscriptions through the store), so earning means competing on size and the entry bar is higher (Photo & Video: 54 % overlap, ≈ 36,790 ratings at grossing ranks 76–100). Low overlap = two separate markets: the big apps earn outside the store and small apps that charge fill the grossing chart (Shopping: 3 %, ≈ 74 ratings). Games is the exception (36 % but the highest bar, ≈ 62,187). The overlap reflects the genre's business model, not app quality, and it compares only the two top 100s.
+
+**How we measure money (and what we cannot).** We do **not** measure revenue in dollars: neither store publishes it.
+
+| Data | Source | Apps | What it says |
+|---|---|---|---|
+| Top-grossing rank | Apple legacy RSS feed | 1,200 | The only measure of money **actually paid**: rank 1 earns more than rank 50; not how many dollars. |
+| Has in-app purchases | Play listing of the same app | ~70 % of chart apps | Whether the app **can** charge inside; not whether anyone buys. |
+| In-app price range | Play listing | apps with in-app purchases | Cheapest and most expensive item: the price list, not what is paid. |
+| Named in-app purchases | App Store page | scraped pages only | What is sold and whether it is a subscription. |
+
+| | Finding |
+|---|---|
+| **Charging in the app is almost a requirement** (§5) | 94–96 % of A and B have in-app purchases on Play, against 21 % of C and 24 % of the catalogue (χ² = 640). Paid downloads are ≈ 1 %. Two thirds of C have neither in-app purchases nor ads: they earn outside the store or not at all. |
+| **Ads separate only in Games** (§5) | Overall 25 % (A) vs 24 % (C), but 80 % of the downloaded games show ads against 40 % of the earning ones: games that earn sell items. |
+| **Earning apps sell a higher price ladder** (§5) | Median most expensive purchase $110 (A) and $130 (B) vs $87 (C); A starts at $2.99 vs $0.99–1.99. |
+| **You do not need to be the biggest to earn** (§6) | A has clearly fewer ratings than C in the same genre (d = −0.65). Inside the grossing chart, bigger still earns more (rank vs ratings ρ −0.56), so earning and reach are related, but charging is what opens the door. |
+| **Two ways to earn** (§6) | **B, the leaders:** more ratings, bigger, older, better rated (d = 0.41) than C. **A, the specialists:** smaller apps with longer, keyword-rich titles and descriptions (d ≈ 0.5), same rating as C. |
+| **The store recommends earning apps beyond their size** (§7) | A is recommended as often as C (in-degree d = 0.00) despite far fewer ratings. |
+| **Two neighbourhoods: paying and free** (§7) | Inside each genre, pages of B recommend A 2.9× and B 3.8× more than chance; pages of C recommend A only 0.18× (labels shuffled within genre, p = 0.001). |
+| **Portfolio developers** (§7) | 19 % of A and 32 % of B come from a developer with another top-grossing app, against 8 % of C: big brands and "app factories" (Mosaic, MWM, Deep Flow, Municorn, Next Vision). |
+| **Money by genre** (§8) | Games is the hardest (188k apps, 69 % charge, ≈ 62k ratings to enter, top 5 developers hold 21 %). Shopping and Travel have the lowest entry bar (74 and 128 ratings) because their big apps earn outside the store. Finance and Business: few apps charge, entry at 5–7k ratings. Table in `2.9_revenue_drivers/output/2.9_genre_money.csv` for the opportunity map. |
+
+**Results pages.** [`2.9_revenue_results_en.html`](2.9_revenue_drivers/2.9_revenue_results_en.html) and [`2.9_revenue_results_es.html`](2.9_revenue_drivers/2.9_revenue_results_es.html) (Spanish) show every chart with a "how to read it" guide and plain-language takeaways. Typical app (median): A has 11,784 US ratings vs 86,166 for C and 163,212 for B; title 27 vs 23 characters; description 2,468 vs 1,835 characters; rating ≈ 4.7 in all three groups.
+
+**For the dashboard.** Every chart is saved as plotly JSON (`2.9_revenue_drivers/output/2.9_*.json`, load with `plotly.io.read_json`) next to the table behind it (`2.9_revenue_drivers/output/2.9_*.csv`). Next steps: functions that place a new app on these charts from its characteristics, then (if there is time) a classifier A vs C with pre-launch variables only.
+
 ## Caveats
 
 - **Reviews:** Play's ~20 "most relevant" per app, not a random sample. Review stars feed the average rating, so the topics *describe* a low rating rather than cause it. The App Store has only 703 reviews, so 2.3 is Play-only.
 - **Release-note classifier:** keyword rules, **82 % accurate** on a held-out, hand-checked sample. Non-English notes are left out.
 - **Version history:** Apple lists at most 25 versions, so cadence is measured as a rate over each app's observed window. The rating model in 2.4 uses all 800 rated page apps, unweighted, chart winners included, so it does not describe the catalogue.
 - **Description texts:** stored without emojis (App Store) and without line breaks (Play), so emojis are Play-only and lists App Store-only.
+- **Grossing chart (2.9):** US and App Store only, one day, ranks not revenue. A rank in Shopping can mean much less money than the same rank in Games.
+- **Monetisation (2.9)** is read from the **Play listing** of the same app (found for ~70 % of chart apps); the iOS version may differ. Subscriptions are only visible on scraped App Store pages (44 A, 143 B, 18 C apps), so they stay descriptive.
+- **Network (2.9):** only the recommendations of the 2,210 scraped pages, with chart apps over-represented; `indeg_random` keeps only random pages. A recommendation can be a consequence of success as well as a cause.
 
 ## Running it
 

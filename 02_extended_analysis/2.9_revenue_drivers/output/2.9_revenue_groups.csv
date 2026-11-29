@@ -1,0 +1,1997 @@
+trackId,genre_id,rank_grossing,rank_free,group,genre,is_free_us,price_us,has_page,has_iap_apple,n_iap_items,has_iap_google,has_ads_google,iap_min_google,iap_max_google,on_play
+281796108,6007,29.0,,A,Productivity,True,0.0,False,,,True,True,1.0,254.89,True
+282614216,6024,,20.0,C,Shopping,True,0.0,False,,,False,True,,,True
+283646709,6015,,4.0,C,Finance,True,0.0,True,False,0.0,,,,,False
+284035177,6011,2.0,15.0,B,Music,True,0.0,True,True,11.0,True,True,0.99,12.99,True
+284220417,6003,89.0,,A,Travel,True,0.0,False,,,True,True,3.99,3.99,True
+284793089,6003,,84.0,C,Travel,True,0.0,False,,,,,,,False
+284847138,6015,,15.0,C,Finance,True,0.0,False,,,False,False,,,True
+284882215,6005,2.0,3.0,B,Social Networking,True,0.0,True,True,11.0,True,True,0.05,,True
+284971959,6003,,52.0,C,Travel,True,0.0,False,,,,,,,False
+284993459,6011,,4.0,C,Music,True,0.0,True,False,0.0,False,False,,,True
+287170072,6007,20.0,,A,Productivity,True,0.0,False,,,,,,,False
+287529757,6013,20.0,52.0,B,Health & Fitness,True,0.0,False,,,True,False,5.0,179.99,True
+288113403,6007,32.0,,A,Productivity,True,0.0,False,,,True,False,1.99,124.99,True
+288429040,6000,1.0,5.0,B,Business,True,0.0,True,True,11.0,True,True,5.99,917.79,True
+290638154,6011,10.0,34.0,B,Music,True,0.0,True,True,7.0,,,,,False
+292738169,6011,25.0,,A,Music,True,0.0,False,,,,,,,False
+293622097,6003,,16.0,C,Travel,True,0.0,False,,,False,False,,,True
+294934058,6000,98.0,,A,Business,False,2.99,True,False,0.0,,,,,False
+295079411,6003,,75.0,C,Travel,True,0.0,False,,,False,False,,,True
+297368629,6013,19.0,99.0,B,Health & Fitness,True,0.0,False,,,True,True,1.99,299.99,True
+297430070,6024,,15.0,C,Shopping,True,0.0,False,,,False,True,,,True
+297606951,6024,14.0,11.0,B,Shopping,True,0.0,True,True,5.0,True,True,0.99,149.99,True
+298307011,6011,68.0,,A,Music,True,0.0,False,,,True,True,3.99,39.99,True
+298867247,6015,,8.0,C,Finance,True,0.0,True,False,0.0,,,,,False
+299219152,6003,,82.0,C,Travel,True,0.0,False,,,,,,,False
+301724680,6015,,18.0,C,Finance,True,0.0,False,,,,,,,False
+303113127,6015,,87.0,C,Finance,True,0.0,False,,,False,False,,,True
+305343404,6005,,57.0,C,Social Networking,True,0.0,False,,,,,,,False
+305939712,6005,27.0,64.0,B,Social Networking,True,0.0,False,,,True,False,0.99,299.99,True
+307569751,6014,37.0,40.0,B,Games,True,0.0,False,,,True,False,0.99,299.99,True
+307906541,6016,,81.0,C,Entertainment,True,0.0,False,,,False,True,,,True
+308342527,6003,,85.0,C,Travel,True,0.0,False,,,False,False,,,True
+309465525,6008,,65.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+309735670,6000,,2.0,C,Business,True,0.0,True,False,0.0,,,,,False
+310633997,6005,26.0,2.0,B,Social Networking,True,0.0,True,True,11.0,,,,,False
+311035142,6003,14.0,,A,Travel,True,0.0,True,True,2.0,,,,,False
+311548709,6015,,13.0,C,Finance,True,0.0,True,False,0.0,False,True,,,True
+314498713,6013,32.0,74.0,B,Health & Fitness,True,0.0,False,,,,,,,False
+314716233,6005,9.0,11.0,B,Social Networking,True,0.0,True,True,11.0,True,True,0.29,99.99,True
+314855255,6024,,8.0,C,Shopping,True,0.0,True,False,0.0,False,True,,,True
+316793974,6003,23.0,95.0,B,Travel,True,0.0,False,,,True,True,0.99,5.99,True
+316800034,6000,,11.0,C,Business,True,0.0,True,False,0.0,False,False,,,True
+317703490,6003,51.0,,A,Travel,True,0.0,False,,,,,,,False
+317809458,6003,65.0,,A,Travel,False,5.99,False,,,,,,,False
+317951436,6011,8.0,20.0,B,Music,True,0.0,True,True,10.0,True,False,0.99,99.99,True
+318142137,6015,,21.0,C,Finance,True,0.0,False,,,,,,,False
+318649229,6024,73.0,,A,Shopping,True,0.0,False,,,,,,,False
+318698524,6007,,34.0,C,Productivity,True,0.0,False,,,False,False,,,True
+319295332,6011,95.0,,A,Music,False,9.99,False,,,,,,,False
+319881193,6005,3.0,35.0,B,Social Networking,True,0.0,True,True,11.0,True,True,0.99,399.99,True
+320029256,6024,,62.0,C,Shopping,True,0.0,False,,,,,,,False
+320606217,6013,55.0,,A,Health & Fitness,True,0.0,False,,,True,False,0.99,59.99,True
+324613447,6007,73.0,,A,Productivity,True,0.0,False,,,True,False,0.99,35.99,True
+324684580,6011,,1.0,C,Music,True,0.0,True,False,0.0,True,True,4.99,203.88,True
+325851015,6024,41.0,,A,Shopping,True,0.0,False,,,True,True,0.99,17.99,True
+326347260,6024,,33.0,C,Shopping,True,0.0,False,,,,,,,False
+326459697,6003,,86.0,C,Travel,True,0.0,False,,,False,False,,,True
+327630330,6007,5.0,27.0,B,Productivity,True,0.0,True,True,11.0,True,False,5.99,299.99,True
+328412701,6015,23.0,,A,Finance,True,0.0,False,,,True,True,5.0,479.0,True
+329218549,6014,53.0,6.0,B,Games,True,0.0,True,True,11.0,True,True,1.0,229.99,True
+329913454,6016,6.0,47.0,B,Entertainment,True,0.0,True,True,11.0,True,True,9.99,179.99,True
+331308914,6013,21.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+331514859,6000,58.0,,A,Business,True,0.0,False,,,True,False,0.99,384.99,True
+331763096,6015,,23.0,C,Finance,True,0.0,False,,,,,,,False
+331975235,6008,32.0,,A,Photo & Video,True,0.0,False,,,True,False,2.99,99.99,True
+333710667,6000,21.0,,A,Business,True,0.0,False,,,,,,,False
+335023774,6000,,95.0,C,Business,True,0.0,False,,,,,,,False
+335393788,6000,,19.0,C,Business,True,0.0,False,,,False,False,,,True
+336353151,6011,4.0,5.0,B,Music,True,0.0,True,True,11.0,True,True,5.99,114.0,True
+336377331,6000,,9.0,C,Business,True,0.0,True,False,0.0,False,True,,,True
+336381998,6003,,32.0,C,Travel,True,0.0,False,,,False,False,,,True
+336456412,6000,95.0,,A,Business,True,0.0,False,,,,,,,False
+336693422,6015,26.0,,A,Finance,True,0.0,False,,,,,,,False
+336860594,6024,,47.0,C,Shopping,True,0.0,False,,,,,,,False
+337472899,6013,15.0,,A,Health & Fitness,True,0.0,False,,,True,False,1.99,199.99,True
+338137227,6024,,5.0,C,Shopping,True,0.0,True,False,0.0,False,True,,,True
+339597578,6000,,38.0,C,Business,True,0.0,False,,,,,,,False
+341036067,6024,,25.0,C,Shopping,True,0.0,False,,,,,,,False
+341232718,6013,1.0,20.0,B,Health & Fitness,True,0.0,True,True,11.0,True,True,0.99,99.99,True
+342138881,6011,71.0,41.0,B,Music,True,0.0,False,,,True,True,0.49,199.99,True
+342527639,6024,,24.0,C,Shopping,True,0.0,False,,,,,,,False
+342792281,6024,,54.0,C,Shopping,True,0.0,False,,,,,,,False
+342792525,6016,,100.0,C,Entertainment,True,0.0,False,,,False,True,,,True
+342809508,6024,,37.0,C,Shopping,True,0.0,False,,,,,,,False
+344542975,6003,,6.0,C,Travel,True,0.0,True,False,0.0,False,True,,,True
+345323231,6007,,52.0,C,Productivity,True,0.0,False,,,True,True,9.99,199.99,True
+346080608,6000,,98.0,C,Business,True,0.0,False,,,False,False,,,True
+348177453,6015,,14.0,C,Finance,True,0.0,True,False,0.0,False,False,,,True
+348890820,6003,94.0,,A,Travel,True,0.0,False,,,,,,,False
+349160522,6005,66.0,,A,Social Networking,True,0.0,False,,,True,True,0.49,399.99,True
+349447615,6000,91.0,,A,Business,True,0.0,False,,,True,True,0.99,189.99,True
+349731802,6015,,11.0,C,Finance,True,0.0,True,False,0.0,False,False,,,True
+350426804,6005,32.0,,A,Social Networking,True,0.0,False,,,True,True,1.0,89.99,True
+351727428,6015,,5.0,C,Finance,True,0.0,True,False,0.0,,,,,False
+352683833,6024,,48.0,C,Shopping,True,0.0,False,,,False,True,,,True
+353263352,6024,,98.0,C,Shopping,True,0.0,False,,,False,True,,,True
+356143077,6003,,31.0,C,Travel,True,0.0,False,,,False,False,,,True
+357828853,6011,7.0,42.0,B,Music,True,0.0,True,True,11.0,,,,,False
+358899126,6005,38.0,,A,Social Networking,True,0.0,False,,,True,True,0.99,249.99,True
+359478823,6005,64.0,99.0,B,Social Networking,True,0.0,False,,,True,False,7.99,395.99,True
+361273585,6003,22.0,,A,Travel,True,0.0,False,,,True,True,1.99,29.99,True
+362348516,6015,,32.0,C,Finance,True,0.0,False,,,False,True,,,True
+363590051,6016,17.0,14.0,B,Entertainment,True,0.0,True,True,11.0,False,False,,,True
+364376344,6015,,50.0,C,Finance,True,0.0,False,,,,,,,False
+364901807,6007,64.0,92.0,B,Productivity,True,0.0,False,,,,,,,False
+366562751,6016,,33.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+367003839,6003,,9.0,C,Travel,True,0.0,True,False,0.0,,,,,False
+368217298,6003,,39.0,C,Travel,True,0.0,False,,,,,,,False
+368677368,6003,,1.0,C,Travel,True,0.0,True,False,0.0,False,False,,,True
+370811491,6015,,68.0,C,Finance,True,0.0,False,,,False,False,,,True
+370820516,6003,20.0,,A,Travel,True,0.0,False,,,True,False,9.99,49.99,True
+371294472,6000,,27.0,C,Business,True,0.0,False,,,False,False,,,True
+372648912,6005,36.0,,A,Social Networking,True,0.0,False,,,True,True,0.99,249.99,True
+373493387,6017,60.0,,A,Education,False,24.99,True,False,0.0,False,False,,,True
+374048661,6011,23.0,,A,Music,True,0.0,False,,,,,,,False
+375589283,6024,20.0,,A,Shopping,True,0.0,False,,,,,,,False
+375990038,6005,13.0,44.0,B,Social Networking,True,0.0,True,True,11.0,True,True,4.99,344.99,True
+376098999,6013,,68.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+376510438,6016,8.0,36.0,B,Entertainment,True,0.0,True,True,11.0,False,True,,,True
+377304531,6000,75.0,,A,Business,True,0.0,False,,,,,,,False
+377672876,6000,28.0,91.0,B,Business,True,0.0,False,,,,,,,False
+378351144,6011,,7.0,C,Music,True,0.0,True,False,0.0,False,True,,,True
+379968583,6017,79.0,,A,Education,True,0.0,False,,,True,True,0.99,169.99,True
+380015247,6005,15.0,,A,Social Networking,True,0.0,False,,,True,True,0.99,169.99,True
+382233851,6003,4.0,33.0,B,Travel,True,0.0,True,True,11.0,True,True,1.49,69.99,True
+382497397,6024,,17.0,C,Shopping,True,0.0,False,,,,,,,False
+382617920,6005,39.0,50.0,B,Social Networking,True,0.0,False,,,,,,,False
+382698565,6003,,7.0,C,Travel,True,0.0,True,False,0.0,False,False,,,True
+383457673,6016,,99.0,C,Entertainment,True,0.0,False,,,True,True,0.99,949.99,True
+383915209,6024,,55.0,C,Shopping,True,0.0,False,,,False,False,,,True
+384830320,6005,1.0,5.0,B,Social Networking,True,0.0,True,True,11.0,True,True,1.49,249.99,True
+385758163,6017,64.0,,A,Education,True,0.0,False,,,True,False,0.99,15.99,True
+387771637,6013,,65.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+388442727,6003,68.0,,A,Travel,True,0.0,False,,,True,False,4.99,49.99,True
+388491656,6003,,8.0,C,Travel,True,0.0,True,False,0.0,False,False,,,True
+388627783,6007,8.0,29.0,B,Productivity,True,0.0,True,True,11.0,,,,,False
+389638243,6005,19.0,55.0,B,Social Networking,True,0.0,False,,,True,True,0.99,399.99,True
+389801252,6008,3.0,2.0,B,Photo & Video,True,0.0,True,True,11.0,True,True,0.19,,True
+391968627,6003,,98.0,C,Travel,True,0.0,False,,,,,,,False
+392796698,6005,,13.0,C,Social Networking,True,0.0,True,True,11.0,False,False,,,True
+393328150,6024,,29.0,C,Shopping,True,0.0,False,,,,,,,False
+393402212,6005,97.0,,A,Social Networking,True,0.0,False,,,True,True,0.99,99.99,True
+397404511,6015,,83.0,C,Finance,True,0.0,False,,,,,,,False
+397648381,6005,44.0,46.0,B,Social Networking,True,0.0,False,,,,,,,False
+398210959,6013,,16.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+399057337,6003,55.0,,A,Travel,True,0.0,False,,,,,,,False
+399211291,6011,20.0,88.0,B,Music,True,0.0,False,,,,,,,False
+399355755,6005,12.0,20.0,B,Social Networking,True,0.0,True,True,11.0,True,True,1.99,99.99,True
+399857015,6013,,6.0,C,Health & Fitness,True,0.0,True,False,0.0,,,,,False
+399922064,6000,71.0,,A,Business,True,0.0,False,,,False,False,,,True
+401626263,6003,,4.0,C,Travel,True,0.0,True,False,0.0,False,False,,,True
+403901186,6024,,59.0,C,Shopping,True,0.0,False,,,False,False,,,True
+405074003,6003,,15.0,C,Travel,True,0.0,False,,,False,False,,,True
+405075943,6013,8.0,13.0,B,Health & Fitness,True,0.0,True,True,11.0,True,True,1.0,79.99,True
+406033647,6024,,92.0,C,Shopping,True,0.0,False,,,,,,,False
+406719683,6003,,68.0,C,Travel,True,0.0,False,,,,,,,False
+406889139,6014,22.0,76.0,B,Games,True,0.0,False,,,True,True,0.29,374.99,True
+407108860,6007,71.0,,A,Productivity,True,0.0,False,,,True,True,0.99,79.99,True
+407358186,6015,,61.0,C,Finance,True,0.0,False,,,False,False,,,True
+407558537,6015,,2.0,C,Finance,True,0.0,True,False,0.0,False,False,,,True
+409838725,6008,14.0,,A,Photo & Video,True,0.0,False,,,True,True,0.99,209.99,True
+410896080,6016,,3.0,C,Entertainment,True,0.0,True,False,0.0,False,True,,,True
+411766326,6017,,98.0,C,Education,True,0.0,False,,,False,False,,,True
+413936865,6017,,54.0,C,Education,True,0.0,False,,,False,False,,,True
+414113282,6015,,84.0,C,Finance,True,0.0,False,,,False,False,,,True
+414478124,6005,21.0,22.0,B,Social Networking,True,0.0,False,,,True,False,0.99,14.99,True
+415458524,6003,,73.0,C,Travel,True,0.0,False,,,,,,,False
+416048305,6008,31.0,37.0,B,Photo & Video,True,0.0,False,,,True,True,0.49,229.99,True
+416436167,6005,93.0,,A,Social Networking,True,0.0,False,,,,,,,False
+417207307,6003,69.0,,A,Travel,True,0.0,False,,,True,True,1.99,20.99,True
+417571834,6008,26.0,,A,Photo & Video,True,0.0,False,,,True,True,2.99,179.99,True
+418987775,6011,12.0,59.0,B,Music,True,0.0,True,True,11.0,True,True,0.99,149.99,True
+421276073,6003,,63.0,C,Travel,True,0.0,False,,,,,,,False
+422663827,6000,,18.0,C,Business,True,0.0,False,,,False,False,,,True
+422689480,6007,3.0,5.0,B,Productivity,True,0.0,True,True,11.0,False,True,,,True
+424716908,6015,,53.0,C,Finance,True,0.0,False,,,,,,,False
+425194759,6008,59.0,31.0,B,Photo & Video,True,0.0,False,,,True,False,0.99,900.0,True
+425199399,6015,,66.0,C,Finance,True,0.0,False,,,,,,,False
+426826309,6013,4.0,3.0,B,Health & Fitness,True,0.0,True,True,11.0,True,False,2.99,249.99,True
+427916203,6003,,11.0,C,Travel,True,0.0,True,False,0.0,False,True,,,True
+429396645,6024,,34.0,C,Shopping,True,0.0,False,,,,,,,False
+431050674,6011,28.0,60.0,B,Music,True,0.0,False,,,True,False,6.99,59.99,True
+431946152,6014,2.0,5.0,B,Games,True,0.0,True,True,5.0,True,True,0.5,199.99,True
+433822602,6015,54.0,,A,Finance,True,0.0,False,,,,,,,False
+434832826,6003,,60.0,C,Travel,True,0.0,False,,,False,False,,,True
+435138734,6017,,59.0,C,Education,True,0.0,False,,,False,False,,,True
+435965836,6016,,73.0,C,Entertainment,True,0.0,False,,,,,,,False
+436672029,6024,,21.0,C,Shopping,True,0.0,False,,,,,,,False
+438596432,6008,90.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+439438619,6008,,29.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+440676901,6003,,92.0,C,Travel,True,0.0,False,,,,,,,False
+440844625,6011,44.0,,A,Music,True,0.0,False,,,True,False,2.99,99.99,True
+440948110,6008,88.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+441813332,6011,94.0,,A,Music,True,0.0,False,,,True,True,0.49,59.99,True
+443369807,6007,70.0,70.0,B,Productivity,True,0.0,False,,,,,,,False
+443904275,6005,,36.0,C,Social Networking,True,0.0,False,,,True,True,0.29,394.99,True
+444553167,6000,,6.0,C,Business,True,0.0,True,False,0.0,False,True,,,True
+444934666,6005,,89.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+445458809,6024,,77.0,C,Shopping,True,0.0,False,,,False,False,,,True
+445553058,6016,28.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,119.99,True
+447188370,6008,2.0,4.0,B,Photo & Video,True,0.0,True,True,11.0,,,,,False
+447374873,6013,87.0,,A,Health & Fitness,True,0.0,False,,,True,False,0.99,124.99,True
+448474183,6003,,41.0,C,Travel,True,0.0,False,,,,,,,False
+448639966,6008,25.0,61.0,B,Photo & Video,True,0.0,False,,,,,,,False
+449945214,6003,,10.0,C,Travel,True,0.0,True,False,0.0,False,False,,,True
+450527929,6011,21.0,44.0,B,Music,True,0.0,False,,,True,False,6.99,49.99,True
+451719402,6017,36.0,25.0,B,Education,True,0.0,False,,,,,,,False
+454638411,6005,,9.0,C,Social Networking,True,0.0,True,True,11.0,True,False,0.05,,True
+455004730,6003,,13.0,C,Travel,True,0.0,True,False,0.0,False,False,,,True
+456073226,6000,,48.0,C,Business,True,0.0,False,,,False,False,,,True
+457954781,6024,,22.0,C,Shopping,True,0.0,False,,,False,False,,,True
+458023433,6015,28.0,,A,Finance,True,0.0,False,,,True,False,0.99,89.99,True
+458734623,6015,,41.0,C,Finance,True,0.0,False,,,,,,,False
+460177396,6008,9.0,6.0,B,Photo & Video,True,0.0,True,True,11.0,True,True,0.99,,True
+462638897,6013,9.0,34.0,B,Health & Fitness,True,0.0,True,True,11.0,True,False,7.99,99.99,True
+464254577,6013,53.0,,A,Health & Fitness,True,0.0,False,,,True,False,0.99,99.99,True
+467738064,6024,,56.0,C,Shopping,True,0.0,False,,,False,True,,,True
+468996152,6024,1.0,44.0,B,Shopping,True,0.0,True,True,11.0,True,True,0.49,749.99,True
+469284907,6007,,24.0,C,Productivity,True,0.0,False,,,False,False,,,True
+469337564,6000,2.0,15.0,B,Business,True,0.0,True,True,11.0,True,True,0.99,299.99,True
+469863705,6017,,74.0,C,Education,True,0.0,False,,,False,False,,,True
+470412147,6024,,53.0,C,Shopping,True,0.0,False,,,False,True,,,True
+471112395,6015,91.0,,A,Finance,True,0.0,False,,,True,False,0.99,69.99,True
+471394851,6011,,54.0,C,Music,True,0.0,False,,,False,True,,,True
+472014516,6024,,50.0,C,Shopping,True,0.0,False,,,,,,,False
+472567577,6016,42.0,,A,Entertainment,True,0.0,False,,,,,,,False
+474349412,6024,,66.0,C,Shopping,True,0.0,False,,,False,False,,,True
+474990205,6007,31.0,80.0,B,Productivity,True,0.0,False,,,True,False,9.99,479.99,True
+476639005,6003,,61.0,C,Travel,True,0.0,False,,,False,False,,,True
+476718980,6015,50.0,,A,Finance,True,0.0,False,,,False,True,,,True
+477128284,6024,,27.0,C,Shopping,True,0.0,False,,,False,False,,,True
+477537958,6007,21.0,26.0,B,Productivity,True,0.0,False,,,True,False,0.99,129.99,True
+479267592,6024,2.0,81.0,B,Shopping,True,0.0,True,True,7.0,,,,,False
+479516143,6014,98.0,,A,Games,False,6.99,False,,,True,False,0.99,49.99,True
+480883488,6017,,12.0,C,Education,True,0.0,True,False,0.0,False,False,,,True
+481370590,6003,,29.0,C,Travel,True,0.0,False,,,False,False,,,True
+482066631,6016,,12.0,C,Entertainment,True,0.0,True,False,0.0,,,,,False
+485126024,6014,80.0,,A,Games,True,0.0,False,,,True,False,0.99,349.99,True
+487285735,6016,,87.0,C,Entertainment,True,0.0,False,,,,,,,False
+487922291,6016,,41.0,C,Entertainment,True,0.0,False,,,False,True,,,True
+489262811,6007,83.0,,A,Productivity,True,0.0,False,,,True,False,19.99,359.99,True
+490091459,6024,75.0,,A,Shopping,True,0.0,False,,,False,False,,,True
+490179405,6000,,12.0,C,Business,True,0.0,True,False,0.0,,,,,False
+492573020,6000,,52.0,C,Business,True,0.0,False,,,False,False,,,True
+493145008,6013,13.0,,A,Health & Fitness,True,0.0,True,True,11.0,True,False,4.99,119.99,True
+493226494,6011,29.0,21.0,B,Music,True,0.0,False,,,True,True,0.99,114.99,True
+493390354,6013,,38.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+495369748,6016,,38.0,C,Entertainment,True,0.0,False,,,,,,,False
+497405393,6007,25.0,,A,Productivity,True,0.0,False,,,True,False,110.0,299.88,True
+497702817,6016,,44.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+500003565,6016,,8.0,C,Entertainment,True,0.0,True,False,0.0,False,False,,,True
+501324867,6003,,37.0,C,Travel,True,0.0,False,,,False,False,,,True
+502635374,6017,,91.0,C,Education,True,0.0,False,,,False,False,,,True
+502912815,6016,,68.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+503451073,6024,,28.0,C,Shopping,True,0.0,False,,,,,,,False
+506627515,6014,70.0,,A,Games,True,0.0,False,,,True,True,0.29,239.99,True
+507874739,6007,12.0,8.0,B,Productivity,True,0.0,True,True,11.0,True,False,0.99,,True
+509199715,6016,,35.0,C,Entertainment,True,0.0,False,,,,,,,False
+509987785,6008,33.0,99.0,B,Photo & Video,True,0.0,False,,,,,,,False
+509993510,6011,14.0,73.0,B,Music,True,0.0,False,,,True,True,0.01,99.99,True
+510623322,6003,27.0,,A,Travel,True,0.0,False,,,True,False,0.99,56.69,True
+510855668,6011,3.0,8.0,B,Music,True,0.0,True,True,9.0,True,False,12.99,129.0,True
+510873505,6008,39.0,,A,Photo & Video,True,0.0,False,,,True,True,0.99,299.99,True
+512939461,6014,,30.0,C,Games,True,0.0,False,,,True,True,0.99,99.99,True
+513850893,6017,35.0,,A,Education,True,0.0,False,,,True,True,3.49,199.0,True
+514374715,6015,,92.0,C,Finance,True,0.0,False,,,False,False,,,True
+514485964,6005,10.0,26.0,B,Social Networking,True,0.0,True,True,11.0,True,True,0.99,79.99,True
+514643583,6000,,26.0,C,Business,True,0.0,False,,,False,False,,,True
+515094775,6008,52.0,,A,Photo & Video,True,0.0,False,,,True,False,1.49,249.99,True
+517539894,6008,,22.0,C,Photo & Video,True,0.0,False,,,True,True,1.49,9.99,True
+517914548,6007,48.0,,A,Productivity,True,0.0,False,,,True,False,3.49,194.99,True
+518158653,6008,,38.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+518684914,6024,,9.0,C,Shopping,True,0.0,True,False,0.0,False,False,,,True
+519817714,6015,,24.0,C,Finance,True,0.0,False,,,False,True,,,True
+521487551,6024,,78.0,C,Shopping,True,0.0,False,,,,,,,False
+522826277,6017,,30.0,C,Education,True,0.0,False,,,False,False,,,True
+525642917,6003,39.0,,A,Travel,True,0.0,False,,,,,,,False
+527588389,6011,13.0,25.0,B,Music,True,0.0,True,True,11.0,True,True,0.99,139.99,True
+527740152,6000,,42.0,C,Business,True,0.0,False,,,False,False,,,True
+527885754,6000,70.0,,A,Business,True,0.0,False,,,True,False,1.49,239.99,True
+528388477,6008,77.0,,A,Photo & Video,True,0.0,False,,,False,False,,,True
+528413490,6003,,59.0,C,Travel,True,0.0,False,,,False,False,,,True
+529379082,6003,,2.0,C,Travel,True,0.0,True,False,0.0,False,True,,,True
+529479190,6014,34.0,,A,Games,True,0.0,False,,,True,False,0.29,239.99,True
+529815782,6013,94.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+529996768,6014,72.0,,A,Games,True,0.0,False,,,True,False,0.05,499.99,True
+530168168,6016,3.0,13.0,B,Entertainment,True,0.0,True,True,11.0,,,,,False
+530957474,6008,,98.0,C,Photo & Video,True,0.0,False,,,,,,,False
+531263194,6011,,53.0,C,Music,True,0.0,False,,,,,,,False
+533365777,6003,9.0,,A,Travel,True,0.0,True,True,11.0,True,True,0.99,31.99,True
+535509415,6024,,13.0,C,Shopping,True,0.0,True,False,0.0,False,True,,,True
+535562583,6024,,70.0,C,Shopping,True,0.0,False,,,False,False,,,True
+535811906,6000,69.0,82.0,B,Business,True,0.0,False,,,,,,,False
+536321738,6016,64.0,,A,Entertainment,True,0.0,True,True,2.0,,,,,False
+538212549,6014,71.0,,A,Games,True,0.0,False,,,True,True,0.99,249.99,True
+540236748,6000,17.0,,A,Business,True,0.0,False,,,True,False,0.99,449.99,True
+541164041,6007,24.0,18.0,B,Productivity,True,0.0,False,,,True,True,0.49,199.99,True
+541933937,6000,,30.0,C,Business,True,0.0,False,,,,,,,False
+542613198,6005,,16.0,C,Social Networking,True,0.0,False,,,True,True,1.68,53.09,True
+542701020,6013,48.0,,A,Health & Fitness,True,0.0,False,,,True,False,9.95,99.5,True
+543186831,6014,,53.0,C,Games,True,0.0,False,,,True,True,0.1,299.99,True
+543577420,6008,61.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+544007664,6008,1.0,3.0,B,Photo & Video,True,0.0,True,True,11.0,True,True,0.05,999.99,True
+545395155,6011,55.0,,A,Music,True,0.0,False,,,,,,,False
+545519333,6016,7.0,10.0,B,Entertainment,True,0.0,True,True,2.0,,,,,False
+546473125,6017,5.0,18.0,B,Education,True,0.0,True,True,11.0,True,True,1.99,44.99,True
+546505307,6000,5.0,3.0,B,Business,True,0.0,True,True,5.0,True,False,10.0,169.99,True
+547320928,6003,,57.0,C,Travel,True,0.0,False,,,False,False,,,True
+547436543,6003,2.0,30.0,B,Travel,True,0.0,True,True,4.0,False,False,,,True
+547951480,6024,,65.0,C,Shopping,True,0.0,False,,,False,False,,,True
+548607187,6024,64.0,,A,Shopping,True,0.0,False,,,True,True,0.99,439.99,True
+548925969,6003,73.0,,A,Travel,True,0.0,False,,,True,True,1.49,37.99,True
+549386004,6016,86.0,,A,Entertainment,True,0.0,False,,,,,,,False
+549493839,6005,,25.0,C,Social Networking,True,0.0,False,,,True,False,1.49,59.99,True
+550221096,6016,15.0,60.0,B,Entertainment,True,0.0,False,,,True,False,0.49,79.99,True
+552602056,6017,4.0,19.0,B,Education,True,0.0,True,True,11.0,True,False,0.99,199.99,True
+552799694,6015,6.0,,A,Finance,True,0.0,True,True,11.0,,,,,False
+553834731,6014,6.0,61.0,B,Games,True,0.0,True,True,11.0,True,True,0.99,149.99,True
+555063314,6003,,20.0,C,Travel,True,0.0,False,,,False,False,,,True
+555322549,6000,,85.0,C,Business,True,0.0,False,,,False,False,,,True
+556653197,6024,,46.0,C,Shopping,True,0.0,False,,,,,,,False
+557130558,6017,26.0,33.0,B,Education,True,0.0,False,,,,,,,False
+557997762,6005,22.0,,A,Social Networking,True,0.0,False,,,True,True,0.99,189.99,True
+561311442,6024,,31.0,C,Shopping,True,0.0,False,,,False,True,,,True
+561350520,6008,30.0,92.0,B,Photo & Video,True,0.0,False,,,True,False,1.99,99.99,True
+561930308,6024,,32.0,C,Shopping,True,0.0,False,,,False,False,,,True
+562794249,6024,,60.0,C,Shopping,True,0.0,False,,,False,False,,,True
+563910324,6003,16.0,,A,Travel,True,0.0,False,,,True,True,0.99,29.99,True
+568839295,6017,17.0,61.0,B,Education,True,0.0,False,,,True,False,0.99,439.99,True
+569266174,6013,,44.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+570060128,6017,1.0,1.0,B,Education,True,0.0,True,True,11.0,True,True,0.99,239.99,True
+571613512,6000,51.0,,A,Business,True,0.0,False,,,True,False,5.99,179.99,True
+571800810,6013,6.0,64.0,B,Health & Fitness,True,0.0,True,True,11.0,True,False,0.99,399.99,True
+572688855,6007,87.0,,A,Productivity,True,0.0,False,,,True,False,0.99,149.99,True
+573751328,6000,30.0,,A,Business,True,0.0,False,,,True,False,3.99,99.99,True
+575980917,6014,31.0,,A,Games,True,0.0,False,,,True,False,0.99,999.99,True
+576649830,6008,38.0,,A,Photo & Video,True,0.0,False,,,True,False,0.99,34.99,True
+577232024,6017,68.0,,A,Education,True,0.0,False,,,True,False,0.99,239.99,True
+577586159,6007,9.0,19.0,B,Productivity,True,0.0,True,True,11.0,True,True,0.99,119.99,True
+578830929,6015,2.0,,A,Finance,True,0.0,True,True,11.0,True,False,5.99,139.99,True
+582790430,6016,,24.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+583446403,6013,,15.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+584606479,6000,4.0,75.0,B,Business,True,0.0,True,True,11.0,,,,,False
+586447913,6007,13.0,16.0,B,Productivity,True,0.0,True,True,11.0,True,False,0.99,199.99,True
+586449534,6007,100.0,31.0,B,Productivity,True,0.0,False,,,True,False,0.99,199.99,True
+586683407,6007,37.0,25.0,B,Productivity,True,0.0,False,,,True,False,1.0,199.99,True
+586745548,6005,,81.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+587366035,6008,12.0,12.0,B,Photo & Video,True,0.0,True,True,11.0,True,True,0.99,450.0,True
+588013838,6008,20.0,80.0,B,Photo & Video,True,0.0,False,,,,,,,False
+588868907,6017,72.0,,A,Education,True,0.0,False,,,True,False,0.99,129.99,True
+588937297,6005,72.0,,A,Social Networking,True,0.0,False,,,,,,,False
+589549928,6003,,66.0,C,Travel,True,0.0,False,,,False,True,,,True
+589698942,6000,,80.0,C,Business,True,0.0,False,,,False,False,,,True
+592163563,6000,14.0,,A,Business,True,0.0,True,True,11.0,True,False,9.99,999.99,True
+592331499,6008,83.0,32.0,B,Photo & Video,True,0.0,False,,,,,,,False
+595563753,6000,20.0,,A,Business,True,0.0,False,,,True,True,1.99,199.99,True
+596132953,6013,,26.0,C,Health & Fitness,True,0.0,False,,,False,True,,,True
+598587147,6003,,67.0,C,Travel,True,0.0,False,,,,,,,False
+606511415,6024,8.0,,A,Shopping,True,0.0,True,True,3.0,True,False,10.0,39.0,True
+612261027,6015,,54.0,C,Finance,True,0.0,False,,,False,False,,,True
+618783545,6000,,24.0,C,Business,True,0.0,False,,,False,False,,,True
+621574163,6008,18.0,19.0,B,Photo & Video,True,0.0,False,,,,,,,False
+622434129,6008,29.0,60.0,B,Photo & Video,True,0.0,False,,,True,True,0.1,99.99,True
+623691968,6003,28.0,,A,Travel,True,0.0,False,,,False,False,,,True
+630687854,6016,,65.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+632064380,6024,,1.0,C,Shopping,True,0.0,True,False,0.0,False,True,,,True
+634598719,6013,43.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+635150066,6003,,12.0,C,Travel,True,0.0,True,False,0.0,,,,,False
+638689075,6014,12.0,14.0,B,Games,True,0.0,True,True,11.0,True,False,0.99,149.99,True
+640179084,6015,,63.0,C,Finance,True,0.0,False,,,False,False,,,True
+640607231,6011,,32.0,C,Music,True,0.0,False,,,False,True,,,True
+642959434,6015,,86.0,C,Finance,True,0.0,False,,,False,False,,,True
+647268330,6003,,26.0,C,Travel,True,0.0,False,,,False,False,,,True
+649008868,6015,,88.0,C,Finance,True,0.0,False,,,,,,,False
+650377962,6008,,30.0,C,Photo & Video,True,0.0,False,,,,,,,False
+650684932,6003,63.0,,A,Travel,False,9.99,False,,,True,False,14.99,74.99,True
+652438572,6000,,25.0,C,Business,True,0.0,False,,,False,False,,,True
+657189652,6013,35.0,37.0,B,Health & Fitness,True,0.0,False,,,,,,,False
+659063449,6015,94.0,,A,Finance,True,0.0,False,,,,,,,False
+662557215,6024,94.0,,A,Shopping,True,0.0,False,,,False,False,,,True
+664425773,6008,,26.0,C,Photo & Video,True,0.0,False,,,False,True,,,True
+664575829,6014,28.0,,A,Games,True,0.0,False,,,True,False,0.99,129.99,True
+665859578,6000,97.0,,A,Business,True,0.0,False,,,True,False,1.99,599.99,True
+668692393,6017,,95.0,C,Education,True,0.0,False,,,False,False,,,True
+672658828,6017,69.0,,A,Education,True,0.0,False,,,True,False,7.99,144.0,True
+674258465,6015,,12.0,C,Finance,True,0.0,True,False,0.0,False,False,,,True
+675033630,6003,,40.0,C,Travel,True,0.0,False,,,False,False,,,True
+675468902,6000,64.0,,A,Business,True,0.0,False,,,True,True,0.99,89.99,True
+679805463,6016,,31.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+680148327,6003,49.0,,A,Travel,True,0.0,False,,,False,False,,,True
+680595680,6016,,97.0,C,Entertainment,True,0.0,False,,,False,True,,,True
+681752345,6003,,27.0,C,Travel,True,0.0,False,,,False,False,,,True
+686449807,6005,4.0,4.0,B,Social Networking,True,0.0,True,True,11.0,True,False,0.31,289.99,True
+689501356,6013,,29.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+693689912,6017,,62.0,C,Education,True,0.0,False,,,False,False,,,True
+694831622,6000,10.0,,A,Business,True,0.0,True,True,11.0,True,False,4.99,419.99,True
+698092608,6013,,90.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+699534935,6017,,55.0,C,Education,True,0.0,False,,,False,True,,,True
+705079381,6003,,55.0,C,Travel,True,0.0,False,,,False,False,,,True
+705286113,6016,89.0,,A,Entertainment,True,0.0,False,,,True,False,10.99,69.99,True
+706857885,6007,45.0,73.0,B,Productivity,True,0.0,False,,,True,True,3.49,366.62,True
+711923939,6015,,3.0,C,Finance,True,0.0,True,False,0.0,False,True,,,True
+712286167,6013,,82.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+714133074,6007,,59.0,C,Productivity,True,0.0,False,,,False,False,,,True
+718582092,6024,,97.0,C,Shopping,True,0.0,False,,,False,False,,,True
+719171358,6000,,47.0,C,Business,True,0.0,False,,,False,False,,,True
+719219382,6017,31.0,51.0,B,Education,True,0.0,False,,,True,False,0.99,89.99,True
+723134859,6024,,52.0,C,Shopping,True,0.0,False,,,,,,,False
+723815926,6015,,51.0,C,Finance,True,0.0,False,,,False,False,,,True
+724406878,6011,,79.0,C,Music,True,0.0,False,,,False,False,,,True
+725215120,6007,,74.0,C,Productivity,True,0.0,False,,,,,,,False
+725335996,6000,19.0,74.0,B,Business,True,0.0,False,,,True,False,24.99,309.99,True
+726696040,6017,78.0,,A,Education,True,0.0,False,,,True,False,4.99,99.99,True
+731444612,6000,,96.0,C,Business,True,0.0,False,,,False,False,,,True
+731593509,6015,46.0,,A,Finance,True,0.0,False,,,,,,,False
+736179781,6016,,22.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+736535961,6017,23.0,,A,Education,True,0.0,False,,,True,False,0.99,799.99,True
+741292507,6005,16.0,33.0,B,Social Networking,True,0.0,False,,,,,,,False
+743974925,6007,78.0,,A,Productivity,True,0.0,False,,,,,,,False
+746894884,6016,,67.0,C,Entertainment,True,0.0,False,,,True,False,0.01,999.99,True
+751712884,6016,,40.0,C,Entertainment,True,0.0,False,,,False,True,,,True
+760028892,6011,,100.0,C,Music,True,0.0,False,,,False,True,,,True
+765535549,6013,29.0,,A,Health & Fitness,True,0.0,False,,,False,False,,,True
+778437357,6003,,79.0,C,Travel,True,0.0,False,,,False,False,,,True
+779622024,6013,,45.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+780125801,6003,,36.0,C,Travel,True,0.0,False,,,,,,,False
+785537179,6014,88.0,,A,Games,True,0.0,False,,,True,True,0.99,599.99,True
+785638228,6008,95.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+789844385,6016,,58.0,C,Entertainment,True,0.0,False,,,,,,,False
+792750948,6013,5.0,,A,Health & Fitness,True,0.0,True,True,11.0,True,False,12.99,289.0,True
+804641004,6007,61.0,,A,Productivity,True,0.0,False,,,,,,,False
+814517475,6024,,76.0,C,Shopping,True,0.0,False,,,,,,,False
+821068605,6016,83.0,,A,Entertainment,True,0.0,False,,,True,False,15.99,299.99,True
+829587759,6017,20.0,36.0,B,Education,True,0.0,False,,,True,False,12.95,299.99,True
+833967564,6000,,33.0,C,Business,True,0.0,False,,,,,,,False
+834465911,6024,,38.0,C,Shopping,True,0.0,False,,,False,False,,,True
+835599320,6016,1.0,5.0,B,Entertainment,True,0.0,True,True,11.0,True,True,0.05,,True
+835731296,6011,17.0,69.0,B,Music,True,0.0,False,,,,,,,False
+836215269,6015,,9.0,C,Finance,True,0.0,True,False,0.0,,,,,False
+836767708,6024,,23.0,C,Shopping,True,0.0,False,,,,,,,False
+839711154,6015,,16.0,C,Finance,True,0.0,False,,,False,False,,,True
+842842640,6007,,11.0,C,Productivity,True,0.0,True,True,2.0,False,False,,,True
+842849113,6007,,12.0,C,Productivity,True,0.0,True,False,0.0,False,False,,,True
+846717081,6015,,85.0,C,Finance,True,0.0,False,,,,,,,False
+850417475,6014,44.0,,A,Games,True,0.0,False,,,True,True,0.99,149.99,True
+852027939,6003,42.0,,A,Travel,True,0.0,False,,,True,False,0.99,149.99,True
+853330019,6024,,84.0,C,Shopping,True,0.0,False,,,False,False,,,True
+859991237,6016,57.0,,A,Entertainment,True,0.0,False,,,,,,,False
+863809868,6005,81.0,,A,Social Networking,True,0.0,False,,,,,,,False
+863844475,6008,49.0,53.0,B,Photo & Video,True,0.0,False,,,True,True,0.69,129.99,True
+864076487,6000,,60.0,C,Business,True,0.0,False,,,,,,,False
+867619606,6015,,72.0,C,Finance,True,0.0,False,,,,,,,False
+871544379,6000,65.0,62.0,B,Business,True,0.0,False,,,True,False,29.99,649.99,True
+873518909,6005,28.0,,A,Social Networking,True,0.0,False,,,,,,,False
+874139669,6005,,12.0,C,Social Networking,True,0.0,True,True,2.0,True,False,1.99,2.99,True
+874425722,6017,66.0,,A,Education,True,0.0,False,,,True,True,0.99,79.99,True
+874656917,6013,24.0,46.0,B,Health & Fitness,True,0.0,False,,,,,,,False
+875063456,6017,22.0,22.0,B,Education,True,0.0,False,,,True,False,0.99,399.99,True
+876080126,6013,22.0,42.0,B,Health & Fitness,True,0.0,False,,,True,True,2.99,169.99,True
+877286524,6000,27.0,,A,Business,True,0.0,False,,,,,,,False
+878217080,6003,,44.0,C,Travel,True,0.0,False,,,False,False,,,True
+878577184,6024,,16.0,C,Shopping,True,0.0,False,,,,,,,False
+878783582,6008,10.0,14.0,B,Photo & Video,True,0.0,True,True,11.0,True,False,0.49,499.99,True
+879478102,6007,,22.0,C,Productivity,True,0.0,False,,,False,False,,,True
+879915134,6016,41.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,304.99,True
+881599819,6024,,87.0,C,Shopping,True,0.0,False,,,False,True,,,True
+881629660,6000,56.0,,A,Business,True,0.0,False,,,True,False,8.0,190.0,True
+883324671,6015,,74.0,C,Finance,True,0.0,False,,,False,False,,,True
+884923678,6013,,61.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+886427730,6015,,56.0,C,Finance,True,0.0,False,,,,,,,False
+886445756,6016,,20.0,C,Entertainment,True,0.0,False,,,,,,,False
+888530356,6008,,13.0,C,Photo & Video,True,0.0,True,False,0.0,False,False,,,True
+889571826,6011,,58.0,C,Music,True,0.0,False,,,True,True,3.49,3.49,True
+890378044,6014,64.0,,A,Games,True,0.0,False,,,True,True,0.99,99.99,True
+891132290,6011,48.0,48.0,B,Music,True,0.0,False,,,True,True,0.99,29.99,True
+891247102,6007,,40.0,C,Productivity,True,0.0,False,,,False,False,,,True
+893514610,6007,,69.0,C,Productivity,True,0.0,False,,,False,False,,,True
+893687399,6013,67.0,,A,Health & Fitness,True,0.0,False,,,True,False,2.0,79.99,True
+894546091,6016,26.0,86.0,B,Entertainment,True,0.0,False,,,True,True,0.29,199.99,True
+896112560,6014,55.0,,A,Games,True,0.0,False,,,True,False,0.49,199.99,True
+896130944,6024,,93.0,C,Shopping,True,0.0,False,,,False,False,,,True
+896501514,6013,,36.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+897446215,6008,6.0,7.0,B,Photo & Video,True,0.0,True,True,11.0,True,False,1.49,300.0,True
+898358948,6011,,14.0,C,Music,True,0.0,True,False,0.0,False,False,,,True
+902823296,6017,,63.0,C,Education,True,0.0,False,,,False,False,,,True
+904052407,6003,,69.0,C,Travel,True,0.0,False,,,False,False,,,True
+905401434,6016,,52.0,C,Entertainment,True,0.0,False,,,True,True,6.99,6.99,True
+905698613,6015,48.0,,A,Finance,True,0.0,False,,,True,True,2.99,134.99,True
+905869418,6024,,57.0,C,Shopping,True,0.0,False,,,,,,,False
+907226423,6005,,34.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+908023218,6005,57.0,,A,Social Networking,True,0.0,False,,,,,,,False
+908126679,6017,,8.0,C,Education,True,0.0,True,False,0.0,False,False,,,True
+909319292,6007,,23.0,C,Productivity,True,0.0,False,,,False,False,,,True
+909998122,6015,25.0,,A,Finance,True,0.0,False,,,True,True,0.99,563.4,True
+910768078,6000,74.0,,A,Business,True,0.0,False,,,True,False,79.99,119.99,True
+911130812,6024,,96.0,C,Shopping,True,0.0,False,,,False,False,,,True
+912390687,6011,,90.0,C,Music,True,0.0,False,,,,,,,False
+912561374,6005,17.0,88.0,B,Social Networking,True,0.0,False,,,True,False,7.99,159.99,True
+912947244,6013,,25.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+913335252,6017,55.0,,A,Education,True,0.0,False,,,True,True,21.0,480.0,True
+913943275,6011,6.0,,A,Music,True,0.0,True,True,11.0,True,False,0.99,35.5,True
+917288465,6003,99.0,,A,Travel,True,0.0,False,,,True,False,0.99,379.99,True
+918755226,6003,70.0,,A,Travel,True,0.0,False,,,True,False,2.99,599.99,True
+919087726,6017,38.0,,A,Education,True,0.0,False,,,True,False,0.99,29.99,True
+919745844,6005,25.0,,A,Social Networking,True,0.0,False,,,True,True,0.49,199.99,True
+919790315,6016,68.0,,A,Entertainment,True,0.0,False,,,,,,,False
+920098546,6024,,39.0,C,Shopping,True,0.0,False,,,False,False,,,True
+921022358,6014,57.0,,A,Games,True,0.0,False,,,True,False,0.99,99.99,True
+921765888,6011,19.0,11.0,B,Music,True,0.0,True,True,11.0,True,True,0.59,79.99,True
+922995624,6000,,73.0,C,Business,True,0.0,False,,,,,,,False
+924005506,6000,48.0,,A,Business,True,0.0,False,,,,,,,False
+924418916,6015,49.0,,A,Finance,True,0.0,True,True,5.0,False,False,,,True
+924620788,6017,,6.0,C,Education,True,0.0,True,False,0.0,False,False,,,True
+924826256,6008,63.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+925117977,6003,,49.0,C,Travel,True,0.0,False,,,False,False,,,True
+925338276,6024,,94.0,C,Shopping,True,0.0,False,,,False,False,,,True
+931612822,6003,,48.0,C,Travel,True,0.0,False,,,False,False,,,True
+932493382,6015,,64.0,C,Finance,True,0.0,False,,,False,False,,,True
+933135994,6016,,92.0,C,Entertainment,True,0.0,False,,,,,,,False
+933944389,6013,,51.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+936422955,6015,88.0,,A,Finance,True,0.0,False,,,,,,,False
+936799728,6008,,84.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+936971630,6016,,43.0,C,Entertainment,True,0.0,False,,,False,True,,,True
+938003185,6015,,20.0,C,Finance,True,0.0,False,,,,,,,False
+939284774,6005,99.0,90.0,B,Social Networking,True,0.0,False,,,,,,,False
+942571931,6015,12.0,,A,Finance,True,0.0,True,True,11.0,True,False,7.99,129.99,True
+943630636,6005,98.0,,A,Social Networking,True,0.0,False,,,True,False,12.99,179.99,True
+943869618,6017,49.0,40.0,B,Education,True,0.0,False,,,True,True,7.99,79.99,True
+944060491,6003,61.0,,A,Travel,True,0.0,False,,,True,True,6.99,59.99,True
+944097177,6008,,42.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+945077360,6016,27.0,,A,Entertainment,True,0.0,False,,,True,False,0.99,99.99,True
+945614824,6005,54.0,,A,Social Networking,True,0.0,False,,,True,False,9.99,499.99,True
+945621521,6014,58.0,,A,Games,True,0.0,False,,,True,False,0.99,399.99,True
+946429340,6011,32.0,,A,Music,True,0.0,False,,,True,True,15.29,15.29,True
+946777364,6016,71.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,199.99,True
+947925763,6003,91.0,,A,Travel,True,0.0,False,,,True,False,9.99,44.99,True
+947984433,6016,,39.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+949414211,6015,59.0,,A,Finance,True,0.0,False,,,True,False,0.99,149.99,True
+951737201,6015,38.0,,A,Finance,True,0.0,False,,,True,False,5.99,99.99,True
+951937596,6007,27.0,15.0,B,Productivity,True,0.0,False,,,True,True,1.99,12.99,True
+959883039,6017,74.0,88.0,B,Education,True,0.0,False,,,True,False,1.99,209.99,True
+960043499,6000,90.0,,A,Business,True,0.0,False,,,False,False,,,True
+960804043,6005,,48.0,C,Social Networking,True,0.0,False,,,,,,,False
+961850126,6003,,72.0,C,Travel,True,0.0,False,,,,,,,False
+962194608,6008,5.0,9.0,B,Photo & Video,True,0.0,True,True,11.0,False,False,,,True
+963355757,6016,,74.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+964397083,6000,,43.0,C,Business,True,0.0,False,,,False,False,,,True
+966702368,6024,88.0,,A,Shopping,True,0.0,False,,,True,False,1.99,29.99,True
+967040652,6024,,18.0,C,Shopping,True,0.0,False,,,False,False,,,True
+968585775,6011,11.0,9.0,B,Music,True,0.0,True,True,11.0,True,True,2.0,350.0,True
+971023427,6013,83.0,5.0,B,Health & Fitness,True,0.0,True,True,11.0,True,True,0.99,36.99,True
+972558973,6005,29.0,77.0,B,Social Networking,True,0.0,False,,,True,True,0.49,399.99,True
+973741088,6017,,21.0,C,Education,True,0.0,False,,,False,False,,,True
+974748812,6008,,85.0,C,Photo & Video,True,0.0,False,,,False,True,,,True
+976353472,6000,,29.0,C,Business,True,0.0,False,,,False,False,,,True
+976885594,6013,75.0,,A,Health & Fitness,True,0.0,False,,,True,False,4.99,299.99,True
+977559373,6008,87.0,,A,Photo & Video,True,0.0,False,,,True,False,1.99,34.99,True
+978516833,6000,,50.0,C,Business,True,0.0,False,,,False,False,,,True
+978931264,6000,8.0,,A,Business,True,0.0,True,True,11.0,True,False,5.99,99.99,True
+979101825,6013,,72.0,C,Health & Fitness,True,0.0,False,,,True,False,1.0,25.0,True
+979659905,6007,81.0,79.0,B,Productivity,True,0.0,False,,,True,False,4.99,119.88,True
+981952703,6011,,72.0,C,Music,True,0.0,False,,,False,False,,,True
+983156458,6007,,7.0,C,Productivity,True,0.0,True,False,0.0,False,False,,,True
+985378916,6015,13.0,,A,Finance,True,0.0,True,True,11.0,True,False,10.99,119.99,True
+985746746,6005,5.0,7.0,B,Social Networking,True,0.0,True,True,11.0,True,False,0.99,274.94,True
+989307692,6003,,14.0,C,Travel,True,0.0,True,False,0.0,False,False,,,True
+990062908,6008,,35.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+992210239,6013,91.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+994041762,6011,,33.0,C,Music,True,0.0,False,,,False,False,,,True
+994098803,6005,69.0,,A,Social Networking,True,0.0,False,,,True,False,0.39,999.99,True
+995252384,6013,,88.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+997102246,6007,63.0,,A,Productivity,True,0.0,False,,,True,False,4.99,199.99,True
+997362197,6008,56.0,23.0,B,Photo & Video,True,0.0,False,,,True,True,0.99,199.99,True
+998411110,6008,13.0,47.0,B,Photo & Video,True,0.0,True,True,11.0,True,True,0.49,89.99,True
+998972770,6011,88.0,,A,Music,True,0.0,False,,,True,False,9.99,19.99,True
+999547807,6016,72.0,,A,Entertainment,True,0.0,False,,,True,False,12.99,129.99,True
+1001257338,6015,,59.0,C,Finance,True,0.0,False,,,,,,,False
+1001473964,6016,67.0,,A,Entertainment,True,0.0,False,,,True,False,3.99,45.99,True
+1001869134,6015,97.0,,A,Finance,True,0.0,False,,,True,False,3.99,239.99,True
+1002043426,6017,7.0,16.0,B,Education,True,0.0,True,True,11.0,True,False,0.99,139.99,True
+1005645256,6003,,78.0,C,Travel,True,0.0,False,,,False,False,,,True
+1007287939,6000,73.0,,A,Business,True,0.0,False,,,True,True,0.99,399.99,True
+1008234539,6015,,93.0,C,Finance,True,0.0,False,,,,,,,False
+1008710182,6005,83.0,,A,Social Networking,True,0.0,False,,,True,False,9.99,119.99,True
+1009323715,6015,80.0,,A,Finance,True,0.0,False,,,True,True,6.99,41.99,True
+1009499048,6005,92.0,,A,Social Networking,True,0.0,False,,,True,False,2.49,129.99,True
+1010729050,6000,,16.0,C,Business,True,0.0,False,,,False,False,,,True
+1010865877,6015,5.0,,A,Finance,True,0.0,True,True,5.0,,,,,False
+1011085984,6005,53.0,69.0,B,Social Networking,True,0.0,False,,,,,,,False
+1011285354,6016,98.0,,A,Entertainment,True,0.0,False,,,True,True,1.99,19.99,True
+1013812731,6000,,69.0,C,Business,True,0.0,False,,,False,False,,,True
+1014146758,6000,25.0,,A,Business,True,0.0,False,,,True,False,9.99,399.99,True
+1017261655,6000,38.0,,A,Business,True,0.0,False,,,,,,,False
+1017492454,6011,1.0,3.0,B,Music,True,0.0,True,True,11.0,True,True,0.05,999.99,True
+1017813651,6017,99.0,,A,Education,True,0.0,False,,,,,,,False
+1018368216,6008,,8.0,C,Photo & Video,True,0.0,True,False,0.0,False,False,,,True
+1019290876,6007,42.0,,A,Productivity,True,0.0,False,,,True,False,8.99,98.99,True
+1019382747,6008,92.0,,A,Photo & Video,True,0.0,False,,,True,False,0.49,119.99,True
+1019442026,6017,8.0,34.0,B,Education,True,0.0,True,True,11.0,True,False,0.99,314.99,True
+1020357408,6017,67.0,,A,Education,True,0.0,False,,,True,False,16.49,224.99,True
+1020641417,6003,,43.0,C,Travel,True,0.0,False,,,False,False,,,True
+1022164656,6003,5.0,51.0,B,Travel,True,0.0,True,True,3.0,False,False,,,True
+1022267439,6008,99.0,,A,Photo & Video,True,0.0,False,,,True,False,0.99,69.99,True
+1023931013,6000,,78.0,C,Business,True,0.0,False,,,False,False,,,True
+1025707485,6007,,77.0,C,Productivity,True,0.0,False,,,,,,,False
+1029207872,6007,,71.0,C,Productivity,True,0.0,False,,,False,False,,,True
+1031312446,6015,,98.0,C,Finance,True,0.0,False,,,,,,,False
+1031660123,6013,41.0,,A,Health & Fitness,True,0.0,False,,,True,True,1.0,800.0,True
+1032277907,6008,36.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+1032287195,6005,96.0,,A,Social Networking,True,0.0,False,,,,,,,False
+1032794422,6011,9.0,,A,Music,True,0.0,True,True,11.0,True,False,2.99,279.99,True
+1036141497,6011,35.0,63.0,B,Music,True,0.0,False,,,,,,,False
+1037595083,6013,71.0,27.0,B,Health & Fitness,True,0.0,False,,,True,True,1.99,39.99,True
+1037701735,6000,,100.0,C,Business,True,0.0,False,,,False,False,,,True
+1037784828,6008,42.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+1038369065,6013,3.0,4.0,B,Health & Fitness,True,0.0,True,True,11.0,True,False,0.99,199.99,True
+1038653883,6005,20.0,30.0,B,Social Networking,True,0.0,False,,,True,False,4.99,94.99,True
+1040093707,6000,3.0,55.0,B,Business,True,0.0,True,True,11.0,True,False,0.99,39.99,True
+1041410548,6003,,5.0,C,Travel,True,0.0,True,False,0.0,False,False,,,True
+1041517543,6013,16.0,41.0,B,Health & Fitness,True,0.0,False,,,True,False,9.99,179.99,True
+1043837948,6013,,1.0,C,Health & Fitness,True,0.0,True,False,0.0,False,False,,,True
+1044456188,6016,30.0,69.0,B,Entertainment,True,0.0,False,,,False,False,,,True
+1044867788,6013,80.0,,A,Health & Fitness,True,0.0,False,,,True,False,2.99,99.99,True
+1044878258,6005,,79.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+1045026503,6015,76.0,,A,Finance,True,0.0,False,,,True,False,9.99,9.99,True
+1046510029,6011,,71.0,C,Music,True,0.0,False,,,False,False,,,True
+1048454034,6013,34.0,,A,Health & Fitness,True,0.0,False,,,True,True,0.99,199.99,True
+1049234587,6013,23.0,,A,Health & Fitness,True,0.0,False,,,True,False,0.99,134.99,True
+1049321283,6016,79.0,,A,Entertainment,True,0.0,False,,,True,True,4.99,194.99,True
+1050773989,6017,,43.0,C,Education,True,0.0,False,,,False,False,,,True
+1052970183,6011,50.0,,A,Music,True,0.0,False,,,,,,,False
+1053012308,6014,76.0,,A,Games,True,0.0,False,,,True,False,0.29,239.99,True
+1053136947,6011,,19.0,C,Music,True,0.0,False,,,False,False,,,True
+1054033219,6016,,7.0,C,Entertainment,True,0.0,True,False,0.0,,,,,False
+1054271011,6005,30.0,24.0,B,Social Networking,True,0.0,False,,,,,,,False
+1054747306,6005,,45.0,C,Social Networking,True,0.0,False,,,True,False,0.49,199.99,True
+1055789534,6007,,56.0,C,Productivity,True,0.0,False,,,False,False,,,True
+1057771088,6015,,48.0,C,Finance,True,0.0,False,,,False,False,,,True
+1059461492,6015,96.0,,A,Finance,True,0.0,False,,,True,False,9.99,39.99,True
+1059629706,6005,,37.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+1061802598,6014,,96.0,C,Games,True,0.0,False,,,True,False,6.99,6.99,True
+1061859052,6008,,74.0,C,Photo & Video,True,0.0,False,,,,,,,False
+1064020872,6013,92.0,,A,Health & Fitness,True,0.0,False,,,True,True,5.99,119.99,True
+1064677082,6015,,34.0,C,Finance,True,0.0,False,,,,,,,False
+1065921908,6015,,82.0,C,Finance,True,0.0,False,,,,,,,False
+1066349015,6024,91.0,,A,Shopping,True,0.0,False,,,False,False,,,True
+1068911190,6007,82.0,,A,Productivity,True,0.0,False,,,True,False,2.99,199.99,True
+1073624757,6011,41.0,,A,Music,True,0.0,False,,,True,True,6.99,54.0,True
+1074367771,6013,36.0,57.0,B,Health & Fitness,True,0.0,False,,,True,False,4.99,79.0,True
+1076108089,6024,,63.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1077137248,6005,7.0,21.0,B,Social Networking,True,0.0,True,True,11.0,True,False,0.07,399.99,True
+1077366211,6015,,47.0,C,Finance,True,0.0,False,,,False,False,,,True
+1083248251,6013,72.0,84.0,B,Health & Fitness,True,0.0,False,,,True,True,0.49,49.99,True
+1084540807,6017,27.0,49.0,B,Education,True,0.0,False,,,,,,,False
+1084591612,6005,71.0,,A,Social Networking,True,0.0,False,,,True,True,1.99,71.99,True
+1085652055,6008,70.0,,A,Photo & Video,True,0.0,False,,,True,True,1.99,30.99,True
+1086101495,6016,,91.0,C,Entertainment,True,0.0,False,,,True,True,0.49,399.99,True
+1087101090,6015,42.0,33.0,B,Finance,True,0.0,False,,,False,False,,,True
+1087803190,6008,,89.0,C,Photo & Video,True,0.0,False,,,,,,,False
+1088667674,6011,79.0,,A,Music,True,0.0,False,,,True,False,9.99,199.99,True
+1089225191,6014,90.0,,A,Games,True,0.0,False,,,True,True,0.49,129.99,True
+1089294040,6024,,12.0,C,Shopping,True,0.0,True,False,0.0,False,False,,,True
+1089747982,6013,,47.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+1089836344,6005,31.0,,A,Social Networking,True,0.0,False,,,,,,,False
+1092220726,6007,23.0,,A,Productivity,True,0.0,False,,,True,False,9.0,249.99,True
+1092799236,6013,25.0,9.0,B,Health & Fitness,True,0.0,True,True,4.0,True,False,10.0,20.0,True
+1094591345,6014,5.0,52.0,B,Games,True,0.0,True,True,11.0,True,False,0.99,99.99,True
+1094930513,6014,30.0,92.0,B,Games,True,0.0,False,,,True,True,0.39,99.99,True
+1095459556,6024,,41.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1095519285,6007,54.0,83.0,B,Productivity,True,0.0,False,,,True,False,9.99,129.99,True
+1096918571,6005,,14.0,C,Social Networking,True,0.0,True,False,0.0,False,False,,,True
+1097815000,6003,8.0,,A,Travel,True,0.0,True,True,11.0,True,False,0.99,99.99,True
+1097974566,6011,93.0,,A,Music,True,0.0,False,,,,,,,False
+1098157959,6014,32.0,,A,Games,True,0.0,False,,,True,False,0.49,299.99,True
+1098987860,6015,64.0,,A,Finance,True,0.0,False,,,True,True,0.99,29.99,True
+1099997174,6003,,19.0,C,Travel,True,0.0,False,,,,,,,False
+1101145849,6015,60.0,,A,Finance,True,0.0,False,,,True,False,19.99,199.99,True
+1104772757,6000,47.0,,A,Business,True,0.0,False,,,True,False,35.99,789.99,True
+1105855019,6014,13.0,,A,Games,True,0.0,True,True,11.0,True,False,0.49,99.99,True
+1107017950,6011,,78.0,C,Music,True,0.0,False,,,,,,,False
+1108786610,6017,81.0,,A,Education,True,0.0,False,,,True,False,0.99,499.0,True
+1110552982,6015,86.0,,A,Finance,True,0.0,False,,,False,True,,,True
+1112719759,6015,,99.0,C,Finance,True,0.0,False,,,False,False,,,True
+1113153706,6000,,1.0,C,Business,True,0.0,True,True,4.0,True,False,9.99,129.99,True
+1114616696,6005,63.0,,A,Social Networking,True,0.0,False,,,,,,,False
+1115120118,6015,,6.0,C,Finance,True,0.0,True,False,0.0,,,,,False
+1115912521,6003,19.0,,A,Travel,True,0.0,False,,,True,False,0.99,49.99,True
+1116032929,6017,71.0,,A,Education,True,0.0,False,,,True,False,19.99,159.99,True
+1117040791,6016,63.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,199.99,True
+1117270703,6014,85.0,,A,Games,True,0.0,False,,,True,True,0.19,109.99,True
+1121613912,6000,,67.0,C,Business,True,0.0,False,,,False,False,,,True
+1123582513,6014,42.0,,A,Games,True,0.0,False,,,True,True,0.99,499.99,True
+1123819773,6000,,37.0,C,Business,True,0.0,False,,,False,False,,,True
+1124958568,6008,65.0,,A,Photo & Video,True,0.0,False,,,True,False,0.99,139.99,True
+1125279242,6024,80.0,,A,Shopping,True,0.0,False,,,True,False,4.99,34.99,True
+1126477246,6011,56.0,40.0,B,Music,True,0.0,False,,,,,,,False
+1127108818,6014,97.0,,A,Games,True,0.0,False,,,True,True,0.69,149.99,True
+1128712763,6015,,49.0,C,Finance,True,0.0,False,,,False,False,,,True
+1129435228,6007,,88.0,C,Productivity,True,0.0,False,,,True,False,3.99,94.99,True
+1130616675,6015,3.0,19.0,B,Finance,True,0.0,True,True,11.0,True,False,0.99,59.99,True
+1131203560,6017,58.0,11.0,B,Education,True,0.0,True,True,11.0,True,False,2.99,469.99,True
+1131342792,6000,,14.0,C,Business,True,0.0,True,False,0.0,False,False,,,True
+1132274579,6015,51.0,,A,Finance,True,0.0,False,,,,,,,False
+1134186971,6017,,53.0,C,Education,True,0.0,False,,,,,,,False
+1134655040,6013,28.0,,A,Health & Fitness,True,0.0,False,,,False,False,,,True
+1136397354,6015,,30.0,C,Finance,True,0.0,False,,,False,False,,,True
+1138066420,6013,93.0,,A,Health & Fitness,True,0.0,False,,,True,False,39.99,39.99,True
+1142473931,6024,68.0,,A,Shopping,True,0.0,False,,,True,True,2.99,2.99,True
+1145935738,6013,18.0,24.0,B,Health & Fitness,True,0.0,False,,,True,True,2.99,89.99,True
+1149449468,6024,,58.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1149994032,6008,7.0,41.0,B,Photo & Video,True,0.0,True,True,11.0,True,True,0.99,199.99,True
+1151406354,6000,16.0,,A,Business,True,0.0,False,,,True,True,4.99,59.99,True
+1158048301,6013,7.0,31.0,B,Health & Fitness,True,0.0,True,True,11.0,True,False,4.89,99.99,True
+1158555867,6013,84.0,,A,Health & Fitness,True,0.0,False,,,True,False,0.99,299.99,True
+1158877342,6007,16.0,46.0,B,Productivity,True,0.0,False,,,,,,,False
+1161035371,6013,100.0,,A,Health & Fitness,True,0.0,False,,,True,False,0.99,299.99,True
+1163852619,6000,,32.0,C,Business,True,0.0,False,,,False,False,,,True
+1164067996,6005,24.0,,A,Social Networking,True,0.0,False,,,,,,,False
+1166317885,6013,,43.0,C,Health & Fitness,True,0.0,False,,,True,False,3.99,139.99,True
+1170782544,6000,53.0,,A,Business,True,0.0,False,,,True,False,8.99,949.99,True
+1172574522,6015,99.0,,A,Finance,True,0.0,False,,,True,False,69.99,69.99,True
+1173937731,6007,80.0,,A,Productivity,True,0.0,False,,,True,False,14.99,799.99,True
+1174967174,6015,41.0,,A,Finance,True,0.0,False,,,True,False,4.99,399.99,True
+1175467091,6024,,79.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1176027022,6014,14.0,,A,Games,True,0.0,False,,,True,True,0.49,199.99,True
+1176397649,6000,,92.0,C,Business,True,0.0,False,,,False,False,,,True
+1176720873,6000,60.0,,A,Business,True,0.0,False,,,True,False,0.99,67.99,True
+1179154292,6000,68.0,,A,Business,True,0.0,False,,,,,,,False
+1179213067,6015,18.0,,A,Finance,True,0.0,False,,,True,False,0.99,399.99,True
+1179744119,6008,62.0,46.0,B,Photo & Video,True,0.0,False,,,True,False,1.99,69.99,True
+1180884341,6008,8.0,73.0,B,Photo & Video,True,0.0,True,True,11.0,True,False,4.99,99.99,True
+1181052583,6024,55.0,,A,Shopping,True,0.0,False,,,True,False,9.99,38.99,True
+1182474649,6024,,36.0,C,Shopping,True,0.0,False,,,False,True,,,True
+1183802626,6014,62.0,,A,Games,True,0.0,False,,,True,False,0.99,79.99,True
+1186436980,6024,39.0,,A,Shopping,True,0.0,False,,,,,,,False
+1187626329,6003,13.0,,A,Travel,True,0.0,True,True,11.0,True,True,3.99,119.99,True
+1191337894,6008,91.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+1191483515,6024,58.0,,A,Shopping,True,0.0,False,,,True,True,0.99,450.0,True
+1191985736,6015,,28.0,C,Finance,True,0.0,False,,,False,False,,,True
+1192326768,6013,,28.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+1193350206,6016,,32.0,C,Entertainment,True,0.0,False,,,True,False,0.05,999.99,True
+1193508329,6014,,58.0,C,Games,True,0.0,False,,,True,True,2.49,14.99,True
+1193801909,6015,,27.0,C,Finance,True,0.0,False,,,,,,,False
+1194749500,6016,75.0,,A,Entertainment,True,0.0,False,,,True,False,4.99,59.99,True
+1195621598,6014,19.0,,A,Games,True,0.0,False,,,True,False,0.29,199.99,True
+1196524622,6017,,56.0,C,Education,True,0.0,False,,,False,False,,,True
+1199065602,6011,,65.0,C,Music,True,0.0,False,,,,,,,False
+1199564834,6000,9.0,44.0,B,Business,True,0.0,True,True,11.0,True,False,1.99,69.99,True
+1199780189,6003,,22.0,C,Travel,True,0.0,False,,,False,False,,,True
+1203077485,6000,,40.0,C,Business,True,0.0,False,,,False,False,,,True
+1205990992,6015,1.0,40.0,B,Finance,True,0.0,True,True,11.0,True,True,9.99,759.0,True
+1206838907,6016,44.0,,A,Entertainment,True,0.0,False,,,True,False,10.99,149.99,True
+1207929487,6000,,35.0,C,Business,True,0.0,False,,,False,False,,,True
+1208138685,6017,10.0,4.0,B,Education,True,0.0,True,True,11.0,True,False,0.49,199.99,True
+1209815023,6007,18.0,41.0,B,Productivity,True,0.0,False,,,True,False,0.49,139.99,True
+1210208241,6000,54.0,,A,Business,True,0.0,False,,,,,,,False
+1210662415,6024,52.0,,A,Shopping,True,0.0,False,,,,,,,False
+1212024479,6024,18.0,,A,Shopping,True,0.0,False,,,,,,,False
+1215380527,6000,34.0,,A,Business,True,0.0,False,,,True,False,24.95,199.99,True
+1215991382,6015,27.0,,A,Finance,True,0.0,False,,,True,True,0.99,109.99,True
+1219890480,6005,68.0,56.0,B,Social Networking,True,0.0,False,,,True,False,0.99,269.99,True
+1220620171,6000,,41.0,C,Business,True,0.0,False,,,False,False,,,True
+1221939391,6003,,91.0,C,Travel,True,0.0,False,,,False,False,,,True
+1222515036,6008,76.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+1223397201,6017,21.0,58.0,B,Education,True,0.0,False,,,True,False,0.99,199.99,True
+1223471316,6024,,3.0,C,Shopping,True,0.0,True,False,0.0,False,False,,,True
+1227834875,6013,99.0,,A,Health & Fitness,True,0.0,False,,,True,False,7.49,124.99,True
+1229016807,6014,66.0,,A,Games,True,0.0,False,,,True,False,0.29,239.99,True
+1229071393,6024,74.0,,A,Shopping,True,0.0,False,,,True,True,1.99,11.99,True
+1230221247,6015,,73.0,C,Finance,True,0.0,False,,,False,False,,,True
+1231325957,6000,,77.0,C,Business,True,0.0,False,,,False,False,,,True
+1231506825,6000,,64.0,C,Business,True,0.0,False,,,False,False,,,True
+1231524763,6024,,89.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1232780281,6007,95.0,60.0,B,Productivity,True,0.0,False,,,True,False,11.99,239.99,True
+1233367570,6016,46.0,,A,Entertainment,True,0.0,False,,,True,False,7.99,79.99,True
+1234806557,6016,,70.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+1235930724,6000,,72.0,C,Business,True,0.0,False,,,False,False,,,True
+1237479843,6013,,83.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+1237516490,6015,30.0,,A,Finance,True,0.0,False,,,True,True,2.99,599.99,True
+1238611143,6024,,100.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1239522573,6017,32.0,73.0,B,Education,True,0.0,False,,,True,False,9.99,99.99,True
+1241040030,6016,,84.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+1241264761,6003,44.0,,A,Travel,True,0.0,False,,,,,,,False
+1241817309,6000,43.0,,A,Business,True,0.0,False,,,False,False,,,True
+1241843183,6011,86.0,,A,Music,True,0.0,False,,,True,False,9.99,399.99,True
+1241984225,6015,,36.0,C,Finance,True,0.0,False,,,False,False,,,True
+1243005112,6014,35.0,,A,Games,True,0.0,False,,,True,False,0.99,399.99,True
+1243733345,6024,,88.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1245772818,6003,,28.0,C,Travel,True,0.0,False,,,False,False,,,True
+1247275033,6008,100.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+1247849330,6015,71.0,,A,Finance,True,0.0,False,,,True,False,19.99,749.99,True
+1248646044,6016,34.0,,A,Entertainment,True,0.0,False,,,True,True,28.99,38.0,True
+1250312807,6007,68.0,42.0,B,Productivity,True,0.0,False,,,True,True,11.99,91.99,True
+1252497129,6017,3.0,15.0,B,Education,True,0.0,True,True,11.0,True,False,1.99,49.99,True
+1253012487,6013,98.0,,A,Health & Fitness,True,0.0,False,,,True,False,6.99,79.99,True
+1253586891,6005,18.0,53.0,B,Social Networking,True,0.0,False,,,True,True,0.99,199.99,True
+1254341709,6003,,96.0,C,Travel,True,0.0,False,,,False,False,,,True
+1254981556,6011,,10.0,C,Music,True,0.0,True,True,6.0,False,True,,,True
+1255135442,6008,41.0,,A,Photo & Video,True,0.0,False,,,True,False,3.99,299.99,True
+1255783056,6017,89.0,,A,Education,True,0.0,False,,,True,False,3.99,119.99,True
+1256027729,6024,,19.0,C,Shopping,True,0.0,False,,,,,,,False
+1257690900,6024,6.0,,A,Shopping,True,0.0,True,True,3.0,True,False,5.49,10.99,True
+1258311581,6024,10.0,,A,Shopping,True,0.0,True,True,11.0,True,False,0.49,,True
+1258654743,6007,,21.0,C,Productivity,True,0.0,False,,,False,False,,,True
+1259949354,6011,,64.0,C,Music,True,0.0,False,,,True,True,1.99,19.99,True
+1260728016,6003,,24.0,C,Travel,True,0.0,False,,,False,False,,,True
+1260842311,6003,,83.0,C,Travel,True,0.0,False,,,False,False,,,True
+1261033071,6013,,19.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+1263036818,6005,,65.0,C,Social Networking,True,0.0,False,,,,,,,False
+1264546236,6013,30.0,54.0,B,Health & Fitness,True,0.0,False,,,True,False,0.99,179.99,True
+1266591536,6024,,61.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1273426583,6024,,91.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1273867416,6017,47.0,,A,Education,True,0.0,False,,,,,,,False
+1274132545,6014,9.0,,A,Games,True,0.0,True,True,11.0,True,False,0.09,249.99,True
+1274216319,6005,79.0,94.0,B,Social Networking,True,0.0,False,,,,,,,False
+1274601042,6013,38.0,,A,Health & Fitness,True,0.0,False,,,True,False,9.99,394.99,True
+1275803975,6003,10.0,,A,Travel,True,0.0,True,True,3.0,True,True,19.99,64.99,True
+1275913039,6015,,97.0,C,Finance,True,0.0,False,,,False,False,,,True
+1276437113,6007,19.0,90.0,B,Productivity,True,0.0,False,,,True,False,12.99,99.99,True
+1279295922,6013,47.0,,A,Health & Fitness,True,0.0,False,,,True,False,0.99,118.99,True
+1279455633,6011,66.0,,A,Music,True,0.0,False,,,True,False,9.99,299.99,True
+1279820696,6003,,71.0,C,Travel,True,0.0,False,,,False,False,,,True
+1280548773,6007,,50.0,C,Productivity,True,0.0,False,,,False,False,,,True
+1280992496,6015,,17.0,C,Finance,True,0.0,False,,,False,True,,,True
+1282966364,6005,11.0,39.0,B,Social Networking,True,0.0,True,True,11.0,True,True,0.99,189.99,True
+1284609872,6024,,83.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1285713171,6005,,60.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+1286609883,6017,12.0,23.0,B,Education,True,0.0,True,True,11.0,True,False,14.99,349.99,True
+1287282214,6014,15.0,28.0,B,Games,True,0.0,False,,,True,True,0.49,124.99,True
+1287596508,6024,,49.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1288339409,6015,,91.0,C,Finance,True,0.0,False,,,False,False,,,True
+1288676542,6015,93.0,,A,Finance,True,0.0,False,,,True,False,6.99,107.99,True
+1289057196,6008,17.0,24.0,B,Photo & Video,True,0.0,False,,,True,False,4.99,49.99,True
+1289684085,6005,35.0,82.0,B,Social Networking,True,0.0,False,,,True,True,0.99,199.99,True
+1291447822,6013,,89.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+1291962681,6000,39.0,,A,Business,True,0.0,False,,,,,,,False
+1293175325,6011,,82.0,C,Music,True,0.0,False,,,,,,,False
+1297093746,6013,,95.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+1297605670,6003,,77.0,C,Travel,True,0.0,False,,,False,False,,,True
+1300146617,6014,16.0,,A,Games,True,0.0,False,,,True,False,0.09,99.99,True
+1300494609,6003,71.0,,A,Travel,True,0.0,False,,,,,,,False
+1307736395,6013,50.0,,A,Health & Fitness,True,0.0,False,,,True,False,7.99,209.99,True
+1313192037,6013,,71.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+1314873764,6000,15.0,,A,Business,True,0.0,False,,,,,,,False
+1316004998,6013,,76.0,C,Health & Fitness,True,0.0,False,,,False,True,,,True
+1317978215,6016,65.0,49.0,B,Entertainment,True,0.0,False,,,True,False,7.99,99.99,True
+1324102258,6000,18.0,81.0,B,Business,True,0.0,False,,,True,False,9.99,199.0,True
+1325756279,6008,23.0,66.0,B,Photo & Video,True,0.0,False,,,True,False,0.49,49.99,True
+1329018000,6016,69.0,,A,Entertainment,True,0.0,False,,,,,,,False
+1330123889,6014,24.0,78.0,B,Games,True,0.0,False,,,True,True,0.29,199.99,True
+1331876603,6011,,23.0,C,Music,True,0.0,False,,,True,False,0.05,239.99,True
+1335577505,6015,78.0,,A,Finance,True,0.0,False,,,True,False,6.99,299.99,True
+1335839375,6003,50.0,,A,Travel,True,0.0,False,,,True,False,0.99,39.99,True
+1338927298,6000,63.0,,A,Business,True,0.0,False,,,True,False,9.99,100.0,True
+1339670993,6011,,70.0,C,Music,True,0.0,False,,,True,True,2.49,25.99,True
+1341884073,6015,,35.0,C,Finance,True,0.0,False,,,False,False,,,True
+1342522622,6005,,41.0,C,Social Networking,True,0.0,False,,,,,,,False
+1343524838,6003,,3.0,C,Travel,True,0.0,True,False,0.0,False,False,,,True
+1343581380,6008,,52.0,C,Photo & Video,True,0.0,False,,,True,True,0.99,109.99,True
+1346247457,6013,62.0,81.0,B,Health & Fitness,True,0.0,False,,,True,False,6.0,249.99,True
+1350301428,6005,55.0,75.0,B,Social Networking,True,0.0,False,,,True,True,0.29,409.99,True
+1351168404,6014,,64.0,C,Games,True,0.0,False,,,True,True,0.99,24.99,True
+1351654161,6011,,61.0,C,Music,True,0.0,False,,,False,False,,,True
+1352790442,6017,,81.0,C,Education,True,0.0,False,,,False,False,,,True
+1353634006,6007,,93.0,C,Productivity,True,0.0,False,,,False,False,,,True
+1358107315,6007,,37.0,C,Productivity,True,0.0,False,,,,,,,False
+1358222641,6014,8.0,,A,Games,True,0.0,True,True,11.0,True,False,0.99,94.99,True
+1358823008,6003,1.0,64.0,B,Travel,True,0.0,True,True,9.0,,,,,False
+1359104615,6007,98.0,,A,Productivity,True,0.0,False,,,,,,,False
+1360309966,6011,51.0,31.0,B,Music,True,0.0,False,,,True,True,0.99,89.99,True
+1361340956,6005,73.0,,A,Social Networking,True,0.0,False,,,True,False,17.99,119.99,True
+1362013798,6011,47.0,26.0,B,Music,True,0.0,False,,,True,True,0.99,89.99,True
+1362398401,6003,,70.0,C,Travel,True,0.0,False,,,,,,,False
+1364986984,6011,,6.0,C,Music,True,0.0,True,False,0.0,False,False,,,True
+1365309175,6007,,87.0,C,Productivity,True,0.0,False,,,,,,,False
+1367363988,6024,,80.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1370293473,6007,10.0,9.0,B,Productivity,True,0.0,True,True,11.0,True,True,6.99,79.99,True
+1376350358,6007,,61.0,C,Productivity,True,0.0,False,,,False,False,,,True
+1376515087,6014,82.0,,A,Games,True,0.0,False,,,True,False,0.99,399.99,True
+1378467217,6017,,82.0,C,Education,True,0.0,False,,,False,False,,,True
+1380384597,6015,,71.0,C,Finance,True,0.0,False,,,False,False,,,True
+1380684374,6003,35.0,,A,Travel,True,0.0,False,,,True,False,4.99,24.99,True
+1380833056,6016,51.0,,A,Entertainment,True,0.0,False,,,True,False,4.99,69.99,True
+1382240614,6003,75.0,,A,Travel,True,0.0,False,,,True,False,10.99,63.99,True
+1382564905,6000,77.0,,A,Business,True,0.0,False,,,True,True,1.49,99.99,True
+1382868950,6003,53.0,,A,Travel,True,0.0,False,,,True,True,2.99,599.99,True
+1384542200,6017,,47.0,C,Education,True,0.0,False,,,False,False,,,True
+1384875146,6000,44.0,,A,Business,True,0.0,False,,,,,,,False
+1386412985,6000,32.0,13.0,B,Business,True,0.0,True,True,11.0,,,,,False
+1387514950,6016,40.0,54.0,B,Entertainment,True,0.0,False,,,,,,,False
+1389111413,6014,,90.0,C,Games,True,0.0,False,,,True,True,0.99,84.99,True
+1391524277,6000,49.0,,A,Business,True,0.0,False,,,True,False,39.99,999.99,True
+1391782046,6007,43.0,48.0,B,Productivity,True,0.0,False,,,True,False,0.99,119.99,True
+1393061654,6008,19.0,67.0,B,Photo & Video,True,0.0,False,,,,,,,False
+1394069110,6017,15.0,27.0,B,Education,True,0.0,False,,,True,True,0.99,99.99,True
+1395667279,6015,,69.0,C,Finance,True,0.0,False,,,False,False,,,True
+1397865865,6000,11.0,22.0,B,Business,True,0.0,True,True,11.0,True,True,0.99,59.99,True
+1399085077,6015,,46.0,C,Finance,True,0.0,False,,,False,False,,,True
+1399446592,6016,14.0,,A,Entertainment,True,0.0,False,,,True,False,5.99,69.99,True
+1401019110,6024,,35.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1401184723,6007,,82.0,C,Productivity,True,0.0,False,,,False,False,,,True
+1403783779,6017,63.0,,A,Education,True,0.0,False,,,,,,,False
+1404165333,6014,95.0,,A,Games,True,0.0,False,,,True,True,0.99,399.99,True
+1405735469,6017,6.0,45.0,B,Education,True,0.0,True,True,11.0,True,False,0.49,799.99,True
+1409169287,6015,8.0,45.0,B,Finance,True,0.0,True,True,8.0,True,False,1.99,399.99,True
+1411413485,6024,67.0,,A,Shopping,True,0.0,False,,,True,True,1.99,109.99,True
+1413346006,6015,,37.0,C,Finance,True,0.0,False,,,False,False,,,True
+1413909063,6000,,23.0,C,Business,True,0.0,False,,,False,False,,,True
+1418579583,6017,95.0,,A,Education,True,0.0,False,,,True,True,1.99,19.99,True
+1419085637,6005,58.0,,A,Social Networking,True,0.0,False,,,,,,,False
+1419627421,6000,89.0,,A,Business,True,0.0,False,,,True,False,7.49,174.99,True
+1420374639,6007,76.0,,A,Productivity,True,0.0,True,True,11.0,True,False,4.99,144.99,True
+1420515755,6007,79.0,,A,Productivity,True,0.0,False,,,True,False,4.99,299.99,True
+1421276642,6015,,65.0,C,Finance,True,0.0,False,,,False,False,,,True
+1422471180,6008,,20.0,C,Photo & Video,True,0.0,False,,,,,,,False
+1422875903,6015,10.0,,A,Finance,True,0.0,True,True,11.0,True,False,10.0,349.99,True
+1423046460,6014,,29.0,C,Games,True,0.0,False,,,True,True,0.84,49.99,True
+1425045070,6015,,26.0,C,Finance,True,0.0,False,,,,,,,False
+1425891150,6000,22.0,,A,Business,True,0.0,False,,,,,,,False
+1429967544,6003,26.0,,A,Travel,True,0.0,False,,,,,,,False
+1431720653,6008,,21.0,C,Photo & Video,True,0.0,False,,,,,,,False
+1432925047,6016,70.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,199.99,True
+1434023161,6011,,93.0,C,Music,True,0.0,False,,,,,,,False
+1434284824,6003,86.0,,A,Travel,True,0.0,False,,,True,False,0.99,99.99,True
+1434890245,6005,,97.0,C,Social Networking,True,0.0,False,,,,,,,False
+1434922495,6024,,45.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1435368303,6000,,86.0,C,Business,True,0.0,False,,,False,False,,,True
+1435758172,6005,50.0,,A,Social Networking,True,0.0,False,,,,,,,False
+1435778692,6000,81.0,,A,Business,True,0.0,False,,,True,False,6.99,9.0,True
+1436192460,6016,,25.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+1436325695,6000,,28.0,C,Business,True,0.0,False,,,False,False,,,True
+1436333504,6003,,23.0,C,Travel,True,0.0,False,,,False,False,,,True
+1436732536,6008,86.0,,A,Photo & Video,True,0.0,False,,,True,False,0.99,79.99,True
+1438248122,6011,34.0,46.0,B,Music,True,0.0,False,,,True,True,1.99,89.99,True
+1438779037,6008,11.0,36.0,B,Photo & Video,True,0.0,True,True,11.0,True,False,3.99,39.99,True
+1440147115,6015,75.0,,A,Finance,True,0.0,False,,,True,False,19.99,129.99,True
+1440822962,6005,,91.0,C,Social Networking,True,0.0,False,,,,,,,False
+1441880422,6011,74.0,,A,Music,True,0.0,False,,,True,False,24.99,239.99,True
+1442118788,6011,24.0,,A,Music,True,0.0,False,,,True,False,0.99,59.99,True
+1443446174,6014,,19.0,C,Games,True,0.0,False,,,True,True,0.99,49.99,True
+1444504033,6024,22.0,,A,Shopping,True,0.0,False,,,,,,,False
+1445023295,6017,51.0,5.0,B,Education,True,0.0,True,True,11.0,True,True,12.99,119.99,True
+1445819600,6013,78.0,,A,Health & Fitness,True,0.0,False,,,True,False,9.99,179.99,True
+1446075923,6016,2.0,11.0,B,Entertainment,True,0.0,True,True,11.0,False,False,,,True
+1446254576,6014,,57.0,C,Games,True,0.0,False,,,False,True,,,True
+1446335066,6007,,53.0,C,Productivity,True,0.0,False,,,False,False,,,True
+1446447749,6013,70.0,,A,Health & Fitness,True,0.0,False,,,True,False,2.99,129.99,True
+1446736499,6000,87.0,,A,Business,True,0.0,False,,,False,False,,,True
+1447098963,6000,59.0,,A,Business,True,0.0,False,,,,,,,False
+1447274646,6015,,38.0,C,Finance,True,0.0,False,,,False,False,,,True
+1447330651,6015,7.0,,A,Finance,True,0.0,True,True,11.0,,,,,False
+1447547610,6015,85.0,,A,Finance,True,0.0,False,,,True,False,4.99,99.99,True
+1448010566,6017,82.0,89.0,B,Education,True,0.0,False,,,,,,,False
+1448996015,6008,,78.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+1449170265,6005,82.0,,A,Social Networking,True,0.0,False,,,,,,,False
+1449660663,6005,56.0,74.0,B,Social Networking,True,0.0,False,,,True,False,39.99,39.99,True
+1449777194,6015,19.0,,A,Finance,True,0.0,False,,,True,False,9.99,109.99,True
+1450304211,6015,,80.0,C,Finance,True,0.0,False,,,False,False,,,True
+1450753646,6024,86.0,,A,Shopping,True,0.0,False,,,True,True,1.99,19.99,True
+1450827787,6003,57.0,,A,Travel,True,0.0,False,,,,,,,False
+1451094657,6000,55.0,,A,Business,True,0.0,False,,,False,False,,,True
+1451295827,6017,16.0,50.0,B,Education,True,0.0,False,,,True,True,4.99,99.99,True
+1451754591,6000,,4.0,C,Business,True,0.0,True,False,0.0,False,False,,,True
+1451784328,6007,26.0,35.0,B,Productivity,True,0.0,False,,,True,False,0.89,199.99,True
+1452071632,6000,,61.0,C,Business,True,0.0,False,,,False,False,,,True
+1452164827,6024,,67.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1452906710,6005,8.0,29.0,B,Social Networking,True,0.0,True,True,11.0,True,True,0.99,49.99,True
+1453884781,6013,60.0,21.0,B,Health & Fitness,True,0.0,False,,,True,False,9.99,89.99,True
+1454056744,6000,,20.0,C,Business,True,0.0,False,,,False,False,,,True
+1454213029,6013,52.0,7.0,B,Health & Fitness,True,0.0,True,True,11.0,True,False,0.79,149.99,True
+1454275199,6016,74.0,,A,Entertainment,True,0.0,False,,,True,False,10.99,99.99,True
+1454483188,6007,,65.0,C,Productivity,True,0.0,False,,,False,False,,,True
+1454725763,6000,,8.0,C,Business,True,0.0,True,False,0.0,False,False,,,True
+1454762989,6008,34.0,72.0,B,Photo & Video,True,0.0,False,,,,,,,False
+1454849875,6003,,18.0,C,Travel,True,0.0,False,,,,,,,False
+1455009060,6008,22.0,83.0,B,Photo & Video,True,0.0,False,,,True,False,5.99,999.99,True
+1455336523,6005,37.0,38.0,B,Social Networking,True,0.0,False,,,True,True,0.99,79.99,True
+1455979312,6003,74.0,,A,Travel,True,0.0,False,,,True,True,9.99,19.99,True
+1456102145,6017,43.0,,A,Education,True,0.0,False,,,,,,,False
+1456169098,6003,,46.0,C,Travel,True,0.0,False,,,,,,,False
+1456559188,6005,51.0,76.0,B,Social Networking,True,0.0,False,,,True,True,0.49,200.0,True
+1457078986,6000,,39.0,C,Business,True,0.0,False,,,False,False,,,True
+1457185832,6017,40.0,,A,Education,True,0.0,False,,,True,False,0.99,399.99,True
+1457771281,6008,,100.0,C,Photo & Video,True,0.0,False,,,True,False,4.99,499.99,True
+1457841505,6015,82.0,,A,Finance,True,0.0,False,,,True,False,19.99,19.99,True
+1457956232,6013,89.0,,A,Health & Fitness,True,0.0,False,,,True,False,1.99,129.99,True
+1458274896,6015,,67.0,C,Finance,True,0.0,False,,,False,False,,,True
+1458716890,6017,,64.0,C,Education,True,0.0,False,,,True,False,1.99,19.99,True
+1458740001,6005,91.0,52.0,B,Social Networking,True,0.0,False,,,True,True,3.49,34.99,True
+1458862350,6013,33.0,30.0,B,Health & Fitness,True,0.0,False,,,True,False,2.99,74.99,True
+1459319842,6015,9.0,96.0,B,Finance,True,0.0,True,True,11.0,True,False,14.99,199.99,True
+1459645446,6005,,61.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+1459833443,6008,82.0,71.0,B,Photo & Video,True,0.0,False,,,True,True,0.49,79.99,True
+1459898418,6000,,58.0,C,Business,True,0.0,False,,,False,False,,,True
+1460032075,6003,85.0,,A,Travel,True,0.0,False,,,True,False,0.99,174.99,True
+1460077113,6024,,75.0,C,Shopping,True,0.0,False,,,,,,,False
+1460129210,6000,31.0,,A,Business,True,0.0,False,,,,,,,False
+1461694973,6017,84.0,,A,Education,True,0.0,False,,,True,False,2.99,39.99,True
+1461747901,6007,85.0,,A,Productivity,True,0.0,False,,,True,True,0.99,39.99,True
+1461999674,6016,38.0,,A,Entertainment,True,0.0,False,,,True,True,0.49,304.99,True
+1462818858,6000,,71.0,C,Business,True,0.0,False,,,False,False,,,True
+1463376042,6005,86.0,,A,Social Networking,True,0.0,False,,,True,False,0.99,99.99,True
+1466689851,6011,,35.0,C,Music,True,0.0,False,,,,,,,False
+1467741402,6000,,87.0,C,Business,True,0.0,False,,,,,,,False
+1470100930,6011,92.0,77.0,B,Music,True,0.0,False,,,,,,,False
+1470168868,6005,,95.0,C,Social Networking,True,0.0,False,,,,,,,False
+1470373330,6008,21.0,63.0,B,Photo & Video,True,0.0,False,,,True,True,0.49,189.99,True
+1471211372,6015,,39.0,C,Finance,True,0.0,False,,,False,True,,,True
+1472512649,6024,16.0,,A,Shopping,True,0.0,False,,,True,False,29.99,304.99,True
+1472619338,6005,70.0,54.0,B,Social Networking,True,0.0,False,,,,,,,False
+1472875808,6015,34.0,,A,Finance,True,0.0,False,,,True,False,4.99,279.99,True
+1473663873,6016,22.0,76.0,B,Entertainment,True,0.0,False,,,True,False,12.0,179.0,True
+1474248135,6017,41.0,42.0,B,Education,True,0.0,False,,,True,False,1.49,129.99,True
+1475875470,6005,59.0,,A,Social Networking,True,0.0,False,,,True,False,0.5,299.99,True
+1475911720,6003,,42.0,C,Travel,True,0.0,False,,,False,False,,,True
+1476047194,6017,73.0,,A,Education,True,0.0,False,,,,,,,False
+1476399789,6011,54.0,,A,Music,True,0.0,False,,,True,False,0.99,400.0,True
+1476695335,6017,39.0,57.0,B,Education,True,0.0,False,,,True,False,9.99,269.99,True
+1476732439,6003,7.0,81.0,B,Travel,True,0.0,True,True,11.0,True,False,1.99,79.99,True
+1477248221,6005,,73.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+1477619146,6007,65.0,,A,Productivity,True,0.0,False,,,True,False,5.99,99.99,True
+1477782599,6013,10.0,18.0,B,Health & Fitness,True,0.0,True,True,11.0,True,False,9.99,109.99,True
+1477796092,6008,,34.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+1477820240,6005,33.0,,A,Social Networking,True,0.0,False,,,,,,,False
+1478573199,6005,,40.0,C,Social Networking,True,0.0,False,,,,,,,False
+1478870872,6005,52.0,,A,Social Networking,True,0.0,False,,,True,True,6.99,109.99,True
+1479649251,6008,,87.0,C,Photo & Video,True,0.0,False,,,,,,,False
+1480516829,6014,65.0,,A,Games,True,0.0,False,,,True,False,0.09,144.99,True
+1480866255,6000,,66.0,C,Business,True,0.0,False,,,False,False,,,True
+1481275761,6013,88.0,,A,Health & Fitness,True,0.0,False,,,True,False,24.99,259.99,True
+1481469888,6005,43.0,78.0,B,Social Networking,True,0.0,False,,,,,,,False
+1481947260,6015,17.0,,A,Finance,True,0.0,False,,,True,False,4.99,49.99,True
+1482047241,6024,37.0,,A,Shopping,True,0.0,False,,,,,,,False
+1482056513,6000,,94.0,C,Business,True,0.0,False,,,False,False,,,True
+1482155847,6014,3.0,,A,Games,True,0.0,True,True,11.0,True,False,0.99,99.99,True
+1482562954,6007,57.0,49.0,B,Productivity,True,0.0,False,,,,,,,False
+1482780647,6017,90.0,3.0,B,Education,True,0.0,True,True,11.0,True,False,15.99,99.99,True
+1483998235,6000,,7.0,C,Business,True,0.0,True,False,0.0,False,False,,,True
+1484296272,6017,,7.0,C,Education,True,0.0,True,True,11.0,True,True,4.99,74.99,True
+1484442152,6014,41.0,,A,Games,True,0.0,False,,,True,True,0.99,104.99,True
+1484468651,6014,47.0,,A,Games,True,0.0,False,,,True,True,0.49,349.99,True
+1484587490,6005,80.0,,A,Social Networking,True,0.0,False,,,,,,,False
+1485257715,6000,76.0,,A,Business,True,0.0,False,,,,,,,False
+1485509764,6005,45.0,63.0,B,Social Networking,True,0.0,False,,,,,,,False
+1485767959,6013,,96.0,C,Health & Fitness,True,0.0,False,,,False,True,,,True
+1485772125,6003,78.0,,A,Travel,True,0.0,False,,,True,False,3.99,149.99,True
+1486159728,6016,,98.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+1486315142,6005,74.0,,A,Social Networking,True,0.0,False,,,,,,,False
+1486556203,6003,18.0,,A,Travel,True,0.0,False,,,True,True,9.99,99.99,True
+1486562900,6024,15.0,,A,Shopping,True,0.0,False,,,True,False,9.99,29.99,True
+1486665906,6013,,91.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+1487048203,6011,87.0,,A,Music,True,0.0,False,,,True,False,2.99,49.99,True
+1487915470,6005,,70.0,C,Social Networking,True,0.0,False,,,True,False,4.99,49.99,True
+1488020055,6013,40.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+1488127870,6008,79.0,,A,Photo & Video,True,0.0,False,,,True,True,1.99,14.99,True
+1488181674,6013,86.0,,A,Health & Fitness,True,0.0,False,,,True,False,14.95,134.99,True
+1488269261,6024,,6.0,C,Shopping,True,0.0,True,False,0.0,False,False,,,True
+1488977981,6011,33.0,16.0,B,Music,True,0.0,False,,,,,,,False
+1489090807,6008,,86.0,C,Photo & Video,True,0.0,False,,,,,,,False
+1489944782,6013,26.0,92.0,B,Health & Fitness,True,0.0,False,,,,,,,False
+1490078804,6013,77.0,,A,Health & Fitness,True,0.0,False,,,True,False,1.49,79.99,True
+1490577892,6017,92.0,,A,Education,True,0.0,False,,,True,False,5.99,31.99,True
+1491101673,6007,,95.0,C,Productivity,True,0.0,False,,,,,,,False
+1491299654,6008,44.0,69.0,B,Photo & Video,True,0.0,False,,,True,False,0.29,999.99,True
+1492069669,6000,,90.0,C,Business,True,0.0,False,,,False,False,,,True
+1492415595,6011,,62.0,C,Music,True,0.0,False,,,False,False,,,True
+1492898204,6016,77.0,,A,Entertainment,True,0.0,False,,,True,True,0.29,299.99,True
+1493710948,6003,36.0,,A,Travel,True,0.0,False,,,True,False,1.99,39.99,True
+1494523953,6015,,7.0,C,Finance,True,0.0,True,False,0.0,False,False,,,True
+1494807663,6024,40.0,,A,Shopping,True,0.0,False,,,True,False,11.99,59.99,True
+1495829322,6013,57.0,53.0,B,Health & Fitness,True,0.0,False,,,,,,,False
+1496157742,6015,56.0,,A,Finance,True,0.0,False,,,True,False,7.99,79.0,True
+1497465230,6007,56.0,,A,Productivity,True,0.0,False,,,True,False,2.99,79.99,True
+1498197033,6000,,68.0,C,Business,True,0.0,False,,,False,True,,,True
+1498327873,6016,19.0,,A,Entertainment,True,0.0,False,,,,,,,False
+1498407272,6005,49.0,,A,Social Networking,True,0.0,False,,,True,True,1.0,940.0,True
+1498889847,6005,,86.0,C,Social Networking,True,0.0,False,,,,,,,False
+1499137942,6005,41.0,47.0,B,Social Networking,True,0.0,False,,,True,True,0.99,119.99,True
+1499924074,6005,40.0,92.0,B,Social Networking,True,0.0,False,,,,,,,False
+1500855883,6008,4.0,1.0,B,Photo & Video,True,0.0,True,True,11.0,True,False,0.49,900.0,True
+1501810129,6016,60.0,,A,Entertainment,True,0.0,False,,,True,False,1.99,54.99,True
+1502237575,6008,,91.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+1502936453,6013,2.0,8.0,B,Health & Fitness,True,0.0,True,True,10.0,,,,,False
+1503245694,6024,43.0,,A,Shopping,True,0.0,False,,,,,,,False
+1503665233,6000,33.0,,A,Business,True,0.0,False,,,,,,,False
+1503741784,6024,,64.0,C,Shopping,True,0.0,False,,,,,,,False
+1503939262,6000,45.0,,A,Business,True,0.0,False,,,True,False,2.99,144.99,True
+1507677341,6000,26.0,,A,Business,True,0.0,False,,,True,False,5.99,239.99,True
+1507829573,6015,,95.0,C,Finance,True,0.0,False,,,False,False,,,True
+1508098273,6017,24.0,,A,Education,True,0.0,False,,,,,,,False
+1508186374,6016,4.0,21.0,B,Entertainment,True,0.0,True,True,9.0,True,True,8.99,199.99,True
+1509268882,6000,,83.0,C,Business,True,0.0,False,,,False,False,,,True
+1509453185,6007,,44.0,C,Productivity,True,0.0,False,,,True,True,0.09,499.99,True
+1509635224,6005,61.0,,A,Social Networking,True,0.0,False,,,True,False,0.29,99.99,True
+1509651625,6005,,93.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+1511043796,6015,,55.0,C,Finance,True,0.0,False,,,False,False,,,True
+1511231995,6003,,56.0,C,Travel,True,0.0,False,,,False,False,,,True
+1511601750,6007,34.0,62.0,B,Productivity,True,0.0,False,,,True,False,4.99,299.99,True
+1512637716,6015,87.0,,A,Finance,True,0.0,False,,,,,,,False
+1513988468,6013,59.0,,A,Health & Fitness,True,0.0,False,,,True,False,1.99,79.99,True
+1514039642,6024,89.0,,A,Shopping,True,0.0,False,,,,,,,False
+1515133401,6007,46.0,,A,Productivity,True,0.0,False,,,True,False,5.99,5.99,True
+1515139393,6000,52.0,,A,Business,True,0.0,False,,,True,False,9.99,17.99,True
+1515339989,6008,,76.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+1515796612,6011,15.0,66.0,B,Music,True,0.0,False,,,True,False,3.99,299.99,True
+1516248105,6013,,56.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+1517062289,6016,,94.0,C,Entertainment,True,0.0,False,,,,,,,False
+1517103958,6000,96.0,,A,Business,True,0.0,False,,,,,,,False
+1517676784,6015,,79.0,C,Finance,True,0.0,False,,,False,False,,,True
+1517805311,6016,95.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,99.99,True
+1517980891,6014,73.0,,A,Games,True,0.0,False,,,True,False,0.99,199.99,True
+1518008441,6008,,54.0,C,Photo & Video,True,0.0,False,,,True,True,9.99,179.99,True
+1518427877,6008,37.0,,A,Photo & Video,True,0.0,False,,,True,True,0.99,499.99,True
+1519457734,6003,,80.0,C,Travel,True,0.0,False,,,False,False,,,True
+1520367760,6017,76.0,96.0,B,Education,True,0.0,False,,,True,False,0.99,69.99,True
+1520546750,6024,24.0,,A,Shopping,True,0.0,False,,,True,False,9.99,29.99,True
+1520656722,6003,,47.0,C,Travel,True,0.0,False,,,False,False,,,True
+1521236603,6014,50.0,41.0,B,Games,True,0.0,False,,,True,True,0.29,99.99,True
+1522122685,6005,6.0,19.0,B,Social Networking,True,0.0,True,True,7.0,True,True,0.99,249.99,True
+1522421913,6000,80.0,,A,Business,True,0.0,False,,,,,,,False
+1523682319,6007,90.0,30.0,B,Productivity,True,0.0,False,,,,,,,False
+1524407919,6000,40.0,,A,Business,True,0.0,False,,,True,False,4.99,139.99,True
+1525159784,6015,,60.0,C,Finance,True,0.0,False,,,False,False,,,True
+1525179720,6015,79.0,,A,Finance,True,0.0,False,,,,,,,False
+1526912392,6011,61.0,95.0,B,Music,True,0.0,False,,,True,True,0.99,434.99,True
+1527063669,6024,,42.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1527395366,6007,97.0,,A,Productivity,True,0.0,False,,,True,True,4.99,149.99,True
+1527399597,6017,18.0,,A,Education,True,0.0,False,,,True,True,0.99,199.99,True
+1528175615,6005,87.0,,A,Social Networking,True,0.0,False,,,True,False,4.99,89.99,True
+1528595748,6013,14.0,23.0,B,Health & Fitness,True,0.0,False,,,True,False,1.99,399.99,True
+1528601773,6003,77.0,,A,Travel,True,0.0,False,,,True,False,0.99,2.99,True
+1528940523,6007,,20.0,C,Productivity,True,0.0,False,,,True,True,1.99,39.99,True
+1530776865,6008,71.0,,A,Photo & Video,True,0.0,False,,,True,True,2.0,69.99,True
+1531467766,6016,13.0,,A,Entertainment,True,0.0,True,True,11.0,True,True,1.0,109.99,True
+1532482376,6008,51.0,,A,Photo & Video,True,0.0,False,,,True,False,17.99,199.99,True
+1532638515,6000,37.0,,A,Business,True,0.0,False,,,,,,,False
+1533066809,6015,,94.0,C,Finance,True,0.0,False,,,,,,,False
+1533688509,6017,,94.0,C,Education,True,0.0,False,,,False,False,,,True
+1533833273,6024,,86.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1533928109,6015,92.0,,A,Finance,True,0.0,False,,,,,,,False
+1534367732,6000,,65.0,C,Business,True,0.0,False,,,False,False,,,True
+1534938305,6017,19.0,78.0,B,Education,True,0.0,False,,,True,False,6.99,119.99,True
+1537135259,6000,,57.0,C,Business,True,0.0,False,,,False,False,,,True
+1538187530,6024,57.0,,A,Shopping,True,0.0,False,,,,,,,False
+1538372244,6005,42.0,,A,Social Networking,True,0.0,False,,,True,False,0.49,41.99,True
+1538397461,6013,81.0,100.0,B,Health & Fitness,True,0.0,False,,,,,,,False
+1538433480,6016,,64.0,C,Entertainment,True,0.0,False,,,True,True,0.16,364.99,True
+1538521095,6015,29.0,,A,Finance,True,0.0,False,,,True,False,0.99,449.99,True
+1538761576,6007,39.0,57.0,B,Productivity,True,0.0,False,,,,,,,False
+1539133680,6024,,72.0,C,Shopping,True,0.0,False,,,,,,,False
+1539580724,6024,48.0,,A,Shopping,True,0.0,False,,,True,False,19.99,999.0,True
+1540719743,6008,78.0,,A,Photo & Video,True,0.0,False,,,True,True,2.0,69.99,True
+1541008027,6000,46.0,,A,Business,True,0.0,False,,,True,True,6.99,49.99,True
+1541407007,6008,48.0,58.0,B,Photo & Video,True,0.0,False,,,,,,,False
+1542571008,6017,11.0,9.0,B,Education,True,0.0,True,True,11.0,,,,,False
+1543340610,6013,,50.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+1543977359,6024,17.0,,A,Shopping,True,0.0,False,,,True,True,13.99,38.99,True
+1544908797,6005,23.0,,A,Social Networking,True,0.0,False,,,True,False,0.09,204.99,True
+1545704110,6015,81.0,,A,Finance,True,0.0,False,,,,,,,False
+1545920983,6024,,99.0,C,Shopping,True,0.0,False,,,,,,,False
+1546759254,6024,36.0,,A,Shopping,True,0.0,False,,,True,False,19.99,159.99,True
+1546796934,6017,37.0,,A,Education,True,0.0,False,,,True,False,0.99,39.99,True
+1547252782,6017,25.0,48.0,B,Education,True,0.0,False,,,True,False,17.99,134.99,True
+1547735089,6015,11.0,,A,Finance,True,0.0,True,True,11.0,True,False,11.99,395.99,True
+1548832265,6011,18.0,,A,Music,True,0.0,False,,,True,False,24.99,269.99,True
+1550204730,6017,44.0,,A,Education,True,0.0,False,,,True,False,3.99,89.99,True
+1550270774,6015,61.0,,A,Finance,True,0.0,False,,,True,False,4.99,119.99,True
+1550351929,6005,,67.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+1550874398,6005,65.0,,A,Social Networking,True,0.0,False,,,True,False,0.99,94.99,True
+1552708303,6017,96.0,,A,Education,True,0.0,False,,,,,,,False
+1553283646,6017,50.0,84.0,B,Education,True,0.0,False,,,True,False,0.99,159.99,True
+1553374770,6024,12.0,,A,Shopping,True,0.0,True,True,7.0,True,False,6.99,149.99,True
+1553503471,6013,12.0,73.0,B,Health & Fitness,True,0.0,True,True,11.0,True,False,9.99,89.99,True
+1554623825,6015,,76.0,C,Finance,True,0.0,False,,,,,,,False
+1555650275,6008,,90.0,C,Photo & Video,True,0.0,False,,,,,,,False
+1556610358,6003,67.0,,A,Travel,True,0.0,False,,,,,,,False
+1556928106,6016,,46.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+1557211189,6011,40.0,43.0,B,Music,True,0.0,False,,,False,False,,,True
+1557238647,6013,74.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+1557446434,6017,42.0,,A,Education,True,0.0,False,,,True,True,7.99,89.99,True
+1558240027,6007,69.0,10.0,B,Productivity,True,0.0,True,True,0.0,True,False,0.99,199.99,True
+1558803930,6014,74.0,,A,Games,True,0.0,False,,,True,False,0.99,99.99,True
+1559261145,6024,11.0,,A,Shopping,True,0.0,True,True,6.0,,,,,False
+1559479889,6007,44.0,,A,Productivity,True,0.0,False,,,True,True,3.99,99.99,True
+1561622206,6008,72.0,,A,Photo & Video,True,0.0,False,,,True,False,0.49,365.0,True
+1561802302,6000,99.0,,A,Business,True,0.0,False,,,True,True,0.99,29.99,True
+1562008274,6024,83.0,,A,Shopping,True,0.0,False,,,True,False,2.0,52.0,True
+1562132169,6013,73.0,,A,Health & Fitness,True,0.0,False,,,True,False,19.99,149.99,True
+1562817072,6014,,50.0,C,Games,True,0.0,False,,,True,False,0.09,399.99,True
+1563264178,6011,84.0,,A,Music,True,0.0,False,,,,,,,False
+1563922708,6000,88.0,,A,Business,True,0.0,False,,,,,,,False
+1564189151,6017,33.0,69.0,B,Education,True,0.0,False,,,True,False,1.99,149.99,True
+1564333761,6024,38.0,,A,Shopping,True,0.0,False,,,True,False,1.99,34.99,True
+1564657118,6017,,26.0,C,Education,True,0.0,False,,,True,True,4.99,69.99,True
+1565527320,6015,22.0,,A,Finance,True,0.0,False,,,True,False,8.49,749.99,True
+1565576987,6015,,89.0,C,Finance,True,0.0,False,,,False,False,,,True
+1565600312,6016,39.0,,A,Entertainment,True,0.0,False,,,True,False,2.99,69.99,True
+1565797040,6024,61.0,,A,Shopping,True,0.0,False,,,False,False,,,True
+1566586505,6011,,74.0,C,Music,True,0.0,False,,,True,False,5.99,29.99,True
+1567841142,6017,98.0,,A,Education,True,0.0,False,,,True,False,9.99,199.99,True
+1568511681,6015,32.0,,A,Finance,True,0.0,False,,,,,,,False
+1568660349,6000,7.0,34.0,B,Business,True,0.0,True,True,11.0,True,False,3.99,59.99,True
+1569379048,6007,11.0,66.0,B,Productivity,True,0.0,True,True,11.0,True,False,9.49,229.99,True
+1570134612,6007,38.0,,A,Productivity,True,0.0,False,,,True,False,7.99,39.99,True
+1570856853,6007,92.0,,A,Productivity,True,0.0,False,,,,,,,False
+1571096208,6005,90.0,,A,Social Networking,True,0.0,False,,,,,,,False
+1573043816,6005,,68.0,C,Social Networking,True,0.0,False,,,,,,,False
+1573260863,6011,,68.0,C,Music,True,0.0,False,,,False,False,,,True
+1573298047,6013,44.0,,A,Health & Fitness,True,0.0,False,,,True,False,12.99,139.99,True
+1573791613,6008,89.0,39.0,B,Photo & Video,True,0.0,False,,,True,False,0.99,39.99,True
+1574436604,6005,34.0,49.0,B,Social Networking,True,0.0,False,,,,,,,False
+1577102077,6000,86.0,,A,Business,True,0.0,False,,,,,,,False
+1577705074,6008,,43.0,C,Photo & Video,True,0.0,False,,,True,False,0.39,51.99,True
+1577739358,6017,80.0,,A,Education,True,0.0,False,,,True,False,0.99,149.99,True
+1578636146,6013,54.0,,A,Health & Fitness,True,0.0,False,,,True,False,27.99,144.99,True
+1578728899,6016,50.0,,A,Entertainment,True,0.0,False,,,,,,,False
+1580330718,6016,53.0,89.0,B,Entertainment,True,0.0,False,,,True,False,0.29,89.99,True
+1580668065,6008,69.0,18.0,B,Photo & Video,True,0.0,False,,,,,,,False
+1584248673,6015,4.0,,A,Finance,True,0.0,True,True,11.0,True,False,0.99,199.99,True
+1585148293,6000,23.0,,A,Business,True,0.0,False,,,,,,,False
+1585824635,6008,40.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+1585915174,6014,94.0,,A,Games,True,0.0,False,,,True,False,0.99,99.99,True
+1586225563,6003,31.0,,A,Travel,True,0.0,False,,,True,False,9.99,24.99,True
+1586861768,6007,55.0,,A,Productivity,True,0.0,False,,,True,False,4.99,374.99,True
+1586902173,6015,24.0,,A,Finance,True,0.0,False,,,True,False,0.99,179.99,True
+1587457403,6011,,94.0,C,Music,True,0.0,False,,,,,,,False
+1588071312,6017,59.0,,A,Education,True,0.0,False,,,True,False,0.99,119.99,True
+1588301749,6015,,81.0,C,Finance,True,0.0,False,,,False,True,,,True
+1588801295,6003,,35.0,C,Travel,True,0.0,False,,,False,False,,,True
+1589210147,6008,,68.0,C,Photo & Video,True,0.0,False,,,True,True,2.99,189.99,True
+1589399089,6016,96.0,,A,Entertainment,True,0.0,False,,,True,False,0.29,89.99,True
+1589618453,6024,56.0,,A,Shopping,True,0.0,False,,,,,,,False
+1590349103,6015,36.0,,A,Finance,True,0.0,False,,,,,,,False
+1590560595,6003,,94.0,C,Travel,True,0.0,False,,,,,,,False
+1590610314,6024,,74.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1591003012,6000,,70.0,C,Business,True,0.0,False,,,False,True,,,True
+1592237485,6015,68.0,,A,Finance,True,0.0,False,,,True,False,6.49,119.99,True
+1592397814,6024,,30.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1592900217,6011,16.0,18.0,B,Music,True,0.0,False,,,True,False,6.99,89.99,True
+1593515263,6005,46.0,66.0,B,Social Networking,True,0.0,False,,,True,False,4.99,359.99,True
+1594172751,6016,100.0,,A,Entertainment,True,0.0,False,,,,,,,False
+1594204443,6013,17.0,55.0,B,Health & Fitness,True,0.0,False,,,True,False,19.99,119.99,True
+1594288016,6008,,45.0,C,Photo & Video,True,0.0,False,,,True,True,0.99,99.99,True
+1595795215,6017,87.0,,A,Education,True,0.0,False,,,True,False,3.99,299.99,True
+1596495598,6011,76.0,99.0,B,Music,True,0.0,False,,,True,False,4.99,89.99,True
+1596595516,6003,37.0,,A,Travel,True,0.0,False,,,True,False,6.99,69.99,True
+1596854072,6011,,30.0,C,Music,True,0.0,False,,,,,,,False
+1596971856,6017,48.0,,A,Education,True,0.0,False,,,True,True,0.99,49.99,True
+1597439129,6000,13.0,93.0,B,Business,True,0.0,True,True,11.0,,,,,False
+1597760047,6014,99.0,80.0,B,Games,True,0.0,False,,,True,False,0.49,249.99,True
+1598355340,6013,,98.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+1598551382,6005,14.0,,A,Social Networking,True,0.0,True,True,11.0,,,,,False
+1598920501,6015,21.0,,A,Finance,True,0.0,False,,,True,False,9.99,89.99,True
+1600181492,6000,93.0,54.0,B,Business,True,0.0,False,,,False,False,,,True
+1600487147,6007,77.0,38.0,B,Productivity,True,0.0,False,,,True,False,4.49,143.99,True
+1600495551,6015,,75.0,C,Finance,True,0.0,False,,,False,False,,,True
+1600525061,6005,62.0,18.0,B,Social Networking,True,0.0,False,,,True,True,1.99,35.99,True
+1601301148,6015,,43.0,C,Finance,True,0.0,False,,,False,False,,,True
+1602583398,6005,,87.0,C,Social Networking,True,0.0,False,,,,,,,False
+1602635337,6000,94.0,,A,Business,True,0.0,False,,,True,True,0.99,99.99,True
+1605965391,6017,52.0,,A,Education,True,0.0,False,,,,,,,False
+1606306441,6011,83.0,91.0,B,Music,True,0.0,False,,,,,,,False
+1606549505,6014,7.0,68.0,B,Games,True,0.0,True,True,11.0,True,False,0.99,99.99,True
+1606911248,6000,6.0,53.0,B,Business,True,0.0,True,True,11.0,True,False,5.99,299.99,True
+1607122287,6014,91.0,,A,Games,True,0.0,False,,,True,True,0.49,209.99,True
+1607823726,6003,29.0,,A,Travel,True,0.0,False,,,True,False,2.49,109.99,True
+1607830864,6007,93.0,,A,Productivity,True,0.0,False,,,,,,,False
+1608615554,6005,,83.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+1608870673,6005,,42.0,C,Social Networking,True,0.0,False,,,True,True,1.99,89.99,True
+1608987929,6014,,43.0,C,Games,True,0.0,False,,,,,,,False
+1609639566,6024,,90.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1609695129,6000,82.0,,A,Business,True,0.0,False,,,True,False,24.99,199.99,True
+1610239857,6011,,29.0,C,Music,True,0.0,False,,,False,False,,,True
+1610516671,6017,46.0,32.0,B,Education,True,0.0,False,,,,,,,False
+1612024321,6011,43.0,56.0,B,Music,True,0.0,False,,,True,True,1.49,29.99,True
+1613120226,6008,94.0,,A,Photo & Video,True,0.0,False,,,False,False,,,True
+1614775330,6016,37.0,,A,Entertainment,True,0.0,False,,,True,False,1.99,99.99,True
+1617391485,6014,,10.0,C,Games,True,0.0,True,True,4.0,,,,,False
+1617487581,6015,,29.0,C,Finance,True,0.0,False,,,False,False,,,True
+1619382448,6007,59.0,55.0,B,Productivity,True,0.0,False,,,,,,,False
+1619738336,6000,83.0,,A,Business,True,0.0,False,,,,,,,False
+1621020173,6015,73.0,,A,Finance,True,0.0,False,,,True,False,9.99,9.99,True
+1621328561,6014,1.0,25.0,B,Games,True,0.0,True,True,11.0,True,False,0.99,199.99,True
+1623318294,6014,4.0,17.0,B,Games,True,0.0,True,True,11.0,True,True,0.99,99.99,True
+1624701477,6017,34.0,29.0,B,Education,True,0.0,False,,,True,False,1.99,199.99,True
+1625234008,6017,13.0,20.0,B,Education,True,0.0,True,True,11.0,,,,,False
+1625307994,6000,92.0,,A,Business,True,0.0,False,,,,,,,False
+1629489295,6000,78.0,,A,Business,True,0.0,False,,,True,False,9.99,89.99,True
+1629600786,6003,,89.0,C,Travel,True,0.0,False,,,False,False,,,True
+1631584032,6016,,34.0,C,Entertainment,True,0.0,False,,,True,False,2.99,2.99,True
+1631587710,6017,,52.0,C,Education,True,0.0,False,,,True,False,4.99,119.99,True
+1632713844,6015,,1.0,C,Finance,True,0.0,True,False,0.0,False,False,,,True
+1633472455,6024,65.0,,A,Shopping,True,0.0,False,,,,,,,False
+1634361180,6008,54.0,56.0,B,Photo & Video,True,0.0,False,,,,,,,False
+1636176641,6013,82.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+1636235979,6016,11.0,4.0,B,Entertainment,True,0.0,True,True,11.0,True,True,0.09,199.99,True
+1636531300,6024,,69.0,C,Shopping,True,0.0,False,,,,,,,False
+1637288336,6003,62.0,,A,Travel,True,0.0,False,,,True,False,9.99,79.99,True
+1638253339,6013,,2.0,C,Health & Fitness,True,0.0,True,True,9.0,True,False,0.99,79.99,True
+1638320348,6008,60.0,70.0,B,Photo & Video,True,0.0,False,,,,,,,False
+1638906106,6011,,55.0,C,Music,True,0.0,False,,,True,False,0.99,39.99,True
+1639516366,6000,24.0,97.0,B,Business,True,0.0,False,,,,,,,False
+1639875485,6017,14.0,14.0,B,Education,True,0.0,True,True,11.0,True,False,14.99,119.99,True
+1641107226,6005,,32.0,C,Social Networking,True,0.0,False,,,True,True,0.99,99.99,True
+1641486558,6024,,7.0,C,Shopping,True,0.0,True,False,0.0,False,False,,,True
+1642969698,6008,74.0,51.0,B,Photo & Video,True,0.0,False,,,,,,,False
+1643509748,6014,40.0,,A,Games,True,0.0,False,,,True,True,0.99,159.99,True
+1644042837,6008,75.0,17.0,B,Photo & Video,True,0.0,False,,,True,False,2.99,159.99,True
+1644414970,6007,,98.0,C,Productivity,True,0.0,False,,,False,True,,,True
+1644703591,6015,90.0,,A,Finance,True,0.0,False,,,True,False,0.99,179.91,True
+1644737181,6007,40.0,58.0,B,Productivity,True,0.0,False,,,True,False,9.99,199.99,True
+1658377526,6007,52.0,47.0,B,Productivity,True,0.0,False,,,True,True,4.99,129.99,True
+1658514439,6007,96.0,,A,Productivity,True,0.0,False,,,True,False,0.99,69.0,True
+1661308505,6007,22.0,,A,Productivity,True,0.0,False,,,True,False,1.29,79.99,True
+1664719450,6015,84.0,,A,Finance,True,0.0,False,,,True,False,2.49,19.99,True
+1665024375,6008,16.0,40.0,B,Photo & Video,True,0.0,False,,,True,False,7.49,899.99,True
+1666079896,6000,42.0,,A,Business,True,0.0,False,,,,,,,False
+1666079904,6003,12.0,,A,Travel,True,0.0,True,True,6.0,,,,,False
+1666653815,6016,5.0,26.0,B,Entertainment,True,0.0,True,True,11.0,True,True,2.49,229.99,True
+1667151711,6024,,43.0,C,Shopping,True,0.0,False,,,False,False,,,True
+1667518571,6007,41.0,75.0,B,Productivity,True,0.0,False,,,,,,,False
+1667830378,6015,43.0,,A,Finance,True,0.0,False,,,False,False,,,True
+1667996582,6017,86.0,,A,Education,True,0.0,False,,,True,False,2.99,39.99,True
+1668000334,6007,6.0,28.0,B,Productivity,True,0.0,True,True,11.0,True,False,5.0,,True
+1668787639,6007,35.0,,A,Productivity,True,0.0,False,,,True,False,1.49,149.99,True
+1669007652,6007,51.0,,A,Productivity,True,0.0,False,,,True,False,0.99,199.99,True
+1669091583,6016,52.0,,A,Entertainment,True,0.0,False,,,True,True,9.99,9.99,True
+1669413773,6013,69.0,,A,Health & Fitness,True,0.0,False,,,True,False,5.99,69.99,True
+1670913076,6017,,68.0,C,Education,True,0.0,False,,,True,False,14.99,99.99,True
+1671028117,6005,89.0,,A,Social Networking,True,0.0,False,,,True,True,7.99,71.99,True
+1671705818,6016,45.0,59.0,B,Entertainment,True,0.0,False,,,True,True,0.99,99.99,True
+1671843069,6008,96.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+1673159329,6000,,17.0,C,Business,True,0.0,False,,,False,False,,,True
+1673567402,6016,,16.0,C,Entertainment,True,0.0,False,,,False,True,,,True
+6443517019,6008,80.0,,A,Photo & Video,True,0.0,False,,,True,False,9.99,99.99,True
+6443548838,6015,74.0,,A,Finance,True,0.0,False,,,True,False,24.99,279.99,True
+6443564349,6015,,78.0,C,Finance,True,0.0,False,,,False,False,,,True
+6443575749,6014,10.0,24.0,B,Games,True,0.0,True,True,11.0,True,False,0.99,99.99,True
+6443583054,6000,35.0,,A,Business,True,0.0,False,,,,,,,False
+6443683822,6013,58.0,,A,Health & Fitness,True,0.0,False,,,False,False,,,True
+6443686328,6007,,17.0,C,Productivity,True,0.0,False,,,False,False,,,True
+6443714593,6013,85.0,,A,Health & Fitness,True,0.0,False,,,True,False,12.99,150.0,True
+6443738607,6003,15.0,,A,Travel,True,0.0,False,,,True,False,49.0,199.0,True
+6443740936,6013,61.0,62.0,B,Health & Fitness,True,0.0,False,,,True,False,4.99,79.99,True
+6443755785,6014,69.0,,A,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6443801825,6003,,99.0,C,Travel,True,0.0,False,,,False,False,,,True
+6443834097,6005,67.0,,A,Social Networking,True,0.0,False,,,True,True,5.99,359.99,True
+6443850511,6024,,71.0,C,Shopping,True,0.0,False,,,,,,,False
+6444201819,6017,65.0,,A,Education,True,0.0,False,,,True,False,0.99,299.99,True
+6444348575,6003,84.0,,A,Travel,True,0.0,False,,,True,False,0.99,29.99,True
+6444370199,6005,,85.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+6444407009,6014,,81.0,C,Games,True,0.0,False,,,True,True,0.99,15.99,True
+6444570129,6011,45.0,27.0,B,Music,True,0.0,False,,,,,,,False
+6444654663,6005,94.0,72.0,B,Social Networking,True,0.0,False,,,True,False,0.29,159.99,True
+6444708069,6007,66.0,72.0,B,Productivity,True,0.0,False,,,,,,,False
+6444737095,6013,76.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+6444888896,6008,67.0,,A,Photo & Video,True,0.0,False,,,True,True,0.99,99.99,True
+6444946155,6016,,17.0,C,Entertainment,True,0.0,False,,,,,,,False
+6445849909,6000,,10.0,C,Business,True,0.0,True,False,0.0,False,False,,,True
+6445854828,6011,30.0,86.0,B,Music,True,0.0,False,,,,,,,False
+6445905219,6016,9.0,19.0,B,Entertainment,True,0.0,True,True,11.0,True,True,0.49,299.99,True
+6445919810,6000,29.0,,A,Business,True,0.0,False,,,True,False,3.99,49.99,True
+6446033161,6013,,97.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+6446057715,6003,82.0,,A,Travel,True,0.0,False,,,True,False,3.99,17.99,True
+6446197181,6014,,73.0,C,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6446201532,6003,25.0,,A,Travel,True,0.0,False,,,,,,,False
+6446202561,6008,24.0,10.0,B,Photo & Video,True,0.0,True,True,11.0,True,False,1.59,384.99,True
+6446208302,6003,17.0,,A,Travel,True,0.0,False,,,,,,,False
+6446249178,6000,79.0,,A,Business,True,0.0,False,,,,,,,False
+6446328339,6024,99.0,,A,Shopping,True,0.0,False,,,True,False,2.99,2.99,True
+6446378930,6000,,89.0,C,Business,True,0.0,False,,,False,True,,,True
+6446494282,6000,36.0,,A,Business,True,0.0,False,,,,,,,False
+6446901002,6005,,1.0,C,Social Networking,True,0.0,True,True,11.0,True,False,0.99,131.99,True
+6446930976,6017,30.0,37.0,B,Education,True,0.0,False,,,,,,,False
+6447001239,6011,31.0,,A,Music,True,0.0,False,,,True,True,4.99,59.99,True
+6447270545,6005,,27.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+6447434453,6013,68.0,,A,Health & Fitness,True,0.0,False,,,True,False,9.99,39.99,True
+6447516226,6024,3.0,,A,Shopping,True,0.0,True,True,9.0,True,False,7.99,49.99,True
+6447582581,6016,,6.0,C,Entertainment,True,0.0,True,False,0.0,,,,,False
+6447604690,6008,58.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+6447674634,6013,39.0,85.0,B,Health & Fitness,True,0.0,False,,,True,False,2.99,59.99,True
+6447763703,6007,30.0,,A,Productivity,True,0.0,False,,,True,False,4.99,99.99,True
+6448081563,6013,49.0,70.0,B,Health & Fitness,True,0.0,False,,,True,False,0.99,99.99,True
+6448082221,6005,88.0,,A,Social Networking,True,0.0,False,,,,,,,False
+6448176203,6016,21.0,48.0,B,Entertainment,True,0.0,False,,,True,True,0.99,299.99,True
+6448311069,6007,1.0,2.0,B,Productivity,True,0.0,True,True,10.0,,,,,False
+6448732070,6013,,69.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+6448786147,6014,23.0,,A,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6448794069,6007,,91.0,C,Productivity,True,0.0,False,,,,,,,False
+6449002508,6003,,90.0,C,Travel,True,0.0,False,,,False,False,,,True
+6449068333,6011,,28.0,C,Music,True,0.0,False,,,False,False,,,True
+6449094229,6014,18.0,,A,Games,True,0.0,False,,,True,False,0.99,199.99,True
+6449206831,6016,,29.0,C,Entertainment,True,0.0,False,,,False,False,,,True
+6449258739,6015,,77.0,C,Finance,True,0.0,False,,,False,False,,,True
+6449296449,6008,85.0,,A,Photo & Video,True,0.0,False,,,True,False,0.99,69.99,True
+6449486871,6017,45.0,,A,Education,True,0.0,False,,,True,False,0.49,99.99,True
+6449501345,6024,,85.0,C,Shopping,True,0.0,False,,,False,False,,,True
+6449580241,6008,,25.0,C,Photo & Video,True,0.0,False,,,,,,,False
+6449603689,6016,85.0,,A,Entertainment,True,0.0,False,,,,,,,False
+6450018140,6003,95.0,,A,Travel,True,0.0,False,,,,,,,False
+6450110217,6014,84.0,,A,Games,True,0.0,False,,,True,True,0.09,99.99,True
+6450123749,6003,48.0,,A,Travel,True,0.0,False,,,,,,,False
+6450243852,6016,49.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,299.99,True
+6450364080,6007,28.0,,A,Productivity,True,0.0,False,,,True,False,2.99,239.99,True
+6450398308,6000,62.0,,A,Business,True,0.0,False,,,True,False,7.99,69.99,True
+6450413462,6014,,84.0,C,Games,True,0.0,False,,,,,,,False
+6450622635,6003,58.0,,A,Travel,True,0.0,False,,,,,,,False
+6450713784,6008,81.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+6450834358,6014,86.0,,A,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6450921637,6013,64.0,,A,Health & Fitness,True,0.0,False,,,True,False,7.99,149.99,True
+6450968733,6015,,58.0,C,Finance,True,0.0,False,,,False,False,,,True
+6451038161,6016,66.0,,A,Entertainment,True,0.0,False,,,True,False,3.49,159.99,True
+6451276939,6024,72.0,,A,Shopping,True,0.0,False,,,,,,,False
+6451396274,6008,73.0,57.0,B,Photo & Video,True,0.0,False,,,True,False,2.99,199.99,True
+6451491556,6007,62.0,,A,Productivity,True,0.0,False,,,True,False,6.0,139.99,True
+6453332631,6003,,100.0,C,Travel,True,0.0,False,,,,,,,False
+6453521926,6007,91.0,,A,Productivity,True,0.0,False,,,True,False,29.99,299.99,True
+6454721011,6013,79.0,,A,Health & Fitness,True,0.0,False,,,False,False,,,True
+6455042085,6024,5.0,,A,Shopping,True,0.0,True,True,11.0,True,False,2.99,649.99,True
+6456176249,6013,63.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+6457366208,6008,43.0,96.0,B,Photo & Video,True,0.0,False,,,,,,,False
+6458224277,6000,,84.0,C,Business,True,0.0,False,,,,,,,False
+6460258044,6015,53.0,,A,Finance,True,0.0,False,,,,,,,False
+6460300848,6017,,13.0,C,Education,True,0.0,True,True,11.0,True,False,3.99,104.99,True
+6461213041,6000,72.0,,A,Business,True,0.0,False,,,,,,,False
+6462308655,6015,,90.0,C,Finance,True,0.0,False,,,,,,,False
+6462904878,6017,,44.0,C,Education,True,0.0,False,,,,,,,False
+6463394851,6016,56.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,399.99,True
+6463484375,6015,83.0,,A,Finance,True,0.0,False,,,False,False,,,True
+6463719381,6013,46.0,,A,Health & Fitness,True,0.0,False,,,True,False,0.99,39.99,True
+6463991552,6000,,76.0,C,Business,True,0.0,False,,,False,False,,,True
+6464002625,6016,18.0,93.0,B,Entertainment,True,0.0,False,,,True,True,0.49,199.99,True
+6465895541,6016,32.0,,A,Entertainment,True,0.0,False,,,True,True,0.39,199.99,True
+6465991018,6000,,88.0,C,Business,True,0.0,False,,,False,True,,,True
+6466198208,6015,14.0,,A,Finance,True,0.0,False,,,True,False,5.99,99.99,True
+6466298983,6008,15.0,59.0,B,Photo & Video,True,0.0,False,,,True,False,1.99,59.99,True
+6466661045,6003,38.0,,A,Travel,True,0.0,False,,,,,,,False
+6466677376,6016,,72.0,C,Entertainment,True,0.0,False,,,True,False,0.99,29.99,True
+6466786430,6016,29.0,55.0,B,Entertainment,True,0.0,False,,,True,False,1.99,199.99,True
+6467655857,6013,96.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+6468313323,6015,69.0,,A,Finance,True,0.0,False,,,True,True,0.4,999.99,True
+6468845173,6014,,77.0,C,Games,True,0.0,False,,,True,False,19.99,19.99,True
+6468921495,6014,,12.0,C,Games,True,0.0,True,True,11.0,True,True,0.99,49.99,True
+6469260108,6024,30.0,,A,Shopping,True,0.0,False,,,,,,,False
+6469515422,6003,,62.0,C,Travel,True,0.0,False,,,False,False,,,True
+6469587141,6016,87.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,299.99,True
+6469768761,6011,77.0,,A,Music,True,0.0,False,,,,,,,False
+6469776721,6007,,99.0,C,Productivity,True,0.0,False,,,,,,,False
+6470971278,6015,57.0,,A,Finance,True,0.0,False,,,True,False,2.99,199.99,True
+6471002462,6011,,98.0,C,Music,True,0.0,False,,,True,False,3.49,29.99,True
+6471041035,6011,26.0,50.0,B,Music,True,0.0,False,,,,,,,False
+6471045672,6014,20.0,32.0,B,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6471097370,6003,41.0,,A,Travel,True,0.0,False,,,,,,,False
+6471519217,6005,,51.0,C,Social Networking,True,0.0,False,,,True,False,1.99,29.99,True
+6471596320,6013,,94.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+6472036852,6017,88.0,75.0,B,Education,True,0.0,False,,,True,False,0.99,15.99,True
+6472232952,6024,,4.0,C,Shopping,True,0.0,True,False,0.0,False,True,,,True
+6472350114,6015,,31.0,C,Finance,True,0.0,False,,,False,False,,,True
+6473058122,6014,,79.0,C,Games,True,0.0,False,,,True,False,7.99,49.99,True
+6473753684,6007,2.0,3.0,B,Productivity,True,0.0,True,True,11.0,True,False,20.0,700.0,True
+6474133872,6014,,74.0,C,Games,True,0.0,False,,,True,True,1.99,99.99,True
+6474233312,6007,89.0,,A,Productivity,True,0.0,False,,,True,False,19.0,372.0,True
+6474290049,6013,56.0,,A,Health & Fitness,True,0.0,False,,,True,False,1.99,59.99,True
+6474598021,6013,51.0,39.0,B,Health & Fitness,True,0.0,False,,,,,,,False
+6474685600,6011,,75.0,C,Music,True,0.0,False,,,,,,,False
+6475045151,6003,,93.0,C,Travel,True,0.0,False,,,False,False,,,True
+6475189565,6005,60.0,,A,Social Networking,True,0.0,False,,,True,False,8.99,44.99,True
+6475300269,6000,67.0,,A,Business,True,0.0,False,,,True,False,5.99,299.99,True
+6475717895,6017,75.0,,A,Education,True,0.0,False,,,True,True,0.99,49.99,True
+6475737561,6017,,97.0,C,Education,True,0.0,False,,,False,False,,,True
+6475757306,6014,38.0,27.0,B,Games,True,0.0,False,,,True,False,0.99,149.99,True
+6476125287,6011,78.0,,A,Music,True,0.0,False,,,,,,,False
+6476327393,6008,,77.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+6476465403,6013,,35.0,C,Health & Fitness,True,0.0,False,,,True,False,15.99,79.99,True
+6477182124,6011,60.0,36.0,B,Music,True,0.0,False,,,True,True,2.99,24.99,True
+6477182657,6008,98.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+6477489729,6007,7.0,4.0,B,Productivity,True,0.0,True,True,11.0,False,False,,,True
+6477549878,6013,37.0,17.0,B,Health & Fitness,True,0.0,False,,,,,,,False
+6477827030,6017,,70.0,C,Education,True,0.0,False,,,False,False,,,True
+6477849675,6013,,86.0,C,Health & Fitness,True,0.0,False,,,True,True,0.99,99.99,True
+6478104173,6016,78.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,199.99,True
+6478134595,6013,,49.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+6478151677,6008,,16.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+6478287397,6017,2.0,2.0,B,Education,True,0.0,True,True,11.0,True,False,0.99,199.99,True
+6478343472,6000,50.0,,A,Business,True,0.0,False,,,,,,,False
+6478631467,6011,49.0,,A,Music,True,0.0,False,,,True,False,7.99,39.99,True
+6478833230,6024,69.0,,A,Shopping,True,0.0,False,,,True,False,24.99,99.99,True
+6478868302,6008,28.0,,A,Photo & Video,True,0.0,False,,,True,False,2.99,69.99,True
+6478885776,6000,,21.0,C,Business,True,0.0,False,,,False,False,,,True
+6478953714,6005,47.0,,A,Social Networking,True,0.0,False,,,,,,,False
+6479227698,6007,,76.0,C,Productivity,True,0.0,False,,,,,,,False
+6479320349,6017,70.0,,A,Education,True,0.0,False,,,,,,,False
+6479331793,6000,61.0,,A,Business,True,0.0,False,,,True,False,9.99,199.99,True
+6479373050,6007,50.0,81.0,B,Productivity,True,0.0,False,,,True,False,0.2,330.0,True
+6479585500,6008,84.0,33.0,B,Photo & Video,True,0.0,False,,,True,False,1.99,99.99,True
+6479632197,6000,,99.0,C,Business,True,0.0,False,,,,,,,False
+6479740642,6011,65.0,,A,Music,True,0.0,False,,,,,,,False
+6479920412,6015,58.0,,A,Finance,True,0.0,False,,,True,False,4.99,99.99,True
+6479970832,6014,59.0,,A,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6480136315,6011,5.0,2.0,B,Music,True,0.0,True,True,11.0,True,False,2.99,699.99,True
+6480253221,6007,75.0,,A,Productivity,True,0.0,False,,,,,,,False
+6480417616,6013,11.0,14.0,B,Health & Fitness,True,0.0,True,True,11.0,True,False,9.99,59.99,True
+6481115809,6000,66.0,51.0,B,Business,True,0.0,False,,,,,,,False
+6482289804,6011,53.0,,A,Music,True,0.0,False,,,True,False,0.49,79.99,True
+6483539426,6014,56.0,8.0,B,Games,True,0.0,True,True,11.0,,,,,False
+6484505984,6005,,10.0,C,Social Networking,True,0.0,True,False,0.0,False,False,,,True
+6489035718,6011,62.0,,A,Music,True,0.0,False,,,,,,,False
+6497229487,6007,36.0,32.0,B,Productivity,True,0.0,False,,,True,False,15.0,143.99,True
+6498713494,6016,43.0,,A,Entertainment,True,0.0,False,,,True,False,0.99,224.99,True
+6498791435,6011,90.0,,A,Music,True,0.0,False,,,True,False,4.99,19.99,True
+6498900321,6015,98.0,,A,Finance,True,0.0,False,,,,,,,False
+6499126830,6011,37.0,80.0,B,Music,True,0.0,False,,,,,,,False
+6499191999,6008,93.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+6499209744,6014,29.0,4.0,B,Games,True,0.0,True,True,11.0,True,True,0.99,199.99,True
+6499261254,6011,39.0,,A,Music,True,0.0,False,,,True,False,2.99,154.99,True
+6499468500,6003,64.0,,A,Travel,True,0.0,False,,,True,False,9.99,9.99,True
+6499510249,6013,66.0,,A,Health & Fitness,True,0.0,False,,,True,False,12.99,39.99,True
+6499516431,6011,46.0,85.0,B,Music,True,0.0,False,,,,,,,False
+6499593159,6007,99.0,,A,Productivity,True,0.0,False,,,True,False,1.99,69.99,True
+6502340091,6007,86.0,,A,Productivity,True,0.0,False,,,True,False,4.99,129.99,True
+6502377927,6016,62.0,,A,Entertainment,True,0.0,False,,,,,,,False
+6502468755,6015,,62.0,C,Finance,True,0.0,False,,,False,False,,,True
+6502530415,6011,63.0,,A,Music,True,0.0,False,,,,,,,False
+6502656704,6011,36.0,,A,Music,True,0.0,False,,,True,False,1.99,199.99,True
+6502703406,6016,82.0,,A,Entertainment,True,0.0,False,,,True,False,0.49,299.99,True
+6502742786,6005,78.0,,A,Social Networking,True,0.0,False,,,True,False,1.99,129.99,True
+6502895473,6016,55.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,269.99,True
+6502906463,6011,91.0,,A,Music,True,0.0,False,,,True,False,0.99,59.99,True
+6503180820,6015,95.0,,A,Finance,True,0.0,False,,,,,,,False
+6503184164,6011,69.0,,A,Music,True,0.0,False,,,True,False,0.99,99.99,True
+6503272652,6014,17.0,,A,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6503284107,6014,45.0,,A,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6503421271,6016,73.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,149.99,True
+6503603603,6014,60.0,,A,Games,True,0.0,False,,,True,False,0.49,99.99,True
+6503662405,6005,77.0,,A,Social Networking,True,0.0,False,,,,,,,False
+6503952069,6017,83.0,,A,Education,True,0.0,False,,,,,,,False
+6504206467,6007,60.0,,A,Productivity,True,0.0,False,,,True,False,14.99,99.99,True
+6504305881,6017,,86.0,C,Education,True,0.0,False,,,,,,,False
+6504332779,6014,46.0,,A,Games,True,0.0,False,,,True,True,0.99,179.99,True
+6504635873,6007,,51.0,C,Productivity,True,0.0,False,,,,,,,False
+6504824477,6024,,73.0,C,Shopping,True,0.0,False,,,,,,,False
+6504838951,6013,,80.0,C,Health & Fitness,True,0.0,False,,,True,False,9.99,119.99,True
+6504849169,6016,12.0,30.0,B,Entertainment,True,0.0,True,True,11.0,True,True,0.29,299.99,True
+6505012222,6017,56.0,,A,Education,True,0.0,False,,,,,,,False
+6505137007,6008,,94.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+6510931792,6003,,58.0,C,Travel,True,0.0,False,,,False,False,,,True
+6511242367,6017,,76.0,C,Education,True,0.0,False,,,True,False,12.99,99.99,True
+6514312894,6016,23.0,27.0,B,Entertainment,True,0.0,False,,,,,,,False
+6529535168,6011,73.0,,A,Music,True,0.0,False,,,True,False,0.99,49.99,True
+6587576438,6005,,80.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+6596737043,6008,,44.0,C,Photo & Video,True,0.0,False,,,True,False,3.69,399.0,True
+6596771144,6016,48.0,80.0,B,Entertainment,True,0.0,False,,,True,False,0.99,199.99,True
+6599842047,6011,58.0,89.0,B,Music,True,0.0,False,,,,,,,False
+6608970045,6003,33.0,,A,Travel,True,0.0,False,,,,,,,False
+6612024748,6011,67.0,,A,Music,True,0.0,False,,,,,,,False
+6615069676,6013,95.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+6615077767,6014,87.0,,A,Games,True,0.0,False,,,True,False,0.79,199.99,True
+6618112702,6017,,87.0,C,Education,True,0.0,False,,,,,,,False
+6618142292,6014,52.0,,A,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6624300664,6003,43.0,,A,Travel,True,0.0,False,,,,,,,False
+6633429068,6005,84.0,96.0,B,Social Networking,True,0.0,False,,,,,,,False
+6648756794,6003,97.0,,A,Travel,True,0.0,False,,,False,True,,,True
+6648771859,6011,97.0,,A,Music,True,0.0,False,,,,,,,False
+6648798962,6015,,25.0,C,Finance,True,0.0,False,,,False,False,,,True
+6651824332,6005,100.0,,A,Social Networking,True,0.0,False,,,,,,,False
+6651860228,6011,81.0,,A,Music,True,0.0,False,,,,,,,False
+6670175056,6007,17.0,43.0,B,Productivity,True,0.0,False,,,True,False,8.99,79.99,True
+6670176763,6013,,63.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+6670251421,6024,,2.0,C,Shopping,True,0.0,True,False,0.0,False,False,,,True
+6670324846,6007,4.0,6.0,B,Productivity,True,0.0,True,True,11.0,True,False,4.99,,True
+6670343794,6003,92.0,,A,Travel,True,0.0,False,,,,,,,False
+6670403764,6011,89.0,,A,Music,True,0.0,False,,,True,False,0.99,199.99,True
+6670422243,6017,29.0,92.0,B,Education,True,0.0,False,,,True,False,9.99,99.99,True
+6670430706,6016,10.0,18.0,B,Entertainment,True,0.0,True,True,11.0,True,True,0.09,299.99,True
+6670441558,6014,49.0,,A,Games,True,0.0,False,,,True,False,0.99,199.99,True
+6670604854,6011,,24.0,C,Music,True,0.0,False,,,,,,,False
+6670619664,6000,12.0,,A,Business,True,0.0,True,True,9.0,True,False,4.99,299.99,True
+6677033144,6011,72.0,,A,Music,True,0.0,False,,,True,False,0.99,299.99,True
+6705116224,6024,90.0,,A,Shopping,True,0.0,False,,,True,False,0.99,99.99,True
+6708238805,6024,25.0,,A,Shopping,True,0.0,False,,,False,False,,,True
+6711347033,6007,49.0,68.0,B,Productivity,True,0.0,False,,,True,False,4.99,39.99,True
+6711356409,6008,45.0,75.0,B,Photo & Video,True,0.0,False,,,,,,,False
+6723892938,6016,91.0,,A,Entertainment,True,0.0,False,,,True,True,19.95,199.99,True
+6733226170,6011,57.0,,A,Music,True,0.0,False,,,True,False,4.99,199.99,True
+6736361418,6017,,77.0,C,Education,True,0.0,False,,,,,,,False
+6736654449,6017,57.0,79.0,B,Education,True,0.0,False,,,True,False,6.99,119.99,True
+6736740146,6013,90.0,,A,Health & Fitness,True,0.0,False,,,True,False,6.99,49.99,True
+6736849866,6011,82.0,,A,Music,True,0.0,False,,,True,False,4.99,199.99,True
+6736921913,6003,34.0,,A,Travel,True,0.0,False,,,True,False,8.99,89.99,True
+6736955121,6017,85.0,46.0,B,Education,True,0.0,False,,,True,False,19.99,89.99,True
+6736955388,6000,,36.0,C,Business,True,0.0,False,,,False,False,,,True
+6737151631,6024,31.0,,A,Shopping,True,0.0,False,,,,,,,False
+6737194931,6000,84.0,,A,Business,True,0.0,False,,,True,False,0.49,59.99,True
+6737214802,6014,,89.0,C,Games,True,0.0,False,,,,,,,False
+6737224695,6017,94.0,,A,Education,True,0.0,False,,,,,,,False
+6737280679,6024,63.0,,A,Shopping,False,9.99,False,,,True,False,1.99,24.99,True
+6737490098,6015,67.0,,A,Finance,True,0.0,False,,,True,False,3.99,349.99,True
+6737527615,6007,,45.0,C,Productivity,True,0.0,False,,,False,False,,,True
+6737531446,6011,52.0,39.0,B,Music,True,0.0,False,,,,,,,False
+6737597349,6007,,36.0,C,Productivity,True,0.0,False,,,False,False,,,True
+6737785495,6015,15.0,,A,Finance,True,0.0,False,,,True,False,1.99,64.99,True
+6738115267,6013,,59.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+6738506984,6013,,12.0,C,Health & Fitness,True,0.0,True,True,3.0,False,True,,,True
+6738621889,6024,62.0,,A,Shopping,True,0.0,False,,,,,,,False
+6738882620,6017,,90.0,C,Education,True,0.0,False,,,True,False,14.99,119.99,True
+6738967378,6008,,5.0,C,Photo & Video,True,0.0,True,True,0.0,True,False,0.99,,True
+6738996117,6017,,39.0,C,Education,True,0.0,False,,,,,,,False
+6739004533,6003,,53.0,C,Travel,True,0.0,False,,,False,False,,,True
+6739178315,6005,,58.0,C,Social Networking,True,0.0,False,,,,,,,False
+6739207531,6003,,34.0,C,Travel,True,0.0,False,,,False,False,,,True
+6739215932,6015,65.0,,A,Finance,True,0.0,False,,,True,False,14.99,499.99,True
+6739273941,6011,75.0,,A,Music,True,0.0,False,,,,,,,False
+6739352969,6016,,61.0,C,Entertainment,True,0.0,False,,,,,,,False
+6739429409,6007,,94.0,C,Productivity,True,0.0,False,,,,,,,False
+6739554056,6014,11.0,70.0,B,Games,True,0.0,True,True,11.0,True,False,0.99,99.99,True
+6739630070,6017,,60.0,C,Education,True,0.0,False,,,False,False,,,True
+6739770913,6016,,71.0,C,Entertainment,True,0.0,False,,,,,,,False
+6739957316,6008,46.0,55.0,B,Photo & Video,True,0.0,False,,,,,,,False
+6740043080,6014,33.0,,A,Games,True,0.0,False,,,,,,,False
+6740073883,6011,,51.0,C,Music,True,0.0,False,,,,,,,False
+6740192624,6017,53.0,41.0,B,Education,True,0.0,False,,,True,False,6.99,144.99,True
+6740247064,6003,6.0,65.0,B,Travel,True,0.0,True,True,11.0,True,False,9.99,59.99,True
+6740909540,6007,53.0,,A,Productivity,True,0.0,False,,,True,False,9.99,,True
+6740915542,6011,98.0,,A,Music,True,0.0,False,,,,,,,False
+6741046019,6013,,87.0,C,Health & Fitness,True,0.0,False,,,True,False,3.99,49.99,True
+6741073278,6024,87.0,,A,Shopping,True,0.0,False,,,,,,,False
+6741115427,6015,,70.0,C,Finance,True,0.0,False,,,False,False,,,True
+6741363138,6007,,78.0,C,Productivity,True,0.0,False,,,,,,,False
+6741380655,6007,,86.0,C,Productivity,True,0.0,False,,,False,False,,,True
+6741457696,6015,63.0,,A,Finance,True,0.0,False,,,,,,,False
+6741501595,6016,47.0,,A,Entertainment,True,0.0,False,,,True,False,0.49,299.99,True
+6741517781,6007,67.0,,A,Productivity,True,0.0,False,,,True,False,7.99,99.99,True
+6741568655,6014,96.0,,A,Games,True,0.0,False,,,True,False,0.29,99.99,True
+6741790631,6016,35.0,78.0,B,Entertainment,True,0.0,False,,,,,,,False
+6741792642,6003,,25.0,C,Travel,True,0.0,False,,,,,,,False
+6741796873,6016,54.0,1.0,B,Entertainment,True,0.0,True,True,11.0,True,False,0.07,249.99,True
+6742024490,6005,,6.0,C,Social Networking,True,0.0,True,False,0.0,True,False,4.99,4.99,True
+6742114429,6024,29.0,,A,Shopping,True,0.0,False,,,True,False,5.0,60.0,True
+6742152082,6024,,51.0,C,Shopping,True,0.0,False,,,,,,,False
+6742176578,6011,,52.0,C,Music,True,0.0,False,,,,,,,False
+6742427939,6024,54.0,,A,Shopping,True,0.0,False,,,,,,,False
+6742465779,6003,,54.0,C,Travel,True,0.0,False,,,False,True,,,True
+6742757464,6008,,49.0,C,Photo & Video,True,0.0,False,,,True,False,7.99,69.99,True
+6742809194,6014,,18.0,C,Games,True,0.0,False,,,True,False,0.99,199.99,True
+6742904990,6013,45.0,75.0,B,Health & Fitness,True,0.0,False,,,,,,,False
+6743035682,6015,45.0,,A,Finance,True,0.0,False,,,,,,,False
+6743067049,6015,72.0,,A,Finance,True,0.0,False,,,,,,,False
+6743074605,6017,28.0,10.0,B,Education,True,0.0,True,True,11.0,True,False,9.99,59.99,True
+6743083064,6003,32.0,,A,Travel,True,0.0,False,,,True,False,139.99,139.99,True
+6743162587,6008,53.0,48.0,B,Photo & Video,True,0.0,False,,,True,False,5.99,219.0,True
+6743214542,6013,,40.0,C,Health & Fitness,True,0.0,False,,,False,True,,,True
+6743264294,6007,,67.0,C,Productivity,True,0.0,False,,,,,,,False
+6743363646,6000,,56.0,C,Business,True,0.0,False,,,,,,,False
+6743615403,6008,47.0,88.0,B,Photo & Video,True,0.0,False,,,True,False,14.99,174.99,True
+6743708082,6024,49.0,,A,Shopping,True,0.0,False,,,True,False,11.99,99.99,True
+6743709514,6008,,82.0,C,Photo & Video,True,0.0,False,,,False,False,,,True
+6743736599,6011,,38.0,C,Music,True,0.0,False,,,,,,,False
+6743953410,6007,94.0,,A,Productivity,True,0.0,False,,,,,,,False
+6744014373,6003,60.0,,A,Travel,True,0.0,False,,,,,,,False
+6744178534,6013,42.0,,A,Health & Fitness,True,0.0,False,,,True,False,14.99,119.99,True
+6744257048,6003,,17.0,C,Travel,True,0.0,False,,,False,False,,,True
+6744304405,6014,,69.0,C,Games,True,0.0,False,,,,,,,False
+6744337310,6024,47.0,,A,Shopping,True,0.0,False,,,,,,,False
+6744358897,6017,9.0,24.0,B,Education,True,0.0,True,True,11.0,True,False,6.99,59.99,True
+6744417372,6017,,93.0,C,Education,True,0.0,False,,,True,False,2.99,79.99,True
+6744909694,6003,56.0,,A,Travel,True,0.0,False,,,True,False,49.99,99.99,True
+6744920106,6013,27.0,33.0,B,Health & Fitness,True,0.0,False,,,True,False,5.99,39.99,True
+6744956868,6005,76.0,,A,Social Networking,True,0.0,False,,,False,False,,,True
+6744975195,6014,,16.0,C,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6744976219,6016,90.0,,A,Entertainment,True,0.0,False,,,True,False,4.99,849.99,True
+6745089763,6016,92.0,,A,Entertainment,True,0.0,False,,,True,False,0.29,199.99,True
+6745120053,6014,,83.0,C,Games,True,0.0,False,,,True,False,2.99,12.99,True
+6745259618,6003,100.0,,A,Travel,True,0.0,False,,,,,,,False
+6745260515,6016,97.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,199.99,True
+6745273424,6015,77.0,,A,Finance,True,0.0,False,,,True,False,4.99,959.99,True
+6745274862,6024,,10.0,C,Shopping,True,0.0,True,False,0.0,False,True,,,True
+6745481255,6005,,84.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+6745514687,6015,66.0,,A,Finance,True,0.0,False,,,False,False,,,True
+6745533235,6005,,43.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+6745761596,6014,93.0,,A,Games,True,0.0,False,,,True,True,0.29,249.99,True
+6745781406,6008,66.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+6745820631,6008,27.0,28.0,B,Photo & Video,True,0.0,False,,,True,False,0.99,79.99,True
+6745872842,6000,41.0,,A,Business,True,0.0,False,,,True,False,7.99,69.99,True
+6745890037,6007,,84.0,C,Productivity,True,0.0,False,,,,,,,False
+6745904753,6005,85.0,,A,Social Networking,True,0.0,False,,,True,False,2.99,179.99,True
+6746049430,6016,24.0,51.0,B,Entertainment,True,0.0,False,,,True,True,9.99,239.88,True
+6746144481,6013,31.0,11.0,B,Health & Fitness,True,0.0,True,True,11.0,True,False,9.99,48.99,True
+6746328263,6014,,48.0,C,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6746402409,6024,27.0,,A,Shopping,True,0.0,False,,,,,,,False
+6746437378,6014,,42.0,C,Games,True,0.0,False,,,,,,,False
+6746545958,6011,,22.0,C,Music,True,0.0,False,,,,,,,False
+6746565278,6024,7.0,,A,Shopping,True,0.0,True,True,11.0,True,False,4.99,199.99,True
+6746695674,6003,96.0,,A,Travel,True,0.0,False,,,,,,,False
+6746718084,6007,,85.0,C,Productivity,True,0.0,False,,,,,,,False
+6746743297,6014,,7.0,C,Games,True,0.0,True,True,11.0,True,True,1.99,99.99,True
+6746772941,6017,,28.0,C,Education,True,0.0,False,,,False,False,,,True
+6746845735,6007,33.0,,A,Productivity,True,0.0,False,,,True,False,19.99,239.99,True
+6747028173,6014,81.0,86.0,B,Games,True,0.0,False,,,True,True,0.59,99.99,True
+6747054496,6005,,23.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+6747405146,6000,85.0,,A,Business,True,0.0,False,,,,,,,False
+6747492600,6014,,23.0,C,Games,True,0.0,False,,,True,True,1.49,12.99,True
+6747710694,6014,,98.0,C,Games,True,0.0,False,,,True,True,0.49,99.99,True
+6747730655,6024,95.0,,A,Shopping,True,0.0,False,,,,,,,False
+6747768621,6015,55.0,,A,Finance,True,0.0,False,,,True,False,4.99,89.99,True
+6747825801,6011,96.0,,A,Music,True,0.0,False,,,True,False,9.99,99.99,True
+6748084174,6014,,60.0,C,Games,True,0.0,False,,,,,,,False
+6748397500,6014,,91.0,C,Games,True,0.0,False,,,True,True,1.49,40.0,True
+6748402670,6003,79.0,,A,Travel,True,0.0,False,,,,,,,False
+6748781672,6003,66.0,,A,Travel,True,0.0,False,,,,,,,False
+6748926081,6003,,38.0,C,Travel,True,0.0,False,,,False,True,,,True
+6748948029,6014,,39.0,C,Games,True,0.0,False,,,True,True,0.99,44.99,True
+6748950306,6014,43.0,45.0,B,Games,True,0.0,False,,,True,True,0.99,129.99,True
+6748968935,6015,52.0,,A,Finance,True,0.0,False,,,True,False,4.99,39.99,True
+6749215897,6024,60.0,,A,Shopping,True,0.0,False,,,,,,,False
+6749303003,6008,35.0,11.0,B,Photo & Video,True,0.0,True,True,11.0,True,True,4.99,129.99,True
+6749363102,6007,84.0,,A,Productivity,True,0.0,False,,,,,,,False
+6749384181,6011,22.0,47.0,B,Music,True,0.0,False,,,True,False,6.99,6.99,True
+6749600204,6013,,58.0,C,Health & Fitness,True,0.0,False,,,False,False,,,True
+6749705807,6015,37.0,,A,Finance,True,0.0,False,,,True,False,0.99,299.99,True
+6749879609,6008,,64.0,C,Photo & Video,True,0.0,False,,,,,,,False
+6749936320,6016,33.0,62.0,B,Entertainment,True,0.0,False,,,True,True,0.99,199.99,True
+6751056652,6014,25.0,95.0,B,Games,True,0.0,False,,,True,True,1.99,99.99,True
+6751086438,6011,42.0,,A,Music,True,0.0,False,,,True,False,4.99,59.99,True
+6751137030,6024,32.0,,A,Shopping,True,0.0,False,,,True,False,5.99,69.99,True
+6751181747,6015,20.0,,A,Finance,True,0.0,False,,,True,False,4.99,99.99,True
+6751270546,6014,48.0,,A,Games,True,0.0,False,,,True,True,0.49,99.99,True
+6751319787,6011,59.0,57.0,B,Music,True,0.0,False,,,True,False,0.99,99.99,True
+6751336870,6013,,22.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+6751375364,6008,,15.0,C,Photo & Video,True,0.0,False,,,,,,,False
+6751405019,6007,,64.0,C,Productivity,True,0.0,False,,,,,,,False
+6751491972,6008,57.0,81.0,B,Photo & Video,True,0.0,False,,,,,,,False
+6751504827,6007,,97.0,C,Productivity,True,0.0,False,,,False,False,,,True
+6751531813,6007,72.0,,A,Productivity,True,0.0,False,,,True,False,6.99,34.99,True
+6751549725,6015,,44.0,C,Finance,True,0.0,False,,,False,False,,,True
+6751705626,6011,,13.0,C,Music,True,0.0,True,False,0.0,,,,,False
+6751921248,6024,,14.0,C,Shopping,True,0.0,True,False,0.0,False,False,,,True
+6751967392,6003,90.0,,A,Travel,True,0.0,False,,,,,,,False
+6752422663,6015,,57.0,C,Finance,True,0.0,False,,,False,False,,,True
+6752501722,6003,72.0,,A,Travel,True,0.0,False,,,,,,,False
+6752552771,6024,,26.0,C,Shopping,True,0.0,False,,,False,False,,,True
+6752584002,6024,81.0,,A,Shopping,True,0.0,False,,,True,False,5.99,29.99,True
+6752612612,6011,,97.0,C,Music,True,0.0,False,,,,,,,False
+6752672568,6014,26.0,2.0,B,Games,True,0.0,True,True,11.0,True,True,0.99,99.99,True
+6752702608,6003,40.0,,A,Travel,True,0.0,False,,,,,,,False
+6752740187,6015,16.0,,A,Finance,True,0.0,False,,,True,False,12.99,34.99,True
+6752886832,6014,79.0,75.0,B,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6752903766,6013,,60.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+6753141187,6011,70.0,,A,Music,True,0.0,False,,,True,False,7.99,129.99,True
+6753156888,6005,,71.0,C,Social Networking,True,0.0,False,,,,,,,False
+6753327738,6024,78.0,,A,Shopping,True,0.0,False,,,,,,,False
+6753361797,6003,81.0,,A,Travel,True,0.0,False,,,True,False,4.99,39.99,True
+6753592996,6003,24.0,,A,Travel,True,0.0,False,,,True,False,4.99,299.99,True
+6753784864,6016,61.0,,A,Entertainment,True,0.0,False,,,True,True,4.99,199.99,True
+6753862216,6014,75.0,85.0,B,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6753972326,6000,57.0,,A,Business,True,0.0,False,,,,,,,False
+6754059516,6014,,65.0,C,Games,True,0.0,False,,,True,True,1.99,99.99,True
+6754134922,6016,,2.0,C,Entertainment,True,0.0,True,True,0.0,True,False,2.99,199.99,True
+6754231707,6011,,96.0,C,Music,True,0.0,False,,,,,,,False
+6754301136,6016,99.0,45.0,B,Entertainment,True,0.0,False,,,,,,,False
+6754464806,6014,,67.0,C,Games,True,0.0,False,,,True,True,2.99,59.99,True
+6754545011,6005,95.0,,A,Social Networking,True,0.0,False,,,,,,,False
+6754610094,6017,,85.0,C,Education,True,0.0,False,,,,,,,False
+6754755473,6011,38.0,12.0,B,Music,True,0.0,True,True,11.0,True,True,3.99,39.99,True
+6754809251,6024,53.0,,A,Shopping,True,0.0,False,,,True,True,5.99,5.99,True
+6755132266,6003,3.0,87.0,B,Travel,True,0.0,True,True,10.0,,,,,False
+6755150818,6017,,65.0,C,Education,True,0.0,False,,,,,,,False
+6755183085,6014,39.0,66.0,B,Games,True,0.0,False,,,True,True,0.99,179.99,True
+6755202426,6015,31.0,,A,Finance,True,0.0,False,,,,,,,False
+6755205355,6017,,35.0,C,Education,True,0.0,False,,,True,False,2.99,14.99,True
+6755306262,6000,,59.0,C,Business,True,0.0,False,,,False,False,,,True
+6755313143,6003,,88.0,C,Travel,True,0.0,False,,,,,,,False
+6755341741,6024,26.0,,A,Shopping,True,0.0,False,,,True,False,4.99,49.99,True
+6755367062,6005,,17.0,C,Social Networking,True,0.0,False,,,,,,,False
+6755378185,6017,61.0,,A,Education,True,0.0,False,,,,,,,False
+6755428521,6016,,95.0,C,Entertainment,True,0.0,False,,,,,,,False
+6755455500,6014,,35.0,C,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6755495631,6014,,47.0,C,Games,True,0.0,False,,,,,,,False
+6755500772,6000,,63.0,C,Business,True,0.0,False,,,False,True,,,True
+6755754589,6016,58.0,88.0,B,Entertainment,True,0.0,False,,,True,True,0.99,129.99,True
+6755859360,6016,,63.0,C,Entertainment,True,0.0,False,,,True,False,0.49,150.0,True
+6756000479,6013,,77.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+6756056570,6011,,45.0,C,Music,True,0.0,False,,,,,,,False
+6756058501,6014,36.0,,A,Games,True,0.0,False,,,True,True,0.49,199.99,True
+6756128226,6015,,52.0,C,Finance,True,0.0,False,,,False,False,,,True
+6756185760,6014,,87.0,C,Games,True,0.0,False,,,True,True,0.99,54.99,True
+6756277106,6024,93.0,,A,Shopping,True,0.0,False,,,True,False,2.99,249.99,True
+6756319687,6024,51.0,,A,Shopping,True,0.0,False,,,True,False,14.99,149.99,True
+6756442328,6005,,8.0,C,Social Networking,True,0.0,True,False,0.0,False,False,,,True
+6756482832,6014,,26.0,C,Games,True,0.0,False,,,True,True,4.99,14.99,True
+6756548932,6024,84.0,,A,Shopping,True,0.0,False,,,True,False,29.99,85.0,True
+6756594504,6013,,93.0,C,Health & Fitness,True,0.0,False,,,True,False,19.99,19.99,True
+6756645703,6024,50.0,,A,Shopping,True,0.0,False,,,,,,,False
+6756828162,6011,100.0,17.0,B,Music,True,0.0,False,,,,,,,False
+6756851875,6017,,72.0,C,Education,True,0.0,False,,,True,False,4.19,449.99,True
+6756965785,6008,50.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+6756989323,6014,67.0,,A,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6757140488,6014,51.0,36.0,B,Games,True,0.0,False,,,True,True,0.99,199.99,True
+6757154335,6014,83.0,62.0,B,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6757288408,6011,,92.0,C,Music,True,0.0,False,,,True,True,9.99,79.99,True
+6757320510,6024,35.0,,A,Shopping,True,0.0,False,,,True,False,34.99,99.99,True
+6757329492,6015,44.0,,A,Finance,True,0.0,False,,,,,,,False
+6757347283,6013,65.0,,A,Health & Fitness,True,0.0,False,,,,,,,False
+6757386468,6007,,63.0,C,Productivity,True,0.0,False,,,,,,,False
+6757428581,6017,91.0,,A,Education,True,0.0,False,,,,,,,False
+6757445743,6003,,97.0,C,Travel,True,0.0,False,,,False,False,,,True
+6757471107,6007,88.0,,A,Productivity,True,0.0,False,,,True,False,9.99,49.99,True
+6757589894,6016,,82.0,C,Entertainment,True,0.0,False,,,False,True,,,True
+6757661674,6007,58.0,33.0,B,Productivity,True,0.0,False,,,True,False,3.99,119.99,True
+6757722046,6014,63.0,,A,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6757743834,6015,39.0,,A,Finance,True,0.0,False,,,True,False,3.99,99.99,True
+6757760188,6015,35.0,,A,Finance,True,0.0,False,,,True,False,24.99,949.99,True
+6757867446,6024,59.0,,A,Shopping,True,0.0,False,,,,,,,False
+6757948021,6016,20.0,,A,Entertainment,True,0.0,False,,,,,,,False
+6757954676,6015,,10.0,C,Finance,True,0.0,True,False,0.0,False,False,,,True
+6758021281,6013,,66.0,C,Health & Fitness,True,0.0,False,,,True,True,0.99,79.99,True
+6758041184,6008,68.0,,A,Photo & Video,True,0.0,False,,,True,False,9.99,79.99,True
+6758125008,6005,,59.0,C,Social Networking,True,0.0,False,,,True,True,4.99,59.99,True
+6758133226,6007,,89.0,C,Productivity,True,0.0,False,,,,,,,False
+6758148536,6017,,38.0,C,Education,True,0.0,False,,,True,False,14.99,99.99,True
+6758199236,6011,80.0,,A,Music,True,0.0,False,,,True,False,4.99,59.99,True
+6758210205,6011,,37.0,C,Music,True,0.0,False,,,True,True,14.99,14.99,True
+6758291757,6017,,99.0,C,Education,True,0.0,False,,,True,False,1.99,99.99,True
+6758308862,6005,,15.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+6758326278,6014,,15.0,C,Games,True,0.0,False,,,False,True,,,True
+6758488675,6016,93.0,42.0,B,Entertainment,True,0.0,False,,,,,,,False
+6758488784,6016,,66.0,C,Entertainment,True,0.0,False,,,True,True,1.99,24.99,True
+6758563145,6016,80.0,,A,Entertainment,True,0.0,False,,,True,True,0.99,299.99,True
+6758586511,6003,52.0,,A,Travel,True,0.0,False,,,,,,,False
+6758667154,6016,16.0,23.0,B,Entertainment,True,0.0,False,,,True,True,0.99,149.99,True
+6758783772,6024,28.0,,A,Shopping,True,0.0,False,,,True,False,9.99,79.99,True
+6758992473,6003,47.0,,A,Travel,True,0.0,False,,,True,False,69.99,69.99,True
+6759068218,6016,,83.0,C,Entertainment,True,0.0,False,,,False,True,,,True
+6759285666,6017,,83.0,C,Education,True,0.0,False,,,True,False,12.99,89.99,True
+6759299465,6000,,45.0,C,Business,True,0.0,False,,,,,,,False
+6759358792,6011,99.0,67.0,B,Music,True,0.0,False,,,True,False,3.99,24.99,True
+6759412341,6014,,100.0,C,Games,True,0.0,False,,,True,False,0.99,199.99,True
+6759443026,6003,54.0,,A,Travel,True,0.0,False,,,,,,,False
+6759454662,6015,,100.0,C,Finance,True,0.0,False,,,False,False,,,True
+6759458866,6024,77.0,,A,Shopping,True,0.0,False,,,,,,,False
+6759464079,6015,89.0,,A,Finance,True,0.0,False,,,True,True,1.49,129.99,True
+6759494054,6024,13.0,,A,Shopping,True,0.0,True,True,11.0,True,False,2.99,799.99,True
+6759628645,6003,21.0,,A,Travel,True,0.0,False,,,,,,,False
+6759763476,6014,27.0,3.0,B,Games,True,0.0,True,True,11.0,True,True,0.99,99.99,True
+6759788962,6014,54.0,,A,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6759914925,6013,,10.0,C,Health & Fitness,True,0.0,True,False,0.0,,,,,False
+6760173601,6007,14.0,1.0,B,Productivity,True,0.0,True,True,0.0,True,False,0.99,,True
+6760207116,6003,45.0,,A,Travel,True,0.0,False,,,True,False,4.99,44.99,True
+6760315723,6011,,87.0,C,Music,True,0.0,False,,,,,,,False
+6760325543,6014,100.0,31.0,B,Games,True,0.0,False,,,True,True,0.99,98.99,True
+6760377931,6014,,49.0,C,Games,True,0.0,False,,,,,,,False
+6760378459,6013,,79.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+6760530627,6014,,21.0,C,Games,True,0.0,False,,,,,,,False
+6760608141,6024,98.0,,A,Shopping,True,0.0,False,,,True,False,9.99,99.99,True
+6760645911,6013,,48.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+6760717302,6024,82.0,,A,Shopping,True,0.0,False,,,True,False,4.99,39.99,True
+6761013741,6003,,21.0,C,Travel,True,0.0,False,,,False,False,,,True
+6761046869,6005,,100.0,C,Social Networking,True,0.0,False,,,,,,,False
+6761247061,6016,31.0,37.0,B,Entertainment,True,0.0,False,,,True,False,1.39,549.99,True
+6761419783,6014,,44.0,C,Games,True,0.0,False,,,True,True,0.99,69.99,True
+6761457348,6013,,67.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+6761459934,6017,54.0,,A,Education,True,0.0,False,,,,,,,False
+6761544101,6003,80.0,,A,Travel,True,0.0,False,,,,,,,False
+6761748236,6016,36.0,85.0,B,Entertainment,True,0.0,False,,,True,False,0.99,144.99,True
+6761751034,6008,55.0,50.0,B,Photo & Video,True,0.0,False,,,True,False,11.99,39.99,True
+6761757565,6014,,20.0,C,Games,True,0.0,False,,,True,True,5.99,5.99,True
+6761760135,6014,,1.0,C,Games,True,0.0,True,True,7.0,True,True,3.99,69.99,True
+6761820807,6011,64.0,84.0,B,Music,True,0.0,False,,,,,,,False
+6761864604,6005,,28.0,C,Social Networking,True,0.0,False,,,False,False,,,True
+6761892518,6017,97.0,71.0,B,Education,True,0.0,False,,,True,False,6.99,59.99,True
+6761893238,6014,89.0,,A,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6761896313,6014,,71.0,C,Games,True,0.0,False,,,,,,,False
+6761978211,6017,93.0,67.0,B,Education,True,0.0,False,,,True,False,9.99,59.99,True
+6762010774,6024,,40.0,C,Shopping,True,0.0,False,,,False,False,,,True
+6762030901,6017,77.0,17.0,B,Education,True,0.0,False,,,True,False,9.99,109.99,True
+6762069204,6024,23.0,,A,Shopping,True,0.0,False,,,True,False,4.99,34.99,True
+6762141650,6024,76.0,,A,Shopping,True,0.0,False,,,True,False,2.99,84.99,True
+6762192889,6014,78.0,,A,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6762225350,6024,100.0,,A,Shopping,True,0.0,False,,,,,,,False
+6762268182,6014,77.0,82.0,B,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6762302637,6024,42.0,,A,Shopping,True,0.0,False,,,True,False,5.99,59.99,True
+6762319872,6024,19.0,,A,Shopping,True,0.0,False,,,True,False,14.99,29.99,True
+6762376278,6024,4.0,,A,Shopping,True,0.0,True,True,10.0,,,,,False
+6762892969,6024,46.0,,A,Shopping,True,0.0,False,,,,,,,False
+6763444186,6015,70.0,,A,Finance,True,0.0,False,,,True,False,9.99,99.99,True
+6763578186,6008,,79.0,C,Photo & Video,True,0.0,False,,,,,,,False
+6763938692,6017,,66.0,C,Education,True,0.0,False,,,,,,,False
+6764022479,6015,,42.0,C,Finance,True,0.0,False,,,False,False,,,True
+6765746464,6024,79.0,,A,Shopping,True,0.0,False,,,,,,,False
+6766297786,6014,,37.0,C,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6766382815,6000,,46.0,C,Business,True,0.0,False,,,False,False,,,True
+6767091927,6014,,63.0,C,Games,True,0.0,False,,,False,True,,,True
+6767364919,6015,,22.0,C,Finance,True,0.0,False,,,,,,,False
+6767834940,6014,61.0,46.0,B,Games,True,0.0,False,,,True,False,0.99,99.99,True
+6768240254,6016,,15.0,C,Entertainment,True,0.0,False,,,True,True,0.49,19.99,True
+6768253096,6014,,59.0,C,Games,True,0.0,False,,,False,False,,,True
+6768545062,6007,47.0,54.0,B,Productivity,True,0.0,False,,,True,False,14.99,14.99,True
+6768564100,6014,,93.0,C,Games,True,0.0,False,,,,,,,False
+6769314786,6014,68.0,94.0,B,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6769749367,6000,100.0,,A,Business,True,0.0,False,,,,,,,False
+6770413766,6016,25.0,50.0,B,Entertainment,True,0.0,False,,,True,False,2.99,449.99,True
+6770735315,6016,,56.0,C,Entertainment,True,0.0,False,,,,,,,False
+6770756969,6015,62.0,,A,Finance,True,0.0,False,,,True,False,9.99,39.99,True
+6770810419,6015,100.0,,A,Finance,True,0.0,False,,,True,False,9.99,59.99,True
+6771681639,6014,,99.0,C,Games,True,0.0,False,,,True,True,1.99,99.99,True
+6772170965,6016,88.0,,A,Entertainment,True,0.0,False,,,,,,,False
+6772791762,6016,,77.0,C,Entertainment,True,0.0,False,,,,,,,False
+6773333143,6016,94.0,,A,Entertainment,True,0.0,False,,,True,False,5.99,359.99,True
+6773998773,6008,97.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+6775422121,6005,75.0,,A,Social Networking,True,0.0,False,,,,,,,False
+6775648274,6008,64.0,,A,Photo & Video,True,0.0,False,,,,,,,False
+6775769772,6016,,79.0,C,Entertainment,True,0.0,False,,,,,,,False
+6776005049,6007,74.0,,A,Productivity,True,0.0,False,,,True,False,2.99,159.99,True
+6776180188,6016,,28.0,C,Entertainment,True,0.0,False,,,,,,,False
+6776522053,6014,,72.0,C,Games,True,0.0,False,,,False,True,,,True
+6777478123,6015,40.0,,A,Finance,True,0.0,False,,,,,,,False
+6777936893,6011,27.0,76.0,B,Music,True,0.0,False,,,,,,,False
+6778936997,6000,,79.0,C,Business,True,0.0,False,,,False,False,,,True
+6779167923,6014,21.0,22.0,B,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6779694265,6017,100.0,,A,Education,True,0.0,False,,,,,,,False
+6780195090,6014,,33.0,C,Games,True,0.0,False,,,True,False,0.99,299.99,True
+6780306797,6003,83.0,,A,Travel,True,0.0,False,,,,,,,False
+6780423105,6016,81.0,,A,Entertainment,True,0.0,False,,,True,False,0.99,359.99,True
+6780891673,6014,,51.0,C,Games,True,0.0,False,,,True,True,0.99,399.99,True
+6781227577,6017,62.0,31.0,B,Education,True,0.0,False,,,True,False,9.99,49.99,True
+6782153507,6024,,82.0,C,Shopping,True,0.0,False,,,,,,,False
+6782184354,6008,,62.0,C,Photo & Video,True,0.0,False,,,,,,,False
+6782858625,6005,,62.0,C,Social Networking,True,0.0,False,,,,,,,False
+6783091001,6013,,32.0,C,Health & Fitness,True,0.0,False,,,,,,,False
+6783773586,6024,71.0,,A,Shopping,True,0.0,False,,,True,False,1.99,49.99,True
+6783815362,6014,,9.0,C,Games,True,0.0,True,True,11.0,True,True,1.99,49.99,True
+6784092638,6016,,96.0,C,Entertainment,True,0.0,False,,,,,,,False
+6784293036,6016,,75.0,C,Entertainment,True,0.0,False,,,False,True,,,True
+6784508010,6016,84.0,,A,Entertainment,True,0.0,False,,,True,True,4.99,99.99,True
+6784803198,6011,,81.0,C,Music,True,0.0,False,,,,,,,False
+6785443638,6005,,98.0,C,Social Networking,True,0.0,False,,,,,,,False
+6786117030,6008,,97.0,C,Photo & Video,True,0.0,False,,,,,,,False
+6786206777,6014,,38.0,C,Games,True,0.0,False,,,,,,,False
+6787039372,6024,85.0,,A,Shopping,True,0.0,False,,,,,,,False
+6787884670,6024,,95.0,C,Shopping,True,0.0,False,,,,,,,False
+6788890577,6015,33.0,,A,Finance,True,0.0,False,,,True,False,12.99,59.99,True
+6789414919,6003,,50.0,C,Travel,True,0.0,False,,,,,,,False
+6790325706,6003,98.0,,A,Travel,True,0.0,False,,,,,,,False
+6790490668,6024,34.0,,A,Shopping,True,0.0,False,,,,,,,False
+6791895084,6007,,39.0,C,Productivity,True,0.0,False,,,,,,,False
+6791916451,6013,97.0,78.0,B,Health & Fitness,True,0.0,False,,,,,,,False
+6791941005,6005,48.0,31.0,B,Social Networking,True,0.0,False,,,,,,,False
+6792154160,6003,46.0,,A,Travel,True,0.0,False,,,True,False,19.99,69.99,True
+6792978953,6016,,90.0,C,Entertainment,True,0.0,False,,,,,,,False
+6793924927,6014,,13.0,C,Games,True,0.0,True,True,8.0,True,True,0.99,99.99,True
+6794188884,6024,66.0,,A,Shopping,True,0.0,False,,,,,,,False
+6794501026,6007,15.0,14.0,B,Productivity,True,0.0,True,True,8.0,,,,,False
+6794956693,6024,44.0,,A,Shopping,True,0.0,False,,,True,False,12.99,129.99,True
+6795492315,6016,,57.0,C,Entertainment,True,0.0,False,,,,,,,False
+6795870509,6016,,53.0,C,Entertainment,True,0.0,False,,,,,,,False
+6796547048,6014,,88.0,C,Games,True,0.0,False,,,True,True,1.99,69.99,True
+6797508874,6000,,31.0,C,Business,True,0.0,False,,,False,False,,,True
+6797530374,6014,92.0,,A,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6797929772,6014,,97.0,C,Games,True,0.0,False,,,True,True,0.99,299.99,True
+6798393574,6003,88.0,,A,Travel,True,0.0,False,,,,,,,False
+6798433802,6015,47.0,,A,Finance,True,0.0,False,,,True,True,14.99,44.99,True
+6799978162,6008,,27.0,C,Photo & Video,True,0.0,False,,,,,,,False
+6801191530,6003,,45.0,C,Travel,True,0.0,False,,,,,,,False
+6802383216,6014,,34.0,C,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6803276000,6007,,13.0,C,Productivity,True,0.0,True,True,4.0,False,False,,,True
+6804930165,6024,9.0,,A,Shopping,True,0.0,True,True,5.0,True,False,15.0,30.0,True
+6805600030,6024,70.0,,A,Shopping,True,0.0,False,,,True,False,4.99,149.99,True
+6805725616,6014,,56.0,C,Games,True,0.0,False,,,False,True,,,True
+6805897875,6003,59.0,,A,Travel,True,0.0,False,,,,,,,False
+6806327444,6024,92.0,,A,Shopping,True,0.0,False,,,,,,,False
+6806351068,6008,,93.0,C,Photo & Video,True,0.0,False,,,,,,,False
+6806366641,6011,85.0,,A,Music,True,0.0,False,,,,,,,False
+6806852882,6017,,80.0,C,Education,True,0.0,False,,,,,,,False
+6807729703,6003,11.0,,A,Travel,True,0.0,True,True,9.0,,,,,False
+6807969571,6024,45.0,,A,Shopping,True,0.0,False,,,True,False,11.99,39.99,True
+6808504126,6024,21.0,,A,Shopping,True,0.0,False,,,True,False,14.99,69.99,True
+6809173786,6003,87.0,,A,Travel,True,0.0,False,,,True,False,5.99,299.99,True
+6809385362,6003,30.0,,A,Travel,True,0.0,False,,,True,False,9.99,59.99,True
+6810490991,6003,,76.0,C,Travel,True,0.0,False,,,,,,,False
+6810886970,6014,,54.0,C,Games,True,0.0,False,,,True,True,1.99,14.99,True
+6811131032,6024,,68.0,C,Shopping,True,0.0,False,,,False,False,,,True
+6811565936,6011,,83.0,C,Music,True,0.0,False,,,,,,,False
+6812166638,6014,,11.0,C,Games,True,0.0,True,False,0.0,False,True,,,True
+6813722914,6000,,49.0,C,Business,True,0.0,False,,,False,False,,,True
+6815056131,6003,76.0,,A,Travel,True,0.0,False,,,,,,,False
+6816220167,6024,96.0,,A,Shopping,True,0.0,False,,,True,False,3.99,24.99,True
+6817187484,6016,59.0,9.0,B,Entertainment,True,0.0,True,True,5.0,,,,,False
+6817697398,6003,,74.0,C,Travel,True,0.0,False,,,,,,,False
+6818465459,6014,,55.0,C,Games,True,0.0,False,,,True,True,0.99,99.99,True
+6818790265,6024,97.0,,A,Shopping,True,0.0,False,,,,,,,False
+6819985045,6017,,100.0,C,Education,True,0.0,False,,,,,,,False
+6820876045,6003,93.0,,A,Travel,True,0.0,False,,,,,,,False
+6824305887,6007,,96.0,C,Productivity,True,0.0,False,,,,,,,False
+6824464908,6016,76.0,,A,Entertainment,True,0.0,False,,,,,,,False
+6829435739,6024,33.0,,A,Shopping,True,0.0,False,,,,,,,False
+6832818349,6011,,49.0,C,Music,True,0.0,False,,,,,,,False
+6833652881,6008,,95.0,C,Photo & Video,True,0.0,False,,,True,False,6.99,89.99,True

@@ -4,7 +4,7 @@
 
 | File | Content |
 |---|---|
-| [`2.2_graph_analysis.ipynb`](2.2_graph_analysis.ipynb) | The whole analysis, explained step by step: success measures, graphs G1–G6, results |
+| [`3.1_graph_analysis.ipynb`](3.1_graph_analysis.ipynb) | The whole analysis, explained step by step: success measures, graphs G1–G6, results |
 | [`functions_graphs.py`](functions_graphs.py) | Helper functions (imported as `fg`), each explained in section 3 of the notebook |
 | [`index.html`](index.html) | Results page with the interactive figures (open it in a browser; needs internet for plotly.js) |
 | [`output/`](output/) | Figures (`.png`), interactive figures (`interactive/*.html`), community tables (`.csv`), `results.json`, Gephi network (`.gexf`) |

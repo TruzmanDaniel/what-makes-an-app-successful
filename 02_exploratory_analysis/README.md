@@ -17,7 +17,7 @@
 
 | Role | What it is | Examples |
 |---|---|---|
-| 🎯 **Outcome** | How success **shows**: a result we observe | see below; also [Measuring success](../02_graph_analysis/README.md#measuring-success) (graphs): reach and quality combined into one label |
+| 🎯 **Outcome** | How success **shows**: a result we observe | see below; also [Measuring success](../03_graph_analysis/README.md#measuring-success) (graphs): reach and quality combined into one label |
 | 🔧 **Predictor** | What the developer **chooses or does** | `price_us`, `genre_common`, `has_in_app_purchases`, `contains_ads` (Play), `days_since_update_us`, `n_languages`, `n_screenshots_iphone` |
 | **Design** | How the app was sampled | `weight_screen`, `in_*` flags, `page_sample` |
 | **Id** | Identifies the app | `trackId`, `bundleId`, `artistId` |
@@ -30,7 +30,7 @@
 | **Reach (global)** | `log_installs` (Play) | How many installed it worldwide? |
 | **Reach, fair to young apps** | ratings or installs **per year**, or reach residual after age + genre | Does it grow faster than apps of its age? |
 | **Quality** | `averageUserRating_us` with ≥ 10 ratings | Do users like it? |
-| **Reliable quality** | Bayesian rating − penalty for few ratings ([graphs](../02_graph_analysis/)) | Is the good rating backed by enough evidence? |
+| **Reliable quality** | Bayesian rating − penalty for few ratings ([graphs](../03_graph_analysis/)) | Is the good rating backed by enough evidence? |
 | **Visibility** | chart presence / rank, `is_featured`, `editors_choice` | Does the store push it? |
 | **Combined** | "truly successful": top half in reach **and** reliable rating (graphs; modelled in 2.2 §9.5) | Adopted *and* liked? |
 

@@ -2,7 +2,7 @@
 
 Works on the clean tables of notebook 2.1 (`functions_data.load_clean`). Every statistic takes the frame
 weight (`weight_screen` for the catalogue), so numbers describe the store catalogue, not our sample.
-The combined "truly successful" label (`truly_successful`) reuses `02_graph_analysis/functions_graphs.py`.
+The combined "truly successful" label (`truly_successful`) reuses `03_graph_analysis/functions_graphs.py`.
 Findings are associations, not causes.
 """
 import numpy as np
@@ -193,10 +193,10 @@ def reach_per_year(df, count_col, age_col, min_years=0.25):
 
 
 def _graph_functions():
-    """Import functions_graphs.py from 02_graph_analysis (the success label is defined there, by the graph team)."""
+    """Import functions_graphs.py from 03_graph_analysis (the success label is defined there, by the graph team)."""
     import sys
     from pathlib import Path
-    folder = str(Path(__file__).resolve().parent.parent / "02_graph_analysis")
+    folder = str(Path(__file__).resolve().parent.parent / "03_graph_analysis")
     if folder not in sys.path:
         sys.path.append(folder)
     import functions_graphs as fg
@@ -204,7 +204,7 @@ def _graph_functions():
 
 
 def truly_successful(df, store, frame_index, hist=None, min_ratings=1):
-    """Combined success label of the graph analysis (02_graph_analysis/README, "Measuring success").
+    """Combined success label of the graph analysis (03_graph_analysis/README, "Measuring success").
 
     Same formulas and parameters, reused from functions_graphs.py:
       reach     log ratings (Apple, us) / log installs (Play), residual of age + age² + genre (fitted on random apps)

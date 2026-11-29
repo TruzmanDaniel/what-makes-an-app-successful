@@ -1,4 +1,4 @@
-"""Helper functions for the phase 2 graph analysis (imported by 2.2_graph_analysis.ipynb).
+"""Helper functions for the phase 3 graph analysis (imported by 3.1_graph_analysis.ipynb).
 
 Groups
   setup        CONFIG, setup(), save()
