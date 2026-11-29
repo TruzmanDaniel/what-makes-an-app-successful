@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dónde está tu app</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Preview of the Streamlit page: two tabs (developer / investor), inputs on the left, blocks on the right.
+   Numbers, sentences and charts come from the real functions_dashboard.py, run in the browser with Pyodide. */
+:root { --bg:#f6f6f9; --surface:#fff; --fg:#1b1b24; --muted:#5d5d6e; --line:#e2e2ea; --accent:#6b4de6;
+  --accent-soft:#efebff; --warn-bg:#fff6e5; --warn-fg:#7a4b00;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --body:"Inter","Segoe UI",system-ui,sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121218; --surface:#1c1c25; --fg:#ececf3;
+  --muted:#a3a3b5; --line:#2e2e3b; --accent:#a493ff; --accent-soft:#27223f; --warn-bg:#2d2412; --warn-fg:#f3c672; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#121218; --surface:#1c1c25; --fg:#ececf3; --muted:#a3a3b5; --line:#2e2e3b;
+  --accent:#a493ff; --accent-soft:#27223f; --warn-bg:#2d2412; --warn-fg:#f3c672; color-scheme:dark }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--fg); font:400 15px/1.55 var(--body) }
+.app { display:grid; grid-template-columns:300px 1fr; min-height:100vh }
+aside { background:var(--surface); border-right:1px solid var(--line); padding:20px 18px; display:grid; gap:14px;
+  align-content:start; position:sticky; top:0; height:100vh; overflow-y:auto }
+main { padding:24px clamp(16px,3vw,40px) 64px; display:grid; gap:24px; align-content:start; min-width:0 }
+h1,h2,h3 { font-family:var(--display); margin:0; line-height:1.2; text-wrap:balance }
+h1 { font-size:clamp(1.6rem,3vw,2.2rem) } h2 { font-size:1.3rem } h3 { font-size:1rem }
+.eyebrow { font:600 .72rem/1 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--accent) }
+label { display:grid; gap:4px; font-size:.85rem; font-weight:500 }
+label.check { display:flex; gap:8px; align-items:center }
+input[type=number], select { font:inherit; padding:7px 9px; border:1px solid var(--line); border-radius:8px;
+  background:var(--bg); color:var(--fg); width:100% }
+input[type=range] { width:100%; accent-color:var(--accent) }
+.val { font-variant-numeric:tabular-nums; color:var(--muted); font-weight:400 }
+.row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.sep { font:600 .72rem/1 var(--body); letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+  border-top:1px solid var(--line); padding-top:12px }
+.pills { display:flex; flex-wrap:wrap; gap:6px }
+button { font:500 .8rem/1 var(--body); color:var(--fg); background:var(--bg); border:1px solid var(--line);
+  border-radius:999px; padding:7px 11px; cursor:pointer }
+button:hover, button:focus-visible { border-color:var(--accent); color:var(--accent); outline:none }
+button[aria-pressed=true], button[aria-selected=true] { background:var(--accent); color:var(--surface); border-color:var(--accent) }
+.tabs { display:flex; gap:8px; flex-wrap:wrap }
+.tabs button { font-size:.95rem; padding:10px 16px }
+.block { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px; display:grid; gap:12px; min-width:0 }
+.headline { font:600 1.05rem/1.45 var(--display) }
+.details { margin:0; padding-left:1.2em; display:grid; gap:4px; color:var(--muted) }
+.read { background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:8px; padding:10px 12px; font-size:.88rem }
+.read b { color:var(--accent) }
+.plot { width:100%; min-height:120px }
+details.more { border-top:1px solid var(--line); padding-top:10px }
+details.more summary { cursor:pointer; font-weight:600; color:var(--accent) }
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px }
+.table-title { font-weight:600; font-size:.92rem }
+table { border-collapse:collapse; width:100%; font-size:.86rem; font-variant-numeric:tabular-nums }
+th, td { padding:8px 10px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top }
+th { font:600 .75rem/1.2 var(--body); color:var(--muted); white-space:nowrap }
+th.sort { cursor:pointer } th.sort:hover { color:var(--accent) }
+td.num { text-align:right; white-space:nowrap }
+tr:last-child td { border-bottom:0 }
+.big { font-size:1.25rem }
+#status { background:var(--accent-soft); border-radius:10px; padding:14px 16px }
+.hide { display:none !important }
+@media (max-width:860px) { .app { grid-template-columns:1fr } aside { position:static; height:auto; border-right:0;
+  border-bottom:1px solid var(--line) } }
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="pills" role="group" aria-label="Idioma / Language"><button data-lang="es" aria-pressed="true">Español</button><button data-lang="en" aria-pressed="false">English</button></div>
+
+  <div id="dev_inputs" style="display:grid;gap:14px">
+    <h2 data-es="Tu app" data-en="Your app">Tu app</h2>
+    <div class="sep" data-es="Ejemplos para probar" data-en="Examples to try">Ejemplos para probar</div>
+    <div class="pills" id="examples"></div>
+    <div class="sep" data-es="Género y forma de cobrar" data-en="Genre and how it charges">Género y forma de cobrar</div>
+    <label><span data-es="Género" data-en="Genre">Género</span><select id="genre"></select></label>
+    <label><span data-es="Precio de descarga (USD, 0 = gratis)" data-en="Download price (USD, 0 = free)">Precio de descarga (USD, 0 = gratis)</span><input id="price" type="number" min="0" step="0.99" value="0"></label>
+    <label class="check"><input id="has_iap" type="checkbox" checked><span data-es="Compras dentro de la app" data-en="In-app purchases">Compras dentro de la app</span></label>
+    <div class="row2" id="iap_box">
+      <label><span data-es="Más barata ($)" data-en="Cheapest ($)">Más barata ($)</span><input id="iap_min" type="number" min="0" step="0.5" value="2.99"></label>
+      <label><span data-es="Más cara ($)" data-en="Most expensive ($)">Más cara ($)</span><input id="iap_max" type="number" min="0" step="0.5" value="49.99"></label>
+    </div>
+    <label class="check"><input id="has_ads" type="checkbox"><span data-es="Anuncios" data-en="Ads">Anuncios</span></label>
+    <div class="sep" data-es="Ficha de la tienda" data-en="Store page">Ficha de la tienda</div>
+    <label><span><span data-es="Caracteres del título" data-en="Title characters">Caracteres del título</span> <span class="val" id="v_title_length"></span></span><input id="title_length" type="range" min="1" max="30" value="25"></label>
+    <label><span><span data-es="Caracteres de la descripción" data-en="Description characters">Caracteres de la descripción</span> <span class="val" id="v_description_length"></span></span><input id="description_length" type="range" min="100" max="4000" step="100" value="2000"></label>
+    <label><span><span data-es="Capturas de iPhone" data-en="iPhone screenshots">Capturas de iPhone</span> <span class="val" id="v_n_screenshots"></span></span><input id="n_screenshots" type="range" min="1" max="10" value="6"></label>
+    <label><span><span data-es="Idiomas" data-en="Languages">Idiomas</span> <span class="val" id="v_n_languages"></span></span><input id="n_languages" type="range" min="1" max="40" value="5"></label>
+    <label><span><span data-es="Tamaño (MB)" data-en="Size (MB)">Tamaño (MB)</span> <span class="val" id="v_size_mb"></span></span><input id="size_mb" type="range" min="5" max="2000" step="5" value="150"></label>
+  </div>
+
+  <div id="inv_inputs" class="hide" style="display:grid;gap:14px">
+    <h2 data-es="La app que quieres comprar" data-en="The app you want to buy">La app que quieres comprar</h2>
+    <div class="sep" data-es="Ejemplos para probar" data-en="Examples to try">Ejemplos para probar</div>
+    <div class="pills" id="inv_examples"></div>
+    <div id="inv_form" style="display:grid;gap:12px"></div>
+  </div>
+</aside>
+
+<main>
+  <header style="display:grid;gap:10px">
+    <span class="eyebrow" data-es="2.9.1 · Vista previa del dashboard de Streamlit" data-en="2.9.1 · Preview of the Streamlit dashboard">2.9.1 · Vista previa del dashboard de Streamlit</span>
+    <h1 data-es="¿Qué hace que una app facture?" data-en="What makes an app earn money?">¿Qué hace que una app facture?</h1>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="dev" aria-selected="true" data-es="Desarrollador: ¿mi app se parece a las que facturan?" data-en="Developer: does my app look like the earners?">Desarrollador: ¿mi app se parece a las que facturan?</button>
+      <button role="tab" data-tab="inv" aria-selected="false" data-es="Inversor: ¿dónde entro y qué apps miro?" data-en="Investor: where do I enter and which apps do I look at?">Inversor: ¿dónde entro y qué apps miro?</button>
+    </div>
+    <p class="details" style="padding:0" id="intro"></p>
+  </header>
+  <div id="status" data-es="Cargando Python en el navegador (la primera vez tarda unos 15 segundos)…" data-en="Loading Python in the browser (about 15 seconds the first time)…">Cargando Python en el navegador (la primera vez tarda unos 15 segundos)…</div>
+  <div id="out" style="display:grid;gap:24px"></div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+const STATS = /*STATS*/null;
+const PY_SOURCE = /*PY*/"";
+const EXAMPLES = /*EXAMPLES*/[];
+
+const INTRO = {
+  dev: {es: "Comparamos tu app con las de su género que solo facturan (morado), las que facturan y se descargan (azul) y las que solo se descargan (verde). Tu app, siempre en naranja.",
+        en: "We compare your app with the apps of its genre that only earn (purple), that earn and are downloaded (blue) and that are only downloaded (green). Your app is always orange."},
+  inv: {es: "Para quien está pensando en comprar una app que ya está en la tienda (como Bending Spoons): mete sus datos a la izquierda (cualquier app, no hace falta que esté en nuestra base de datos) y mira dónde está, qué podría mejorar quien la compre, su género, sus rivales y los estudios de su género.",
+        en: "For someone thinking of buying an app that is already on the store (like Bending Spoons): type its data on the left (any app, it does not need to be in our database) and see where it stands, what a buyer could improve, its genre, its rivals and the studios in its genre."}};
+
+// [key, title, how-to-read]
+const DEV = [
+  ["summary", {es:"Resumen: tus señales", en:"Summary: your signals"},
+   {es:"<b>Cómo leerlo:</b> 🟢 = se parece a las que facturan; 🔴 = se parece a las que solo se descargan; ⚪ = en eso no hay diferencia clara entre los dos grupos, o hay muy pocas apps para comparar. Cada señal dice por qué.",
+    en:"<b>How to read it:</b> 🟢 = like the earners; 🔴 = like the apps that are only downloaded; ⚪ = no clear difference between the two groups there, or too few apps to compare. Every signal says why."}],
+  ["genre", {es:"1 · Tu género: ¿a qué apuntas?", en:"1 · Your genre: what do you aim at?"},
+   {es:"<b>Cómo leerlo:</b> cada barra es un tramo del ranking de facturación de tu género, de la entrada (naranja) al top 10. Su altura es cuántas valoraciones tiene la app típica de ese tramo: es tu meta. Las valoraciones no son dinero, sino lo grande que suele ser una app en ese puesto.",
+    en:"<b>How to read it:</b> each bar is a step of your genre's grossing chart, from the entry (orange) to the top 10. Its height is how many ratings the typical app of that step has: that is your target. Ratings are not money, but how big an app at that position usually is."}],
+  ["charging", {es:"2 · ¿Cobras como las que facturan?", en:"2 · Do you charge like the earners?"},
+   {es:"<b>Cómo leerlo:</b> cada barra es un grupo de apps de tu género, partida en las 5 formas de cobrar (de cada 100). Tu forma de cobrar sale a todo color y con borde naranja; las demás, apagadas.",
+    en:"<b>How to read it:</b> each bar is a group of apps of your genre, split into the 5 ways of charging (out of 100). Your way is in full colour with an orange border; the others are faded."}],
+  ["prices", {es:"3 · ¿Tus precios son normales?", en:"3 · Are your prices normal?"},
+   {es:"<b>Cómo leerlo:</b> cada línea va de la compra más barata típica a la más cara típica de cada grupo. La franja morada es dónde suele estar la compra más cara de las que facturan. La línea naranja es tu rango.",
+    en:"<b>How to read it:</b> each line goes from the typical cheapest to the typical most expensive purchase of each group. The purple band is where the earners' most expensive purchase usually is. The orange line is your range."}],
+  ["listing", {es:"4 · ¿Tu ficha se parece a la de las que facturan?", en:"4 · Does your page look like the earners'?"},
+   {es:"<b>Cómo leerlo:</b> cada fila compara tu app con la típica que factura y la típica que solo se descarga (la mediana). Solo damos veredicto cuando los dos grupos se diferencian claramente en tu género; si no, no podemos decir nada.",
+    en:"<b>How to read it:</b> each row compares your app with the typical earner and the typical only-downloaded app (the median). We give a verdict only where the two groups clearly differ in your genre; otherwise there is nothing to say."}],
+];
+const INV = [
+  ["app", {es:"La app: ¿qué dicen sus datos?", en:"The app: what does its data say?"},
+   {es:"<b>Cómo leerlo:</b> la frase de arriba dice dónde está la app; la lista, qué podría mejorar quien la compre (monetización sin explotar, precios bajos, falta de mantenimiento) y si factura mucho o poco para su tamaño. La primera tabla son sus datos; la segunda, las mismas señales que ve un desarrollador frente a las que facturan en su género.",
+    en:"<b>How to read it:</b> the sentence at the top says where the app stands; the list, what a buyer could improve (untapped monetisation, low prices, lack of maintenance) and whether it earns a lot or a little for its size. The first table is its facts; the second, the same signals a developer sees against the earners of its genre."}],
+  ["genre", {es:"Su género: ¿cómo es el negocio?", en:"Its genre: what is the business like?"},
+   {es:"<b>Cómo leerlo:</b> cada barra es un tramo del ranking de facturación del género y su altura, las valoraciones de la app típica de ese tramo. La línea naranja discontinua es la app: si está por debajo de la barra de su puesto, factura con menos usuarios de lo normal.",
+    en:"<b>How to read it:</b> each bar is a step of the genre's grossing chart and its height, the ratings of the typical app of that step. The dashed orange line is the app: if it is below the bar of its rank, it earns with fewer users than usual."}],
+  ["peers", {es:"Sus rivales directas", en:"Its direct rivals"},
+   {es:"<b>Cómo leerlo:</b> si la app está en un ranking, las apps que tiene justo encima y debajo; si no, las apps que facturan en su género con un tamaño parecido (▶ = la app). Compara tamaño, antigüedad, mantenimiento y cómo cobran. Pulsa una columna para ordenar.",
+    en:"<b>How to read it:</b> if the app is in a chart, the apps right above and below it; if not, the earners of its genre with a similar size (▶ = the app). Compare size, age, maintenance and how they charge. Click a column to sort."}],
+  ["factories", {es:"Fábricas de apps en su género", en:"App factories in its genre"},
+   {es:"<b>Cómo leerlo:</b> desarrolladores con 2 o más apps en los rankings de facturación que están en el género de la app: los compradores o competidores naturales.",
+    en:"<b>How to read it:</b> developers with 2 or more apps in the grossing charts that are present in the app's genre: its natural buyers or competitors."}],
+];
+const INV_EXAMPLES = /*INV_EXAMPLES*/[];
+// the investor's form: [id, kind, label es, label en, default]
+const INV_FIELDS = [
+  ["sep", "sep", "Dónde está", "Where it is"],
+  ["i_name", "text", "Nombre (opcional)", "Name (optional)", ""],
+  ["i_genre", "genre", "Género", "Genre", "Finance"],
+  ["i_rank_grossing", "number", "Puesto en el top de facturación de su género en EE. UU. (0 = no está)", "Rank in its genre's US top-grossing chart (0 = not in it)", 0],
+  ["i_rank_free", "number", "Puesto en el top de gratis (0 = no está)", "Rank in the top-free chart (0 = not in it)", 0],
+  ["sep", "sep", "Tamaño y mantenimiento", "Size and maintenance"],
+  ["i_ratings", "number", "Valoraciones en EE. UU.", "US ratings", 5000],
+  ["i_years", "number", "Años en la tienda", "Years on the store", 5],
+  ["i_days", "number", "Días desde la última actualización", "Days since the last update", 30],
+  ["sep", "sep", "Cómo cobra", "How it charges"],
+  ["i_price", "number", "Precio de descarga (USD, 0 = gratis)", "Download price (USD, 0 = free)", 0],
+  ["i_has_iap", "tri", "¿Compras dentro de la app?", "In-app purchases?", "unknown"],
+  ["i_iap_min", "number", "Compra más barata ($)", "Cheapest purchase ($)", 2.99],
+  ["i_iap_max", "number", "Compra más cara ($)", "Most expensive purchase ($)", 49.99],
+  ["i_has_ads", "tri", "¿Anuncios?", "Ads?", "unknown"],
+  ["sep", "sep", "Ficha de la tienda", "Store page"],
+  ["i_title_length", "number", "Caracteres del título", "Title characters", 25],
+  ["i_description_length", "number", "Caracteres de la descripción", "Description characters", 2000],
+  ["i_n_screenshots", "number", "Capturas de iPhone", "iPhone screenshots", 6],
+  ["i_n_languages", "number", "Idiomas", "Languages", 1],
+  ["i_size_mb", "number", "Tamaño (MB)", "Size (MB)", 100],
+];
+function buildInvForm(genres) {
+  const box = $("inv_form"); box.innerHTML = "";
+  const inp = 'style="font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%"';
+  for (const [id, kind, es, en, def] of INV_FIELDS) {
+    if (kind === "sep") { const d = document.createElement("div"); d.className = "sep"; d.dataset.es = es; d.dataset.en = en; d.textContent = es; box.appendChild(d); continue; }
+    const l = document.createElement("label");
+    const span = `<span data-es="${es}" data-en="${en}">${es}</span>`;
+    if (kind === "genre") l.innerHTML = span + `<select id="${id}">${genres.map(g => `<option>${g}</option>`).join("")}</select>`;
+    else if (kind === "tri") l.innerHTML = span + `<select id="${id}"><option value="unknown" data-es="No lo sé" data-en="I don't know">No lo sé</option><option value="yes" data-es="Sí" data-en="Yes">Sí</option><option value="no" data-es="No" data-en="No">No</option></select>`;
+    else l.innerHTML = span + `<input id="${id}" type="${kind}" ${kind === "number" ? 'min="0" step="any"' : ""} ${inp}>`;
+    box.appendChild(l);
+    $(id).value = def;
+  }
+}
+
+let lang = "es", tab = "dev", fn = null, timer = null;
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function themed(layout) {
+  const fg = css("--fg"), muted = css("--muted"), line = css("--line");
+  const out = Object.assign({}, layout, {font: Object.assign({}, layout.font, {color: fg}), autosize: true,
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)"});
+  for (const k of Object.keys(layout)) if (/^[xy]axis\d*$/.test(k)) {
+    const a = layout[k];
+    out[k] = Object.assign({}, a, {color: muted, gridcolor: line, zerolinecolor: line, linecolor: line});
+    if (a.title) out[k].title = Object.assign({}, a.title, {font: {color: muted, size: 12}});
+  }
+  if (out.title) out.title = Object.assign({}, out.title, {font: Object.assign({}, out.title.font, {color: fg})});
+  if (out.legend) out.legend = Object.assign({}, out.legend, {font: {color: fg}});
+  if (out.annotations) out.annotations = out.annotations.map(a => Object.assign({}, a, {font: Object.assign({}, a.font, {color: fg})}));
+  return out;
+}
+function draw(el, figJson) {
+  const f = JSON.parse(figJson);
+  (f.data || []).forEach(t => {
+    if (t.marker && t.marker.line && t.marker.line.color === "white") t.marker.line.color = css("--surface");
+    if (t.marker && t.marker.line && Array.isArray(t.marker.line.color)) t.marker.line.color = t.marker.line.color.map(c => c === "white" ? css("--surface") : c);
+    if (t.marker && t.marker.colorbar) t.marker.colorbar = Object.assign({}, t.marker.colorbar, {tickfont: {color: css("--muted")}, title: Object.assign({}, t.marker.colorbar.title, {font: {color: css("--muted")}})});
+  });
+  Plotly.react(el, f.data, themed(f.layout), {responsive: true, displayModeBar: false});
+}
+
+function table(tb) {
+  const wrap = document.createElement("div"); wrap.style.display = "grid"; wrap.style.gap = "6px";
+  if (tb.title) { const h = document.createElement("div"); h.className = "table-title"; h.textContent = tb.title; wrap.appendChild(h); }
+  const box = document.createElement("div"); box.className = "table-wrap";
+  const t = document.createElement("table");
+  let rows = tb.rows.slice(), dir = {};
+  const loc = lang === "es" ? "es-ES" : "en-US";
+  const cell = v => typeof v === "number" ? v.toLocaleString(loc, {maximumFractionDigits: 2}) : v;
+  const render = () => {
+    t.innerHTML = "<thead><tr>" + tb.columns.map((c, i) => `<th class="${tb.sortable ? "sort" : ""}" data-i="${i}">${c}</th>`).join("") + "</tr></thead>";
+    const body = document.createElement("tbody");
+    rows.forEach(r => { const tr = document.createElement("tr");
+      if (r[0] === "▶") { tr.style.fontWeight = 600; tr.style.background = "var(--accent-soft)"; }
+      r.forEach(v => { const td = document.createElement("td"); td.textContent = cell(v);
+        if (typeof v === "number") td.className = "num";
+        if (/^[🟢🔴⚪]$/u.test(v)) td.className = "big"; tr.appendChild(td); });
+      body.appendChild(tr); });
+    t.appendChild(body);
+    if (tb.sortable) t.querySelectorAll("th").forEach(th => th.onclick = () => {
+      const i = +th.dataset.i; dir[i] = !dir[i];
+      rows.sort((a, b) => (typeof a[i] === "number" ? a[i] - b[i] : String(a[i]).localeCompare(String(b[i]))) * (dir[i] ? -1 : 1));
+      render(); });
+  };
+  render(); box.appendChild(t); wrap.appendChild(box); return wrap;
+}
+
+function renderBlock(title, read, b) {
+  const sec = document.createElement("section"); sec.className = "block";
+  sec.innerHTML = `<h2></h2><p class="headline"></p><ul class="details"></ul>${read ? `<div class="read">${read[lang]}</div>` : ""}`;
+  sec.querySelector("h2").textContent = title[lang];
+  sec.querySelector(".headline").textContent = b.headline;
+  b.details.forEach(d => { const li = document.createElement("li"); li.textContent = d; sec.querySelector(".details").appendChild(li); });
+  const figs = [];
+  if (b.fig) { const p = document.createElement("div"); p.className = "plot"; sec.appendChild(p); figs.push([p, b.fig]); }
+  if (b.table) sec.appendChild(table(b.table));
+  if (b.extra_table) sec.appendChild(table(b.extra_table));
+  if (b.fig_more) {
+    const d = document.createElement("details"); d.className = "more";
+    d.innerHTML = `<summary></summary><div class="plot"></div>`; d.querySelector("summary").textContent = b.more_label;
+    sec.appendChild(d);
+    d.addEventListener("toggle", () => { if (d.open) draw(d.querySelector(".plot"), b.fig_more); });
+  }
+  return [sec, figs];
+}
+
+function devProfile() {
+  const n = id => parseFloat($(id).value);
+  const iap = $("has_iap").checked;
+  return {genre: $("genre").value, price: n("price") || 0, has_iap: iap, has_ads: $("has_ads").checked,
+    iap_min: iap ? n("iap_min") : null, iap_max: iap ? n("iap_max") : null,
+    title_length: n("title_length"), description_length: n("description_length"),
+    n_screenshots: n("n_screenshots"), n_languages: n("n_languages"), size_mb: n("size_mb")};
+}
+function invOptions() {
+  const n = id => { const v = parseFloat($(id).value); return isNaN(v) ? null : v; };
+  const tri = id => ({yes: true, no: false, unknown: null})[$(id).value];
+  const iap = tri("i_has_iap");
+  return {name: $("i_name").value.trim(), genre: $("i_genre").value, rank_grossing: n("i_rank_grossing"),
+    rank_free: n("i_rank_free"), ratings: n("i_ratings"), years: n("i_years"), days: n("i_days"), price: n("i_price") || 0,
+    has_iap: iap, has_ads: tri("i_has_ads"), iap_min: iap ? n("i_iap_min") : null, iap_max: iap ? n("i_iap_max") : null,
+    title_length: n("i_title_length"), description_length: n("i_description_length"),
+    n_screenshots: n("i_n_screenshots"), n_languages: n("i_n_languages"), size_mb: n("i_size_mb")};
+}
+function setInv(d) {
+  for (const [k, v] of Object.entries(d)) { const el = $("i_" + k); if (!el) continue;
+    el.value = typeof v === "boolean" ? (v ? "yes" : "no") : v === null ? (el.tagName === "SELECT" ? "unknown" : "") : v; }
+}
+function setProfile(p) {
+  for (const [k, v] of Object.entries(p)) { const el = $(k); if (!el) continue;
+    if (el.type === "checkbox") el.checked = !!v; else if (v != null) el.value = v; }
+}
+function syncLabels() {
+  const loc = lang === "es" ? "es-ES" : "en-US";
+  for (const id of ["title_length","description_length","n_screenshots","n_languages","size_mb"])
+    $("v_" + id).textContent = Number($(id).value).toLocaleString(loc);
+  $("iap_box").classList.toggle("hide", !$("has_iap").checked);
+}
+function setLang(l) {
+  lang = l; document.documentElement.lang = l;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.querySelectorAll("[data-es]").forEach(e => e.textContent = e.dataset[l]);
+  const box = $("examples"); box.innerHTML = "";
+  EXAMPLES.forEach(ex => { const b = document.createElement("button"); b.textContent = ex.name[lang];
+    b.onclick = () => { setProfile(ex.profile); syncLabels(); run(); }; box.appendChild(b); });
+  const ib = $("inv_examples"); ib.innerHTML = "";
+  INV_EXAMPLES.forEach(ex => { const b = document.createElement("button"); b.textContent = ex.name[lang];
+    b.onclick = () => { setInv(ex.data); run(); }; ib.appendChild(b); });
+  $("intro").textContent = INTRO[tab][lang];
+  syncLabels(); if (fn) run();
+}
+function setTab(t) {
+  tab = t;
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+  $("dev_inputs").classList.toggle("hide", t !== "dev"); $("inv_inputs").classList.toggle("hide", t !== "inv");
+  $("intro").textContent = INTRO[tab][lang];
+  if (fn) run();
+}
+
+function run() {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    const args = tab === "dev" ? devProfile() : invOptions();
+    const res = JSON.parse(fn(tab, JSON.stringify(args), lang));
+    const out = $("out"); out.innerHTML = "";
+    const all = [];
+    for (const [key, title, read] of (tab === "dev" ? DEV : INV)) {
+      if (!res[key]) continue;
+      const [sec, figs] = renderBlock(title, read, res[key]); out.appendChild(sec); all.push(...figs);
+    }
+    all.forEach(([el, f]) => draw(el, f));
+  }, 150);
+}
+
+async function main() {
+  const genres = Object.keys(STATS.genres).sort();
+  $("genre").innerHTML = genres.map(g => `<option>${g}</option>`).join("");
+  buildInvForm(genres); setInv(INV_EXAMPLES[0].data); setLang("es");
+  setProfile(EXAMPLES[0].profile); syncLabels();
+  try {
+    const py = await loadPyodide();
+    await py.loadPackage(["numpy", "micropip"]);
+    await py.runPythonAsync(`import micropip\nawait micropip.install("plotly==5.24.1")`);
+    py.FS.writeFile("functions_dashboard.py", PY_SOURCE);
+    py.globals.set("STATS_JSON", JSON.stringify(STATS));
+    py.runPython(`
+import json, sys
+sys.path.insert(0, ".")
+import functions_dashboard as fdb
+STATS = json.loads(STATS_JSON)
+def _ser(b):
+    return {"headline": b["headline"], "details": b["details"], "table": b["table"], "more_label": b["more_label"],
+            "extra_table": b.get("extra_table"),
+            "fig": b["fig"].to_json() if b["fig"] is not None else None,
+            "fig_more": b["fig_more"].to_json() if b["fig_more"] is not None else None}
+def dashboard(tab, args_json, lang):
+    args = json.loads(args_json)
+    r = fdb.where_is_your_app(STATS, args, lang) if tab == "dev" else fdb.investor_view(STATS, args, lang)
+    return json.dumps({k: _ser(b) for k, b in r.items()})
+`);
+    fn = py.globals.get("dashboard");
+    $("status").classList.add("hide");
+    run();
+  } catch (e) {
+    $("status").textContent = (lang === "es" ? "No se pudo cargar Python en el navegador: " : "Could not load Python in the browser: ") + e;
+  }
+}
+document.querySelector("aside").addEventListener("input", () => { syncLabels(); if (fn) run(); });
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => fn && run());
+main();
+</script>
+</body>
+</html>

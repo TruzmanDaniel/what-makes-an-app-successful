@@ -14,6 +14,7 @@ Deeper looks at success, using data that 2.2 did not use: Play reviews, Apple ve
 | [`2.6_developers_portfolio.ipynb`](2.6_developers_portfolio.ipynb) | *Planned.* Does the developer (experience, previous hit, focus, number of apps) go with the app's success? | full portfolio by `artistId` (App Store lookup, ~2,700 developers) |
 | [`2.8_map_by_genres.ipynb`](2.8_map_by_genres.ipynb) | Where should a new app compete? Genre opportunity map: supply, demand, chance of success for recent launches, quality bar, concentration | Apple catalogue (weighted) + Play installs for the rating propensity |
 | [`2.9_revenue_drivers.ipynb`](2.9_revenue_drivers/2.9_revenue_drivers.ipynb) | What separates the apps that **earn** from the ones that only get **downloaded**, and how do they make the money? | `chart_ranks` (US top-grossing 1,200 + top-free 1,199, 12 genres), Play listing of the same apps, `similar_apps` (21.5k links) |
+| [`2.9.1_dashboard/`](2.9_revenue_drivers/2.9.1_dashboard/README.md) | Dashboard of 2.9 (Streamlit-ready + HTML preview). **Developer** tab: does my app look like the apps that earn in my genre? **Investor** tab: what does the data of an app I want to buy say? | the 2.9 chart apps (`dashboard_apps.csv`) |
 | [`2.10_ios_vs_android.ipynb`](2.10_ios_vs_android.ipynb) | iOS or Android first? In which genres and with which characteristics do apps do better on each store? Where does *your* app fall, and which store does it fit better (model)? | `cross_store_apps` (7,065 apps with ≥ 10 ratings in both stores) |
 | [`functions_extended.py`](functions_extended.py) | Feature builders: review aggregation, topic naming, release-note classifier, cadence rates, description features, cross-store text similarity | |
 | [`functions_store_fit.py`](functions_store_fit.py) | 2.10 for the dashboard: gap table, plotly charts, `where_is_your_app(profile, d)`, `fit_store_model` / `predict_store_fit` (input: the app's characteristics) | |
@@ -82,7 +83,7 @@ Checks: the chart genre equals the app's primary genre for 100 % of the apps, so
 
 **Results pages.** [`2.9_revenue_results_en.html`](2.9_revenue_drivers/2.9_revenue_results_en.html) and [`2.9_revenue_results_es.html`](2.9_revenue_drivers/2.9_revenue_results_es.html) (Spanish) show every chart with a "how to read it" guide and plain-language takeaways. Typical app (median): A has 11,784 US ratings vs 86,166 for C and 163,212 for B; title 27 vs 23 characters; description 2,468 vs 1,835 characters; rating ≈ 4.7 in all three groups.
 
-**For the dashboard.** Every chart is saved as plotly JSON (`2.9_revenue_drivers/output/2.9_*.json`, load with `plotly.io.read_json`) next to the table behind it (`2.9_revenue_drivers/output/2.9_*.csv`). Next steps: functions that place a new app on these charts from its characteristics, then (if there is time) a classifier A vs C with pre-launch variables only.
+**For the dashboard.** Every chart is saved as plotly JSON (`2.9_revenue_drivers/output/2.9_*.json`, load with `plotly.io.read_json`) next to the table behind it (`2.9_revenue_drivers/output/2.9_*.csv`). The dashboard itself is in [`2.9_revenue_drivers/2.9.1_dashboard/`](2.9_revenue_drivers/2.9.1_dashboard/README.md) (developer and investor tabs). Next step (if there is time): a classifier A vs C with pre-launch variables only.
 
 ## Caveats
 
