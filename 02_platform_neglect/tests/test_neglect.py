@@ -81,4 +81,4 @@ def test_charts_build_from_saved_tables(tmp_path):
     assert len(charts.gap_chart(t["groups"]).data) == 1
     assert len(charts.lag_curve(t["lag_curve"]).data) == 2
     assert len(charts.counts_table(t["genre_counts"]).data) == 1
-    assert json.loads((tmp_path / "groups.json").read_text())[1]["group"] == "Android neglected"
+    assert json.loads((tmp_path / "groups.json").read_text(encoding="utf-8"))[1]["group"] == "Android neglected"

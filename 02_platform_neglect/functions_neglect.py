@@ -147,10 +147,10 @@ def save_table(df, name, out=None):
     out = Path(out or OUT)
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / f"{name}.csv", index=False)
-    (out / f"{name}.json").write_text(df.to_json(orient="records", indent=1, force_ascii=False))
+    (out / f"{name}.json").write_text(df.to_json(orient="records", indent=1, force_ascii=False), encoding="utf-8")
 
 
 def save_results(values, out=None):
     out = Path(out or OUT)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "results.json").write_text(json.dumps(values, indent=2, default=lambda v: v.item() if hasattr(v, "item") else str(v)))
+    (out / "results.json").write_text(json.dumps(values, indent=2, default=lambda v: v.item() if hasattr(v, "item") else str(v)), encoding="utf-8")
