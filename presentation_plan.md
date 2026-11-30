@@ -58,6 +58,33 @@ it into a tool that tells you where your app stands."*
 
 ---
 
+## The dashboard (`04_dashboard`)
+
+Same pages as the acts. The slides tell the story once; the dashboard lets each client **apply it to their app and
+genre**. Pages 1–4 are **the report** (the same for everyone, what we show in the talk); page 5 is **the product** (the
+only personalised page, what a client would pay for). The live demo goes straight to page 5, with one "before launch"
+and one "to buy" example ready.
+
+| Page | Question | Charts | What the user can change | Status |
+|---|---|---|---|---|
+| **1 · The market** | How hard is it? | Concentration: top 1 % = 95 % of ratings (2.2) · launches vs successes per year (2.8) · success quadrants (3.1) · glossary box with the 3 success measures | store (App Store / Google Play) | Quadrants exist (`03_graph_analysis/output/interactive/Q_quadrants.html`). **To build:** concentration (2.2 saves no outputs) and launches per year (only a table today: `2.8_genre_launches.csv`) |
+| **2 · Where to compete** | Which genre, which store? | Chance of success by genre with confidence intervals (2.8) · genres over-represented among winners (2.2) · iOS vs Android, only the 5 genres that hold up (2.10) | **highlight my genre** | 2.10 exists (`2.10_genre.json`). **To build:** 2.8 bars from `2.8_genre_map.csv`; save the 2.2 genre chart |
+| **3 · How to win users** | What earns good ratings? | Complaints that sink the rating vs ads (2.3) · neglecting a store, slopegraph for all genres (2.7) · one line: top apps update monthly (2.4) | nothing: genre filters here would show noise (e.g. 2.7 is not clear within Games) | Exist: `2.3_topic_gap.png`, `02_platform_neglect/output/preview/slopegraph.html`, `gap_by_group.html` |
+| **4 · How to make money** | What separates the earners? | ★ Two ways to earn (2.9.4) · what moves an app up or down (2.9.4) | **pick a genre** on the main chart | **Ready:** `2.9.4_two_ways.json`, `2.9.4_what_pushes.json`, `fig_two_ways` for the genre filter |
+| **5 · Benchmark your app** (the product) | Where does **my** app stand? | Your app on the main chart + what pushes it (2.9.4) · your genre's 2.8 row (chance of success, competition) · the 2.10 store fit as a hint only | **the app's data**; switch *before launch* / *to buy* (with ratings, orange star) | Score and chart ready (`block_main`). **To build:** join it with the 2.8 row and the 2.10 hint (Dani) |
+
+**Not in the dashboard:**
+- The Simulator's toy rule shown as "chance of success": it breaks our "associations, not effects" rule. Replaced by
+  "Benchmark your app", which says *"looks X % like the apps that earn"*.
+- Overview's "Truly successful by genre": almost the same in every genre by construction of the label.
+- 2.8 quadrant names and opportunity score (Medical as "blue ocean" with ~99 % concentration), and the lens toggle. The
+  bubble map can stay as a folded extra at most.
+- The 2.10 model and its "76 % Android" (AUC 0.63 is too weak to show as a result).
+- 2.5, 2.6, graphs G2–G6, the 2.9.1 beta blocks.
+- The global store filter on Apple-only pages (2.8, 2.9), and Market cohorts that do not match 2.8's.
+
+---
+
 ## Suggested split (≈ 5 min each)
 
 | Who | Part |
@@ -72,8 +99,8 @@ it into a tool that tells you where your app stands."*
 ## To decide as a team
 
 - [ ] Agree on what stays out (above). Nothing gets deleted; it just goes to the appendix.
-- [ ] Rebuild `04_dashboard` pages around the 4 acts, and replace the Simulator's toy rule with "Benchmark your app"
-      (2.9.4 score + the genre's 2.8 row + the 2.10 store hint).
+- [ ] Rebuild `04_dashboard` pages around the 4 acts (see *The dashboard* above), and replace the Simulator's toy rule
+      with "Benchmark your app" (2.9.4 score + the genre's 2.8 row + the 2.10 store hint).
 - [ ] 2.8: build the success-rate bar chart with confidence intervals and the launches-vs-successes-per-year chart
       (today only tables).
 - [ ] 2.2: save its key charts to an `output/` folder (today they only live inside the notebook).
