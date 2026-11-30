@@ -6,9 +6,15 @@ The dashboard must load fast, so it never touches the full project data. This sc
   dashboard_apps.csv     one row per chart app: genre, group, chart ranks, how it charges, price range, listing
                          variables, and (investor tab / targets only) US ratings, years on the store, days since update
   dashboard_genres.csv   one row per genre: the numbers behind the money map (copied from ../output)
+  dashboard_model.json   the developer model of 2.9.2 (logistic, scored in plain Python) for the main chart
+
+Run 2.9.2_ml_model.ipynb first: dashboard_apps.csv gets each app's `score` (likeness to the earners) from
+../2.9.2_ml_model/output/2.9.2_two_ways.csv. Without it the main chart is skipped.
 """
 import sys
 from pathlib import Path
+
+import shutil
 
 import pandas as pd
 
@@ -30,6 +36,11 @@ def main():
     iap = fd.load_table("apps_iap", "apple").query("country == 'us'")
     groups = groups.merge(fr.subscription_flags(iap), left_on="trackId", right_index=True, how="left")
     apps = fr.add_profile(groups, apple).merge(apple[["trackId", "artistName"]], on="trackId", how="left")[KEEP]
+    ml_out = HERE.parent / "2.9.2_ml_model" / "output"
+    if (ml_out / "2.9.2_two_ways.csv").exists():
+        scores = pd.read_csv(ml_out / "2.9.2_two_ways.csv")[["trackId", "score"]]
+        apps = apps.merge(scores, on="trackId", how="left")
+        shutil.copy(ml_out / "2.9.2_model_developer.json", HERE / "dashboard_model.json")
     apps.to_csv(HERE / "dashboard_apps.csv", index=False)
     genres = pd.read_csv(fr.OUT / "2.9_genre_money.csv")
     genres.to_csv(HERE / "dashboard_genres.csv", index=False)

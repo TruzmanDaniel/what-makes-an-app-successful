@@ -57,6 +57,8 @@ th.sort { cursor:pointer } th.sort:hover { color:var(--accent) }
 td.num { text-align:right; white-space:nowrap }
 tr:last-child td { border-bottom:0 }
 .big { font-size:1.25rem }
+.beta { border-top:2px dashed var(--line); padding-top:14px; color:var(--muted, #8e8e93); font-size:.9rem }
+.beta b { color:var(--fg); margin-right:6px }
 #status { background:var(--accent-soft); border-radius:10px; padding:14px 16px }
 .hide { display:none !important }
 @media (max-width:860px) { .app { grid-template-columns:1fr } aside { position:static; height:auto; border-right:0;
@@ -103,7 +105,7 @@ tr:last-child td { border-bottom:0 }
     <h1 data-es="¿Qué hace que una app facture?" data-en="What makes an app earn money?">¿Qué hace que una app facture?</h1>
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="dev" aria-selected="true" data-es="Desarrollador: ¿mi app se parece a las que facturan?" data-en="Developer: does my app look like the earners?">Desarrollador: ¿mi app se parece a las que facturan?</button>
-      <button role="tab" data-tab="inv" aria-selected="false" data-es="Inversor: ¿dónde entro y qué apps miro?" data-en="Investor: where do I enter and which apps do I look at?">Inversor: ¿dónde entro y qué apps miro?</button>
+      <button role="tab" data-tab="inv" aria-selected="false" data-es="Inversor: ¿compro esta app?" data-en="Investor: should I buy this app?">Inversor: ¿compro esta app?</button>
     </div>
     <p class="details" style="padding:0" id="intro"></p>
   </header>
@@ -127,6 +129,10 @@ const INTRO = {
 
 // [key, title, how-to-read]
 const DEV = [
+  ["main", {es:"Dos formas de ganar dinero: ¿dónde cae tu app?", en:"Two ways to earn: where does your app fall?"},
+   {es:"<b>Cómo leerlo:</b> cada punto es una app de los rankings de EE. UU. de este género: morado = solo factura, azul = factura y se descarga, verde = solo se descarga; los puntos grandes son la app típica de cada grupo. Hacia la derecha, más audiencia; hacia arriba, más se parece a las que facturan por cómo cobra y por su ficha. Lo que separa a las que facturan es la altura, no lo grande que sean. Tu app, en naranja.",
+    en:"<b>How to read it:</b> each dot is a US chart app of this genre: purple = only earns, blue = earns and is downloaded, green = only downloaded; the big dots are the typical app of each group. Further right, more audience; higher, more like the earners in how it charges and its store page. What sets the earners apart is the height, not how big they are. Your app is orange."}],
+  ["__beta__"],
   ["summary", {es:"Resumen: tus señales", en:"Summary: your signals"},
    {es:"<b>Cómo leerlo:</b> 🟢 = se parece a las que facturan; 🔴 = se parece a las que solo se descargan; ⚪ = en eso no hay diferencia clara entre los dos grupos, o hay muy pocas apps para comparar. Cada señal dice por qué.",
     en:"<b>How to read it:</b> 🟢 = like the earners; 🔴 = like the apps that are only downloaded; ⚪ = no clear difference between the two groups there, or too few apps to compare. Every signal says why."}],
@@ -144,6 +150,10 @@ const DEV = [
     en:"<b>How to read it:</b> each row compares your app with the typical earner and the typical only-downloaded app (the median). We give a verdict only where the two groups clearly differ in your genre; otherwise there is nothing to say."}],
 ];
 const INV = [
+  ["main", {es:"Dos formas de ganar dinero: ¿dónde cae esta app?", en:"Two ways to earn: where does this app fall?"},
+   {es:"<b>Cómo leerlo:</b> cada punto es una app de los rankings de EE. UU. de este género: morado = solo factura, azul = factura y se descarga, verde = solo se descarga; los puntos grandes son la app típica de cada grupo. Hacia la derecha, más audiencia; hacia arriba, más se parece a las que facturan por cómo cobra y por su ficha. Lo que separa a las que facturan es la altura, no lo grande que sean. La app, como estrella naranja: abajo a la derecha = mucha audiencia que no cobra como las que facturan, la oportunidad de quien compra.",
+    en:"<b>How to read it:</b> each dot is a US chart app of this genre: purple = only earns, blue = earns and is downloaded, green = only downloaded; the big dots are the typical app of each group. Further right, more audience; higher, more like the earners in how it charges and its store page. What sets the earners apart is the height, not how big they are. The app is the orange star: bottom right = a big audience that does not charge like the earners, the buyer's opportunity."}],
+  ["__beta__"],
   ["app", {es:"La app: ¿qué dicen sus datos?", en:"The app: what does its data say?"},
    {es:"<b>Cómo leerlo:</b> la frase de arriba dice dónde está la app; la lista, qué podría mejorar quien la compre (monetización sin explotar, precios bajos, falta de mantenimiento) y si factura mucho o poco para su tamaño. La primera tabla son sus datos; la segunda, las mismas señales que ve un desarrollador frente a las que facturan en su género.",
     en:"<b>How to read it:</b> the sentence at the top says where the app stands; the list, what a buyer could improve (untapped monetisation, low prices, lack of maintenance) and whether it earns a lot or a little for its size. The first table is its facts; the second, the same signals a developer sees against the earners of its genre."}],
@@ -331,6 +341,12 @@ function run() {
     const out = $("out"); out.innerHTML = "";
     const all = [];
     for (const [key, title, read] of (tab === "dev" ? DEV : INV)) {
+      if (key === "__beta__") {
+        const h = document.createElement("div"); h.className = "beta";
+        h.innerHTML = lang === "es" ? "<b>Más detalle · beta</b> Los bloques de abajo miran cada cosa por separado. Son reglas simples, no el modelo de arriba."
+                                    : "<b>More detail · beta</b> The blocks below look at each thing on its own. They are simple rules, not the model above.";
+        out.appendChild(h); continue;
+      }
       if (!res[key]) continue;
       const [sec, figs] = renderBlock(title, read, res[key]); out.appendChild(sec); all.push(...figs);
     }
@@ -362,7 +378,7 @@ def _ser(b):
 def dashboard(tab, args_json, lang):
     args = json.loads(args_json)
     r = fdb.where_is_your_app(STATS, args, lang) if tab == "dev" else fdb.investor_view(STATS, args, lang)
-    return json.dumps({k: _ser(b) for k, b in r.items()})
+    return json.dumps({k: _ser(b) for k, b in r.items() if b})
 `);
     fn = py.globals.get("dashboard");
     $("status").classList.add("hide");

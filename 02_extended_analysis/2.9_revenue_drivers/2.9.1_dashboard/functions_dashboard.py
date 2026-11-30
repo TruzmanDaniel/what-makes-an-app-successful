@@ -4,10 +4,11 @@ Two kinds of client, two tabs:
 
   DEVELOPER  "Does my app look like the apps that EARN in my genre (A, only top-grossing) or like the ones that
              are ONLY DOWNLOADED (C, only top-free)?"            -> where_is_your_app(stats, profile, lang)
-             summary · 1 your genre (target ladder) · 2 how you charge · 3 your prices · 4 your store page
+             MAIN: two ways to earn (audience vs likeness to the earners, model 2.9.2)
+             beta: summary · 1 your genre (target ladder) · 2 how you charge · 3 your prices · 4 your store page
   INVESTOR   "I am thinking of buying THIS app: what does the data say?" (e.g. a Bending Spoons-style buyer)
                                                                  -> investor_view(stats, options, lang)
-             one app the investor wants to buy: the app · its genre · its rivals · factories in its genre
+             one app the investor wants to buy: MAIN chart · beta: the app · its genre · its rivals · factories
 
 Layers (same style as functions_store_fit.py, 2.10):
   1. market   load_data() + market_stats(): all the numbers, small and JSON-serialisable (computed once)
@@ -50,6 +51,60 @@ LISTING = {
 DOT = {"yes": "🟢", "no": "🔴", "same": "⚪", "few": "⚪"}
 
 # ---------------------------------------------------------------- texts (es / en)
+# texts of the main chart (merged into T below)
+TM = {
+    "en": {
+        "two_title": "Two ways to earn: {g}",
+        "two_x": "audience: US ratings (log scale)", "two_y": "looks like the earners (%)",
+        "two_hover": "%{customdata}<br>%{x:,.0f} ratings · %{y:.0f} % like the earners<extra></extra>",
+        "two_median": "typical {grp}",
+        "two_entry": "entry to the grossing chart ({e} ratings)",
+        "two_q": ["EARNS SMALL", "EARNS BIG", "NEITHER", "BIG AUDIENCE, DOES NOT CHARGE LIKE THE EARNERS"],
+        "two_you_line": "{n}: {p} %",
+        "main_head_dev": "{n} looks {p} % like the apps that earn in {g}: {verdict}.",
+        "main_head_inv": "{n} looks {p} % like the apps that earn in {g}, with {r} US ratings: {zone}.",
+        "main_verdict": {"high": "it sits with the earners", "mid": "halfway between earners and download-only apps",
+                    "low": "it sits with the apps that are only downloaded"},
+        "zone": {"small": "it earns small (charges like the earners without a big audience)",
+                 "big": "it earns big (charges like the earners and has a big audience)",
+                 "untapped": "a big audience that does not charge like the earners: monetisation to unlock",
+                 "neither": "neither a big audience nor a way of charging like the earners"},
+        "main_up": "Pushes it towards the earners: {x}.", "main_down": "Pulls it towards the download-only apps: {x}.",
+        "main_none": "nothing stands out",
+        "main_note": "The height is a likeness, not a chance of earning: model 2.9.2 tells an earner from a download-only "
+                     "app in 88 of 100 pairs, and only compares apps that are already in a US top 100.",
+        "push": {"charging": "how it charges (in-app purchases and their prices)", "ads": "ads",
+                 "size_mb": "size", "description_length": "description length", "title_length": "title length",
+                 "n_languages": "languages", "n_screenshots_iphone": "screenshots"},
+    },
+    "es": {
+        "two_title": "Dos formas de ganar dinero: {g}",
+        "two_x": "audiencia: valoraciones en EE. UU. (escala log)", "two_y": "se parece a las que facturan (%)",
+        "two_hover": "%{customdata}<br>%{x:,.0f} valoraciones · %{y:.0f} % parecida a las que facturan<extra></extra>",
+        "two_median": "típica {grp}",
+        "two_entry": "entrada al top de facturación ({e} valoraciones)",
+        "two_q": ["GANA SIENDO PEQUEÑA", "GANA SIENDO GRANDE", "NI LO UNO NI LO OTRO",
+                  "MUCHA AUDIENCIA, NO COBRA COMO LAS QUE FACTURAN"],
+        "two_you_line": "{n}: {p} %",
+        "main_head_dev": "{n} se parece en un {p} % a las apps que facturan en {g}: {verdict}.",
+        "main_head_inv": "{n} se parece en un {p} % a las apps que facturan en {g}, con {r} valoraciones en EE. UU.: "
+                         "{zone}.",
+        "main_verdict": {"high": "está con las que facturan", "mid": "a medio camino entre las que facturan y las que solo "
+                    "se descargan", "low": "está con las que solo se descargan"},
+        "zone": {"small": "gana siendo pequeña (cobra como las que facturan sin una gran audiencia)",
+                 "big": "gana siendo grande (cobra como las que facturan y tiene mucha audiencia)",
+                 "untapped": "mucha audiencia que no cobra como las que facturan: monetización por explotar",
+                 "neither": "ni tiene mucha audiencia ni cobra como las que facturan"},
+        "main_up": "La acerca a las que facturan: {x}.", "main_down": "La acerca a las que solo se descargan: {x}.",
+        "main_none": "nada destaca",
+        "main_note": "La altura es un parecido, no la probabilidad de facturar: el modelo 2.9.2 distingue una app que "
+                     "factura de una que solo se descarga en 88 de cada 100 parejas, y solo compara apps que ya están "
+                     "en un top 100 de EE. UU.",
+        "push": {"charging": "cómo cobra (compras dentro y sus precios)", "ads": "los anuncios", "size_mb": "el tamaño",
+                 "description_length": "el largo de la descripción", "title_length": "el largo del título",
+                 "n_languages": "los idiomas", "n_screenshots_iphone": "las capturas"},
+    },
+}
 T = {
     "en": {
         "group": {"A": "Only earn", "B": "Earn and download", "C": "Only download", None: "In no chart",
@@ -369,6 +424,10 @@ T = {
 
 
 # ---------------------------------------------------------------- small helpers
+for _l in T:
+    T[_l].update(TM[_l])
+
+
 def fmt(x, lang="en", dec=0):
     """Number with the separators of the language (es: 11.784,5 / en: 11,784.5)."""
     if x is None or (isinstance(x, float) and math.isnan(x)):
@@ -436,16 +495,19 @@ def _clean(o):
 
 # ---------------------------------------------------------------- 1. market
 def load_data(folder=HERE):
-    """The two small files written by build_dashboard_data.py."""
+    """The files written by build_dashboard_data.py: apps, genres and the 2.9.2 model (None if missing)."""
+    import json
     import pandas as pd                       # only here, so the views also run without pandas (HTML preview)
-    return pd.read_csv(folder / "dashboard_apps.csv"), pd.read_csv(folder / "dashboard_genres.csv")
+    f = folder / "dashboard_model.json"
+    model = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+    return pd.read_csv(folder / "dashboard_apps.csv"), pd.read_csv(folder / "dashboard_genres.csv"), model
 
 
 def _sorted(s, dec=2):
     return sorted(round(float(v), dec) for v in s.dropna())
 
 
-def market_stats(apps, genres):
+def market_stats(apps, genres, model=None):
     """Everything both tabs need, computed once (cache it in Streamlit, or save it as JSON for the preview).
 
     Per genre: charging models, purchase prices and listing variables of each group (as sorted lists, so any
@@ -454,7 +516,7 @@ def market_stats(apps, genres):
     Overall: app factories (developers with >= 2 grossing apps) and the grossing apps for the "apps to look at" list.
     """
     from scipy.stats import mannwhitneyu
-    out = {"genres": genres.set_index("genre").to_dict("index"),
+    out = {"model": model, "genres": genres.set_index("genre").to_dict("index"),
            "genre_order": genres.sort_values("entry_ratings")["genre"].tolist(), "by_genre": {}}
     gross = apps[apps["rank_grossing"].notna()].copy()
     gross["band"] = [next(i for i, (a, b) in enumerate(BANDS) if a <= r <= b) for r in gross["rank_grossing"]]
@@ -476,6 +538,10 @@ def market_stats(apps, genres):
         bg["ladder"] = [{"band": i, "median": band_median.get((g, i), float("nan")),
                          "n": int((gg["band"] == i).sum())} for i in range(len(BANDS))]
         bg["days_earners"] = float(gg["days_since_update_us"].median())
+        if "score" in d:                                              # main chart: [name, group, ratings, score]
+            pts = d.dropna(subset=["score"])
+            bg["points"] = [[r.trackName, r.group, max(float(r.userRatingCount_us), 1.0), round(float(r.score), 4)]
+                            for r in pts.itertuples()]
         bench = gg[(gg["group"] == "A") & (gg["rank_grossing"] <= 50)].nsmallest(5, "userRatingCount_us")
         bg["bench"] = [[r.trackName, int(r.rank_grossing), int(r.userRatingCount_us)] for r in bench.itertuples()]
         out["by_genre"][g] = bg
@@ -558,6 +624,121 @@ def fig_genre_map(stats, highlight=None, lang="en"):
     fig.update_xaxes(type="log", title=t["map_x"])
     fig.update_yaxes(type="log", title=t["map_y"])
     return _layout(fig, t["map_title"], 480)
+
+
+# ---------------------------------------------------------------- MAIN: two ways to earn
+PUSH_OF = {"price_us": "charging", "has_iap_google": "charging", "iap_min_google": "charging",
+           "iap_max_google": "charging", "has_ads_google": "ads", "size_mb": "size_mb",
+           "description_length": "description_length", "title_length": "title_length", "n_languages": "n_languages",
+           "n_screenshots_iphone": "n_screenshots_iphone"}
+
+
+def model_input(rec):
+    """A developer profile or an investor record -> the variables of the 2.9.2 model (None = unknown)."""
+    iap = rec.get("has_iap")
+    num = lambda v: None if v is None or (isinstance(v, float) and math.isnan(v)) else float(v)
+    return {"genre": rec["genre"], "price_us": num(rec.get("price")) or 0.0,
+            "has_iap_google": None if iap is None else float(bool(iap)),
+            "has_ads_google": None if rec.get("has_ads") is None else float(bool(rec["has_ads"])),
+            "iap_min_google": num(rec.get("iap_min")) if iap else None,
+            "iap_max_google": num(rec.get("iap_max")) if iap else None,
+            "title_length": num(rec.get("title_length")), "description_length": num(rec.get("description_length")),
+            "n_screenshots_iphone": num(rec.get("n_screenshots")), "n_languages": num(rec.get("n_languages")),
+            "size_mb": num(rec.get("size_mb"))}
+
+
+def model_score(spec, x):
+    """Same as functions_ml.score (2.9.2): likeness to the earners and each variable's push, in plain Python."""
+    z = spec["intercept"] + spec["genre"].get(x.get("genre"), 0.0)
+    pushes = {}
+    for v in spec["num"]:
+        val = x.get(v["var"])
+        missing = val is None or (isinstance(val, float) and math.isnan(val))
+        val = v["fill"] if missing else (math.log1p(float(val)) if v["log"] else float(val))
+        p = v["coef"] * (val - v["mean"]) / v["scale"]
+        if v["miss_scale"]:
+            p += v["miss_coef"] * ((1.0 if missing else 0.0) - v["miss_mean"]) / v["miss_scale"]
+        pushes[v["var"]] = p
+        z += p
+    return 1 / (1 + math.exp(-z)), pushes
+
+
+def fig_two_ways(points, lang="en", entry=None, app=None, title=None, height=520):
+    """THE chart of 2.9: every chart app as a dot, audience (x, US ratings) vs likeness to the earners (y, %).
+
+    points: [name, group, ratings, score] lists. entry: ratings to enter the grossing chart (vertical line).
+    app: {"name", "score", "ratings" (None for an app not launched: drawn as a horizontal orange line)}.
+    """
+    t = T[lang]
+    fig = go.Figure()
+    for grp in "CAB":
+        pts = [p for p in points if p[1] == grp]
+        if not pts:
+            continue
+        name = t["group"][grp]
+        fig.add_trace(go.Scatter(x=[p[2] for p in pts], y=[100 * p[3] for p in pts], mode="markers", name=name,
+                                 marker=dict(color=GROUP_COLOR[grp], size=7, opacity=0.55),
+                                 customdata=[p[0] for p in pts], hovertemplate=t["two_hover"]))
+        xs, ys = sorted(p[2] for p in pts), sorted(100 * p[3] for p in pts)
+        fig.add_trace(go.Scatter(x=[quantile(xs, .5)], y=[quantile(ys, .5)], mode="markers", showlegend=False,
+                                 marker=dict(color=GROUP_COLOR[grp], size=20, line=dict(color="black", width=1.5)),
+                                 hovertemplate=t["two_median"].format(grp=name.lower()) + "<extra></extra>"))
+    lo = min([p[2] for p in points] + ([app["ratings"]] if app and app.get("ratings") else [])) / 2
+    hi = max([p[2] for p in points] + ([app["ratings"]] if app and app.get("ratings") else [])) * 2
+    fig.add_hline(y=50, line_dash="dot", line_color=GREY)
+    if entry:
+        fig.add_vline(x=entry, line_dash="dot", line_color=GREY)
+        fig.add_annotation(x=math.log10(entry), y=1, yref="paper", text=t["two_entry"].format(e=fmt(entry, lang)),
+                           showarrow=False, xanchor="left", yanchor="top", xshift=4, font=dict(size=10, color=GREY))
+    for (x, y, xa, ya), q in zip([(0, 1, "left", "top"), (1, 1, "right", "top"), (0, 0, "left", "bottom"),
+                                  (1, 0, "right", "bottom")], t["two_q"]):
+        fig.add_annotation(x=x, y=y, xref="paper", yref="paper", text=f"<b>{q}</b>", showarrow=False, xanchor=xa,
+                           yanchor=ya, font=dict(size=10, color=GREY), yshift=-18 if ya == "top" else 0)
+    if app is not None:
+        label = t["two_you_line"].format(n=app["name"], p=round(100 * app["score"]))
+        if app.get("ratings"):
+            fig.add_trace(go.Scatter(x=[app["ratings"]], y=[100 * app["score"]], mode="markers+text", text=[label],
+                                     textposition="top center", textfont=dict(color=YOU, size=13), showlegend=False,
+                                     marker=dict(color=YOU, size=18, symbol="star", line=dict(color="black", width=1)),
+                                     hoverinfo="skip"))
+        else:
+            fig.add_hline(y=100 * app["score"], line_color=YOU, line_width=3, line_dash="dash")
+            fig.add_annotation(x=0.5, xref="paper", y=100 * app["score"], text=f"<b>{label}</b>", showarrow=False,
+                               xanchor="center", yanchor="bottom" if app["score"] < 0.85 else "top",
+                               font=dict(color=YOU, size=13), bgcolor="rgba(255,159,10,0.15)")
+    fig.update_xaxes(type="log", title=t["two_x"], range=[math.log10(lo), math.log10(hi)])
+    fig.update_yaxes(title=t["two_y"], range=[-4, 108])
+    fig.update_layout(legend=dict(orientation="h", y=-0.18))
+    return _layout(fig, title, height)
+
+
+def block_main(stats, rec, lang="en", investor=False):
+    """MAIN block (both tabs): where the app falls in the two ways to earn, and what pushes it up or down."""
+    t, g = T[lang], rec["genre"]
+    spec, pts = stats.get("model"), stats["by_genre"][g].get("points")
+    if not spec or not pts:
+        return None
+    p, push = model_score(spec, model_input(rec))
+    grouped = {}
+    for var, v in push.items():
+        if var in PUSH_OF:
+            grouped[PUSH_OF[var]] = grouped.get(PUSH_OF[var], 0.0) + v
+    name = rec.get("name") or (t["app_default"] if investor else t["group"]["you"])
+    ups = [t["push"][k] for k, v in sorted(grouped.items(), key=lambda kv: -kv[1]) if v > 0.15][:3]
+    downs = [t["push"][k] for k, v in sorted(grouped.items(), key=lambda kv: kv[1]) if v < -0.15][:3]
+    entry = stats["genres"][g]["entry_ratings"]
+    ratings = rec.get("ratings") if investor else None
+    if ratings:
+        zone = ("big" if ratings >= entry else "small") if p >= 0.5 else ("untapped" if ratings >= entry else "neither")
+        head = t["main_head_inv"].format(n=name, p=round(100 * p), g=g, r=fmt(ratings, lang), zone=t["zone"][zone])
+    else:
+        verdict = "high" if p >= 0.6 else "mid" if p >= 0.4 else "low"
+        head = t["main_head_dev"].format(n=name, p=round(100 * p), g=g, verdict=t["main_verdict"][verdict])
+    details = [t["main_up"].format(x=", ".join(ups) or t["main_none"]),
+               t["main_down"].format(x=", ".join(downs) or t["main_none"]), t["main_note"]]
+    fig = fig_two_ways(pts, lang, entry=entry, app={"name": name, "score": p, "ratings": ratings},
+                       title=t["two_title"].format(g=g))
+    return _block(head, details, fig=fig)
 
 
 def _genre_facts(stats, g, lang):
@@ -754,7 +935,8 @@ def block_summary(blocks, profile, lang="en"):
 
 def where_is_your_app(stats, profile, lang="en"):
     """Developer tab: summary + four blocks for one app (see the module docstring for the block format)."""
-    out = {"genre": block_genre(stats, profile, lang), "charging": block_charging(stats, profile, lang),
+    out = {"main": block_main(stats, profile, lang),
+           "genre": block_genre(stats, profile, lang), "charging": block_charging(stats, profile, lang),
            "prices": block_prices(stats, profile, lang), "listing": block_listing(stats, profile, lang)}
     out["summary"] = block_summary([out["charging"], out["prices"], out["listing"]], profile, lang)
     return out
@@ -962,5 +1144,6 @@ def investor_view(stats, inp, lang="en"):
                                                  top10=fmt(_top10(stats, g), lang))
     gen["fig"] = fig_ladder(stats, g, lang, app=a)
     gen["fig_more"], gen["more_label"] = fig_genre_map(stats, g, lang), t["map_more_inv"].format(g=g)
-    return {"app": inv_app(stats, a, lang), "genre": gen, "peers": inv_peers(stats, a, lang),
+    return {"main": block_main(stats, a, lang, investor=True),
+            "app": inv_app(stats, a, lang), "genre": gen, "peers": inv_peers(stats, a, lang),
             "factories": inv_factories(stats, g, lang)}

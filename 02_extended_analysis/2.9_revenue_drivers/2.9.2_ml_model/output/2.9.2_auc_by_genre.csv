@@ -1,0 +1,25 @@
+model,genre,auc,n_A,n_C
+page + how it charges,Shopping,0.9530237007120841,97,97
+page + how it charges,Travel,0.9435255198487712,92,92
+page + how it charges,Finance,0.9386149584487535,95,95
+page + how it charges,Business,0.9378143575674439,81,81
+page + how it charges,Productivity,0.9322448979591836,50,49
+page + how it charges,Music,0.881199538638985,51,51
+page + how it charges,Social Networking,0.8754004983980064,53,53
+page + how it charges,Games,0.846435546875,64,64
+page + how it charges,Education,0.840899625156185,49,49
+page + how it charges,Health & Fitness,0.8368728839642967,57,57
+page + how it charges,Entertainment,0.8277835587929241,62,62
+page + how it charges,Photo & Video,0.6824196597353497,46,46
+store page only,Shopping,0.8402593261770646,97,97
+store page only,Business,0.8114616674287456,81,81
+store page only,Travel,0.7945415879017014,92,92
+store page only,Health & Fitness,0.7725453985841798,57,57
+store page only,Social Networking,0.7550729797080812,53,53
+store page only,Productivity,0.7355102040816326,50,49
+store page only,Finance,0.7305263157894737,95,95
+store page only,Music,0.7166474432910418,51,51
+store page only,Education,0.6976259891711787,49,49
+store page only,Games,0.693359375,64,64
+store page only,Photo & Video,0.6587901701323251,46,46
+store page only,Entertainment,0.5796045785639958,62,62

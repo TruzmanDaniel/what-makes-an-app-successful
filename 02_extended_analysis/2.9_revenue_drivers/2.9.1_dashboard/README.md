@@ -11,6 +11,10 @@ into answers for two kinds of client:
 Built for **Streamlit** (`app_streamlit.py`); until Streamlit is set up, `preview.html` shows exactly the same page in
 any browser.
 
+**Both tabs open with the main chart of 2.9, "Two ways to earn"** (section 4.0): every chart app by audience and by how
+much it looks like the earners (model 2.9.2), with the user's app in orange. Everything below it is **"more detail ·
+beta"**: simple rules that look at one thing at a time.
+
 ---
 
 ## 1. How to run it
@@ -18,7 +22,8 @@ any browser.
 From this folder:
 
 ```bash
-python build_dashboard_data.py     # once: writes dashboard_apps.csv and dashboard_genres.csv from the 2.9 outputs
+# run ../2.9.2_ml_model/2.9.2_ml_model.ipynb first (it writes the scores and the model of the main chart)
+python build_dashboard_data.py     # once: dashboard_apps.csv (+ score), dashboard_genres.csv, dashboard_model.json
 python build_preview.py            # writes preview.html (open it in a browser; needs internet the first time)
 streamlit run app_streamlit.py     # the real dashboard (needs: pip install streamlit)
 ```
@@ -55,7 +60,7 @@ See *Future work*.
 ## 3. How it is built
 
 ```
-build_dashboard_data.py  ->  dashboard_apps.csv + dashboard_genres.csv
+build_dashboard_data.py  ->  dashboard_apps.csv (+ score) + dashboard_genres.csv + dashboard_model.json
                                    |
 functions_dashboard.py   ->  market_stats()            all the numbers, computed once (cached by Streamlit)
                          ->  where_is_your_app(stats, profile, lang)    developer tab
@@ -79,7 +84,27 @@ Everything is in **Spanish and English** (`lang="es"` / `"en"`), including chart
 
 ---
 
-## 4. Developer tab: "Does my app look like the apps that earn?"
+## 4.0 Main chart (both tabs): "Two ways to earn"
+
+`block_main` + `fig_two_ways`. One dot per chart app of the chosen genre:
+- **x = audience**: US ratings (log scale); dotted vertical line = ratings to enter the genre's grossing chart.
+- **y = how much the app looks like the earners** (%): the developer model of 2.9.2 (logistic regression on how it
+  charges + store page). A and C apps carry their out-of-fold score, B the score of the model fit on A + C.
+- Big dots: the typical app of each group. Quadrants: *earns small* (top left), *earns big* (top right), *big audience,
+  does not charge like the earners* (bottom right), *neither* (bottom left).
+- **The user's app** is scored in plain Python with the same model (`model_score`, matches scikit-learn):
+  - developer tab (no ratings yet) → an **orange horizontal line** at its height, verdict: with the earners (≥ 60 %),
+    halfway (40–60 %), with the download-only apps (< 40 %);
+  - investor tab → an **orange star** at its ratings and height, and its quadrant in words (bottom right = "monetisation
+    to unlock", the buyer's opportunity).
+- Details: what pushes it towards the earners and what pulls it away (pushes grouped: how it charges, ads, size,
+  description, title, languages, screenshots), and the note that the height is a likeness, not a chance of earning
+  (the model tells an earner from a download-only app in 88 of 100 pairs).
+
+Example: *Finance app that charges* → 91 % ("with the earners"); *Game with ads only* → 1 %; *Budget app in no chart*
+→ 4 % with 20,000 ratings: "a big audience that does not charge like the earners: monetisation to unlock".
+
+## 4. Developer tab (beta): "Does my app look like the apps that earn?"
 
 **Inputs:** genre · download price · in-app purchases (yes/no) and cheapest / most expensive purchase · ads (yes/no) ·
 title characters · description characters · iPhone screenshots · languages · size (MB).
@@ -148,7 +173,7 @@ earners $69.99–$299.99"). Headline: "2 signals in favour, 1 against, 3 without
 
 ---
 
-## 5. Investor tab: "Should I buy this app? What does its data say?"
+## 5. Investor tab (beta below the main chart): "Should I buy this app? What does its data say?"
 
 **Inputs** (any app; "0" = not in that chart, "I don't know" allowed for purchases and ads): name (optional) ·
 genre · rank in its genre's US top-grossing chart · rank in the top-free chart · US ratings · years on the store ·
@@ -214,7 +239,7 @@ one's ratings to 900.
 | `functions_dashboard.py` | Everything: texts (es/en), `market_stats`, the developer blocks (`block_*`, `where_is_your_app`), the investor blocks (`inv_*`, `app_record`, `investor_view`) and the shared charts (`fig_ladder`, `fig_genre_map`, `fig_models`, `fig_listing`) |
 | `app_streamlit.py` | Draft Streamlit page with the two tabs |
 | `preview_template.html`, `build_preview.py` | Build `preview.html`: the same page in a browser, with example buttons |
-| `dashboard_apps.csv`, `dashboard_genres.csv` | The small data files the dashboard reads |
+| `dashboard_apps.csv`, `dashboard_genres.csv`, `dashboard_model.json` | The small data files the dashboard reads (scores and model copied from 2.9.2) |
 
 ## 8. Caveats (also shown on the page)
 
@@ -227,9 +252,8 @@ one's ratings to 900.
 
 ## 9. Future work
 
-- **Step 3 — ML model:** a classifier "A vs C" on the pre-launch variables (with and without monetisation, genre as a
-  variable, cross-validation, AUC, SHAP). It would add the missing piece: how much each variable weighs, all at once,
-  and a probability for the user's app; the summary's signals would then be weighted by the model.
+- **Step 3 — ML model: done** in [`../2.9.2_ml_model/`](../2.9.2_ml_model/README.md); it drives the main chart. Still
+  open: weight the beta signals by the model instead of counting them.
 - **Scan for acquisition targets** (`inv_candidates`, already in the code, not shown): earning apps that look
   neglected (old, no updates, few ratings). Only makes sense with a **regularly updated database**, not one day.
 - **Richer variables** (for the 2.9 revision): scraping the Apple pages of the ~2,000 chart apps would unlock

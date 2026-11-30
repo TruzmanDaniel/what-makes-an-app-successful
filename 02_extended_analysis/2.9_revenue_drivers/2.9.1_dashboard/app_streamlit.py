@@ -13,8 +13,7 @@ st.set_page_config(page_title="What makes an app earn money", layout="wide")
 
 @st.cache_data
 def stats():
-    apps, genres = fdb.load_data()
-    return fdb.market_stats(apps, genres)
+    return fdb.market_stats(*fdb.load_data())
 
 
 def show_block(title, b):
@@ -69,6 +68,11 @@ profile = dict(
 with dev_tab:
     R = fdb.where_is_your_app(S, profile, lang)
     st.title("¿Tu app se parece a las que facturan?" if es else "Does your app look like the apps that earn?")
+    if R["main"]:
+        show_block("Dos formas de ganar dinero: ¿dónde cae tu app?" if es else "Two ways to earn: where does your app fall?",
+                   R["main"])
+    st.divider()
+    st.subheader("Más detalle · beta" if es else "More detail · beta")
     for key, (t_es, t_en) in {
             "summary": ("Resumen: tus señales", "Summary: your signals"),
             "genre": ("1 · Tu género: ¿a qué apuntas?", "1 · Your genre: what do you aim at?"),
@@ -110,6 +114,11 @@ with inv_tab:
     if not inp["has_iap"]:
         inp["iap_min"] = inp["iap_max"] = None
     V = fdb.investor_view(S, inp, lang)
+    if V["main"]:
+        show_block("Dos formas de ganar dinero: ¿dónde cae esta app?" if es else "Two ways to earn: where does this app fall?",
+                   V["main"])
+    st.divider()
+    st.subheader("Más detalle · beta" if es else "More detail · beta")
     for key, (t_es, t_en) in {
             "app": ("La app: ¿qué dicen sus datos?", "The app: what does its data say?"),
             "genre": ("Su género: ¿cómo es el negocio?", "Its genre: what is the business like?"),

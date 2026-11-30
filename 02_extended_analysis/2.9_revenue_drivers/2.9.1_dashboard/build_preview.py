@@ -50,8 +50,7 @@ EXAMPLES = [
 
 
 def main():
-    apps, genres = fdb.load_data()
-    stats = fdb.market_stats(apps, genres)
+    stats = fdb.market_stats(*fdb.load_data())
     page = (HERE / "preview_template.html").read_text(encoding="utf-8")
     page = (page.replace("/*STATS*/null", json.dumps(stats))
                 .replace('/*PY*/""', json.dumps((HERE / "functions_dashboard.py").read_text(encoding="utf-8")))
