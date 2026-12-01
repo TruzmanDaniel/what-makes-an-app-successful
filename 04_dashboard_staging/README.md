@@ -80,5 +80,3 @@ Then remove `demo=True` from those cards and delete the unused functions from `c
 .venv/bin/python 04_dashboard_staging/build.py       # ~1 min, needs data/ and the clean tables of 2.1
 .venv/bin/python -m pytest 04_dashboard_staging/tests
 ```
-
-- **pyarrow note:** `streamlit` installs `pyarrow`, which changes how pandas 3 stores text. `fx.update_features` (2.4) then fails on apps whose version strings have no digit. `tables.py` works around it (it passes version strings as plain objects, as the notebook ran). The 2.4 notebook itself would need a one-line fix to run in an environment with pyarrow.

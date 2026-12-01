@@ -129,9 +129,6 @@ def importance(fa, cat, gcat, labels):
 def cadence_by_stratum(fd, fx, apps):
     """Median cadence of the stratified page apps (~50 per rating stratum E0-E5), App Store version history."""
     versions = fd.load_table("version_history", "apple")
-    # With pyarrow installed (streamlit needs it), pandas reads text as Arrow strings and update_features fails on
-    # apps whose recent version strings hold no digit; object dtype reproduces the behaviour the notebook ran with.
-    versions["version_string"] = versions["version_string"].astype(object)
     cad = fx.update_features(versions, fd.SNAPSHOT_DATE["apple"])
     strata = fd.analysis_frames(apps)["page_strata"].merge(cad, left_on="trackId", right_index=True)
     g = strata.groupby("rating_stratum")

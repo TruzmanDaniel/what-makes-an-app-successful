@@ -190,7 +190,7 @@ def update_features(versions, snapshot, window_days=730, cap=25):
         recent = g[g["version_date"] >= snapshot - pd.Timedelta(days=window)]
         gaps = recent["version_date"].diff().dt.days.dropna()
         kinds = recent["version_notes"].map(classify_release_note)
-        majors = recent["version_string"].map(major_version)
+        majors = recent["version_string"].map(major_version).astype(float)   # empty window keeps "str" dtype otherwise
         noted = kinds[kinds.isin(["feature", "boilerplate"])]
         rows[tid] = {
             "n_versions_listed": len(g),

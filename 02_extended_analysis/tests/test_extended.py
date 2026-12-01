@@ -61,6 +61,15 @@ def test_update_features_rates_use_the_observed_window():
     assert np.isclose(f["major_bumps_per_year"], 1 / 180 * 365.25) and not f["history_capped"]
 
 
+def test_update_features_handles_abandoned_apps_with_text_dtype():
+    # pandas 3 with pyarrow (installed by streamlit) reads text as the "str" dtype; an app with no version in the
+    # 24-month window left an empty str column whose .diff() failed
+    v = pd.DataFrame({"trackId": [1, 1], "version_string": pd.Series(["1.0", "2.0"], dtype="str"),
+                      "version_date": ["2022-01-10", "2023-06-01"], "version_notes": [None, None]})
+    f = fx.update_features(v, "2026-11-22").loc[1]
+    assert f["updates_per_year"] == 0 and f["major_bumps_per_year"] == 0
+
+
 def test_description_features():
     text = "Join millions of users! #1 notes app.\n- Fast sync\n- Dark mode 🌙\nDownload now. Premium free trial."
     f = fx.description_features(text, title="Notes Pro")
