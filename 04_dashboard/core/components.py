@@ -71,6 +71,22 @@ def chart_card(title: str, fig=None, source: str | None = None, demo: bool = Fal
             theme.show(theme.style(fig, height))
 
 
+def table_card(title: str, df, source: str | None = None, height: int = H_2COL,
+               caption: str | None = None, variant: str = "panel", column_config=None,
+               highlight_col: str | None = None, highlight_value=None) -> None:
+    with block(title, variant):
+        _title_line(title, source, False)
+        if caption:
+            st.markdown(f'<div class="caption">{_e(caption)}</div>', unsafe_allow_html=True)
+        shown = df
+        if highlight_value is not None and highlight_value != "All genres" and highlight_col:
+            style = (f"background-color: {theme.SURFACE_2}; color: {theme.TEXT}; font-weight: 600")
+            shown = df.style.apply(
+                lambda r: [style if r[highlight_col] == highlight_value else ""] * len(r), axis=1)
+        st.dataframe(shown, hide_index=True, width="stretch", height=height,
+                     column_config=column_config)
+
+
 def placeholder_card(title: str, source: str | None = None, note: str = "",
                      height: int = H_2COL, variant: str = "panel") -> None:
     with block(title, variant):

@@ -211,3 +211,32 @@ def test_launch_year_table_counts_weighted_launches_and_successes():
     assert t.loc[2022, "launches"] == 3 and t.loc[2022, "successes"] == 2 and np.isclose(t.loc[2022, "share"], 2 / 3)
     assert t.loc[2023, "successes"] == 0 and t.loc[2023, "share"] == 0
     assert t.loc[2024, "launches"] == 0 and np.isnan(t.loc[2024, "share"])   # nothing launched -> NaN, not 0
+
+
+def _opp_view():
+    return pd.DataFrame({
+        "genre": ["A", "B", "C", "D"], "quadrant": ["Blue ocean", "Niche", "Battlefield", "Saturated"],
+        "n_sample": [100, 200, 300, 400], "supply_active": [10.0, 20.0, np.nan, 400.0],
+        "share_active": [0.5] * 4, "share_stale_2y": [0.2] * 4, "demand_per_active_app": [100.0, 50.0, 80.0, 10.0],
+        "demand_open_per_active_app": [60.0, 30.0, 40.0, 5.0], "success_rate": [0.2, 0.05, 0.1, 0.02],
+        "success_lo": [0.1] * 4, "success_hi": [0.3] * 4, "quality_bar": [4.1, 4.3, 4.5, 4.0],
+        "concentration": [0.6] * 4, "share_paid": [0.05] * 4, "opportunity_score": [0.9, 0.5, 0.6, 0.1]})
+
+
+def test_opportunity_figure_traces_hover_highlight_and_nan_rows():
+    v = _opp_view()
+    fig = fx.opportunity_figure(v)
+    assert len(fig.data) == 2 and "opportunity score" in fig.data[0].hovertemplate
+    assert len(fig.data[0].x) == 3   # NaN row dropped
+    f2 = fx.opportunity_figure(v, highlight="B")
+    assert sum(o >= 0.9 for o in f2.data[0].marker.opacity) == 1
+    assert len(fx.opportunity_figure(v, highlight="All genres").data[0].x) == 3
+
+
+def test_opportunity_figure_on_real_table():
+    path = Path(__file__).resolve().parents[1] / "output" / "2.8_genre_map.csv"
+    if not path.exists():
+        return
+    t = pd.read_csv(path)
+    v = t[(t["mode"] == "users") & (t["cohort"] == "2022-2025") & (t["threshold"] == "top5")]
+    assert len(fx.opportunity_figure(v).data[0].x) > 0

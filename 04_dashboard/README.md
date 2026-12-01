@@ -1,6 +1,6 @@
 # 04 · Dashboard (work in progress)
 
-Template with demo data; the real analyses are being plugged in.
+Overview, Drivers and Market use the real analyses; the Simulator is still a demo.
 
 ```bash
 pip install -r 04_dashboard/requirements.txt
@@ -18,20 +18,22 @@ streamlit run 04_dashboard/app.py        # from the repo root
 ├── core/
 │   ├── paths.py        # output folders of each analysis
 │   ├── data.py         # cached loaders + import_from for chart builders
+│                       # (some tables come from 04_dashboard_staging/output)
 │   ├── theme.py        # tokens, Plotly template, style() re-skin
 │   ├── filters.py      # global (sidebar) and page filters
 │   ├── components.py   # stat strip, panel/open chart blocks, insight row
-│   └── demo.py         # synthetic demo figures (delete when real)
+│   ├── metrics.py      # headline KPIs (Overview)
+│   └── demo.py         # synthetic demo figures (Simulator only)
 ├── assets/style.css    # injected once by app.py
 └── .streamlit/config.toml  # dark base theme
 ```
 
-| Page | Analyses it will show |
+| Page | Analyses it shows |
 |---|---|
 | Overview | 2.2, 3.1 |
-| Drivers | 2.2, 2.4, 2.3, 2.7, 2.5 |
-| Market | 2.8, 2.9, 2.10, 3.1 |
-| Simulator | model, 2.8, 2.10 |
+| Drivers | 2.2, 2.4, 2.7, 2.3 |
+| Market | 2.8, 2.10, 2.9, 3.1 |
+| Simulator | template, on hold |
 
 ## What to import from each analysis
 

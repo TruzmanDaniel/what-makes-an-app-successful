@@ -41,8 +41,16 @@ def _figure_text(source: str, filename: str) -> str:
 
 
 def load_figure(source: str, filename: str):
-    """Plotly figure from a figure JSON (text cached, figure rebuilt)."""
-    return pio.from_json(_figure_text(source, filename))
+    """Plotly figure from a figure JSON (text cached, figure rebuilt).
+    skip_invalid: JSONs saved with Plotly 5 carry template keys Plotly 6 removed (heatmapgl); ignore them."""
+    return pio.from_json(_figure_text(source, filename), skip_invalid=True)
+
+
+def load_figure_bare(source: str, filename: str):
+    """Saved figure without its own title (the card already shows one)."""
+    fig = load_figure(source, filename)
+    fig.update_layout(title=None)
+    return fig
 
 
 def import_from(code_key: str, module_name: str):

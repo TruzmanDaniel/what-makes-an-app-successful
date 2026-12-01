@@ -20,6 +20,31 @@ DIVERGING = [ORANGE, "#4b5563", ACCENT]
 FONT = "Plus Jakarta Sans, Segoe UI, Arial, sans-serif"
 PLOTLY_CONFIG = {"displayModeBar": False, "responsive": True}
 
+# Hover cards: dark, larger, medium weight; the full trace name is shown
+HOVER = dict(bgcolor=SURFACE_2, bordercolor=BORDER, align="left", namelength=-1,
+             font=dict(color=TEXT, family=FONT, size=14, weight=500))
+
+
+def _trace_color(t) -> str | None:
+    """Solid colour of a trace (marker or line), if it has a single one."""
+    for part in ("marker", "line"):
+        c = getattr(getattr(t, part, None), "color", None)
+        if isinstance(c, str):
+            return c
+    return None
+
+
+def _hover(fig: go.Figure) -> None:
+    """Every trace's hover card uses the dark card style (Plotly would otherwise paint the
+    name box with the trace colour, often semi-transparent and hard to read); the border
+    keeps the trace colour so the series stays identifiable."""
+    fig.update_layout(hoverlabel=HOVER)
+    for t in fig.data:
+        if not hasattr(t, "hoverlabel"):
+            continue
+        t.hoverlabel.update(bgcolor=SURFACE_2, font=HOVER["font"], namelength=-1, align="left",
+                            bordercolor=_trace_color(t) or BORDER)
+
 
 def _template() -> go.layout.Template:
     axis = dict(gridcolor=BORDER, gridwidth=1, zeroline=False,
@@ -29,8 +54,7 @@ def _template() -> go.layout.Template:
         font=dict(family=FONT, color=TEXT_2, size=13),
         title=dict(x=0, xanchor="left", font=dict(size=15, color=TEXT)),
         xaxis=axis, yaxis=axis, colorway=COLORWAY,
-        hoverlabel=dict(bgcolor=SURFACE, bordercolor=BORDER,
-                        font=dict(color=TEXT, family=FONT)),
+        hoverlabel=HOVER,
         margin=dict(l=8, r=8, t=48, b=8),
         legend=dict(orientation="h", yanchor="bottom", y=1.02,
                     xanchor="left", x=0),
@@ -46,6 +70,17 @@ def show(fig: go.Figure, **kw) -> None:
     st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG, **kw)
 
 
+def compact(fig: go.Figure, legend_inside: bool = True) -> go.Figure:
+    """For small slots (H_STACK): smaller fonts, tight margins, legend over the plot area."""
+    fig.update_layout(font=dict(size=11), margin=dict(l=4, r=4, t=8, b=4))
+    fig.update_xaxes(title_font=dict(size=11), tickfont=dict(size=10))
+    fig.update_yaxes(title_font=dict(size=11), tickfont=dict(size=10))
+    if legend_inside:
+        fig.update_layout(legend=dict(orientation="v", x=0.01, y=0.99, xanchor="left", yanchor="top",
+                                      bgcolor="rgba(0,0,0,0)", font=dict(size=10)))
+    return fig
+
+
 def style(fig: go.Figure, height: int | None = None) -> go.Figure:
     """Re-skin a figure (e.g. imported, built with plotly_white) to the dashboard look.
     Keeps trace colours; idempotent for our own figures."""
@@ -53,6 +88,7 @@ def style(fig: go.Figure, height: int | None = None) -> go.Figure:
                       plot_bgcolor="rgba(0,0,0,0)", font=dict(family=FONT, color=TEXT_2))
     fig.update_xaxes(gridcolor=BORDER, linecolor=BORDER, zeroline=False)
     fig.update_yaxes(gridcolor=BORDER, linecolor=BORDER, zeroline=False)
+    _hover(fig)
     if height:
         fig.update_layout(height=height)
     return fig

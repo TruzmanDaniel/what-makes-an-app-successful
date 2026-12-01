@@ -601,3 +601,66 @@ def opportunity_html(long, path, default=DEFAULT_VIEW):
                           font=dict(size=11, color="#6e6e73"))])
     fig.write_html(str(path), include_plotlyjs="cdn")
     return fig
+
+
+def opportunity_figure(view, highlight=None):
+    """Plotly bubble chart of ONE view (lens x cohort x threshold) of the 2.8 genre opportunity map.
+
+    view: rows of output/2.8_genre_map.csv for one (mode, cohort, threshold), one row per genre. Mirrors
+    `opportunity_html` (same encodings and hover) without dropdown, title, template or height; used by
+    04_dashboard (Market page). highlight: a genre name to emphasise (others fade); None / "All genres" = no focus.
+    """
+    import plotly.graph_objects as go
+    v = view.dropna(subset=["supply_active", "success_rate"]).reset_index(drop=True)
+    dmax = v["demand_per_active_app"].max()
+    size = 12 + 48 * np.sqrt(v["demand_per_active_app"] / dmax)
+    inner = np.maximum(3, 48 * np.sqrt(v["demand_open_per_active_app"] / dmax))
+    hl = highlight if highlight in set(v["genre"]) else None
+    on = [hl is None or g == hl for g in v["genre"]]
+    opac = [0.9 if hl and o else (0.8 if hl is None else 0.25) for o in on]
+    inner_opac = [0.6 if o else 0.15 for o in on]
+    width = [3 if hl and o else 1 for o in on]
+    lcol = ["#f0f3f6" if hl and o else "white" for o in on]
+    tcol = "#b7bec8" if hl is None else ["#f0f3f6" if o else "rgba(183,190,200,0.35)" for o in on]
+    cd = v[["quadrant", "n_sample", "supply_active", "share_active", "share_stale_2y", "demand_per_active_app",
+            "success_rate", "success_lo", "success_hi", "quality_bar", "concentration", "share_paid",
+            "opportunity_score", "demand_open_per_active_app"]].to_numpy()
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(
+        x=v["supply_active"], y=v["success_rate"], mode="markers+text", text=v["genre"],
+        textposition="top center", textfont=dict(size=10, color=tcol), customdata=cd,
+        marker=dict(size=size, sizemode="diameter", color=v["quality_bar"], coloraxis="coloraxis", opacity=opac,
+                    line=dict(color=lcol, width=width)),
+        hovertemplate=("<b>%{text}</b> (%{customdata[0]})<br>"
+                       "<b>opportunity score: %{customdata[12]:.2f}</b><br>"
+                       "sample apps: %{customdata[1]:,.0f}<br>"
+                       "active apps: %{customdata[2]:,.0f} (%{customdata[3]:.0%} of genre; stale 2y+: "
+                       "%{customdata[4]:.0%})<br>demand per active app: %{customdata[5]:,.0f} (open, without the top 1%: "
+                       "%{customdata[13]:,.0f})<br>"
+                       "chance of success: %{customdata[6]:.1%} [%{customdata[7]:.1%}, %{customdata[8]:.1%}]<br>"
+                       "quality bar (median rating): %{customdata[9]:.2f}<br>top-1% concentration: "
+                       "%{customdata[10]:.0%}<br>paid apps: %{customdata[11]:.1%}<extra></extra>")))
+    fig.add_trace(go.Scatter(
+        x=v["supply_active"], y=v["success_rate"], mode="markers", hoverinfo="skip", showlegend=False,
+        marker=dict(size=inner, sizemode="diameter", color="white", opacity=inner_opac,
+                    line=dict(color="#333333", width=1))))
+    mx, my = v["supply_active"].median(), v["success_rate"].median()
+    line = dict(color="#7d8590", dash="dash", width=1)
+    shapes = [dict(type="line", xref="x", yref="paper", x0=mx, x1=mx, y0=0, y1=1, line=line),
+              dict(type="line", xref="paper", yref="y", x0=0, x1=1, y0=my, y1=my, line=line)]
+    corner = dict(xref="paper", yref="paper", showarrow=False, font=dict(size=10, color="#7d8590"))
+    annotations = [
+        dict(text=QUADRANT_NAMES[(True, True)].upper(), x=0.01, y=0.99, xanchor="left", yanchor="top", **corner),
+        dict(text=QUADRANT_NAMES[(False, True)].upper(), x=0.99, y=0.99, xanchor="right", yanchor="top", **corner),
+        dict(text=QUADRANT_NAMES[(True, False)].upper(), x=0.01, y=0.01, xanchor="left", yanchor="bottom", **corner),
+        dict(text=QUADRANT_NAMES[(False, False)].upper(), x=0.99, y=0.01, xanchor="right", yanchor="bottom", **corner),
+        dict(text="Bubble = demand per active app · white inner circle = open demand (without the top 1 % apps) · "
+                  "colour = quality bar · dashed = medians",
+             x=0, y=-0.12, xanchor="left", yanchor="top", xref="paper", yref="paper", showarrow=False,
+             font=dict(size=11, color="#7d8590"))]
+    fig.update_layout(
+        xaxis=dict(title="Active apps (updated in the last 12 months, log scale)", type="log"),
+        yaxis=dict(title="Chance of success", tickformat=".0%", range=[0, v["success_rate"].max() * 1.18]),
+        coloraxis=dict(colorscale="Viridis", colorbar=dict(title="Quality bar<br>(median ★)", thickness=12, len=0.8)),
+        shapes=shapes, annotations=annotations, showlegend=False, margin=dict(t=20, b=60))
+    return fig
