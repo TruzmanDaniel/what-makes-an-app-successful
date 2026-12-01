@@ -1,0 +1,36 @@
+{
+  "all_match": true,
+  "values": {
+    "top1_ratings_apple": 0.951538491081852,
+    "top1_installs_play": 0.8654009310123397,
+    "games_winner_ratio_apple": 1.95,
+    "games_winner_ratio_play": 2.98,
+    "truly_share_apple": 0.10777788065123134,
+    "truly_share_play": 0.09680588877047089,
+    "r2_reach_per_year_apple": 0.25828178468850505,
+    "r2_reach_per_year_play": 0.3110742059330801,
+    "r2_rating_apple": 0.08059954615842269,
+    "r2_rating_play": -0.02680875954388262,
+    "auc_truly_apple": 0.8268873666398981,
+    "auc_truly_play": 0.7922463866603341,
+    "e5_updates_per_year": 12.024691358024693,
+    "e0_updates_per_year": 1.501027397260274,
+    "broken_after_update_low": 0.20535530734335428,
+    "broken_after_update_high": 0.09387456695362147,
+    "complaints_n": {
+      "n_apps": 1397,
+      "n_low": 503,
+      "n_high": 433
+    },
+    "random_median_games": 8.308563340410473,
+    "random_median_finance": -9.900920028308565,
+    "robust_genres": [
+      "Finance",
+      "Food & Drink",
+      "Games",
+      "Health & Fitness",
+      "Shopping",
+      "Sports"
+    ]
+  }
+}

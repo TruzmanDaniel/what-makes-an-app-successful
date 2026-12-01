@@ -1,0 +1,101 @@
+predictor,importance,mean_abs_shap,direction,lens,store,metric,score,n,shown
+size (MB),0.1496,0.256,0.73,Reach,App Store,R²,0.25828178468850505,24746,True
+genre,0.0588,0.191,,Reach,App Store,R²,0.25828178468850505,24746,True
+release notes length,0.0548,0.1097,0.17,Reach,App Store,R²,0.25828178468850505,24746,True
+description length,0.0451,0.1721,0.8,Reach,App Store,R²,0.25828178468850505,24746,True
+languages,0.0319,0.0849,0.72,Reach,App Store,R²,0.25828178468850505,24746,True
+title length,0.0256,0.1244,0.78,Reach,App Store,R²,0.25828178468850505,24746,True
+days since update,0.0197,0.0651,-0.47,Reach,App Store,R²,0.25828178468850505,24746,True
+min iOS,0.0142,0.0475,0.62,Reach,App Store,R²,0.25828178468850505,24746,True
+iPhone screenshots,0.0074,0.042,0.82,Reach,App Store,R²,0.25828178468850505,24746,True
+n genres,0.007,0.0431,0.85,Reach,App Store,R²,0.25828178468850505,24746,True
+age rating,0.0024,0.0202,0.31,Reach,App Store,R²,0.25828178468850505,24746,True
+Game Center,0.0016,0.0147,0.93,Reach,App Store,R²,0.25828178468850505,24746,True
+iPad screenshots,0.0014,0.0236,0.72,Reach,App Store,R²,0.25828178468850505,24746,True
+free,0.0004,0.0021,-0.49,Reach,App Store,R²,0.25828178468850505,24746,True
+genre,0.0891,0.6888,,Reach,Google Play,R²,0.3110742059330801,7718,True
+permission groups,0.0654,0.3007,0.83,Reach,Google Play,R²,0.3110742059330801,7718,True
+US developer,0.0586,0.3741,-0.97,Reach,Google Play,R²,0.3110742059330801,7718,True
+days since update,0.0538,0.2606,-0.59,Reach,Google Play,R²,0.3110742059330801,7718,True
+in-app purchases,0.0396,0.2305,0.88,Reach,Google Play,R²,0.3110742059330801,7718,True
+description length,0.0356,0.2227,0.68,Reach,Google Play,R²,0.3110742059330801,7718,True
+developer portfolio,0.0356,0.2301,-0.7,Reach,Google Play,R²,0.3110742059330801,7718,True
+screenshots,0.0344,0.2218,0.84,Reach,Google Play,R²,0.3110742059330801,7718,True
+video,0.0232,0.188,0.96,Reach,Google Play,R²,0.3110742059330801,7718,True
+ads,0.0205,0.2136,0.94,Reach,Google Play,R²,0.3110742059330801,7718,True
+min Android,0.0186,0.1577,0.07,Reach,Google Play,R²,0.3110742059330801,7718,True
+release notes length,0.0165,0.189,-0.31,Reach,Google Play,R²,0.3110742059330801,7718,True
+title length,0.0131,0.1387,0.32,Reach,Google Play,R²,0.3110742059330801,7718,True
+shares data,0.0125,0.1371,0.91,Reach,Google Play,R²,0.3110742059330801,7718,True
+age rating,0.0054,0.0374,0.75,Reach,Google Play,R²,0.3110742059330801,7718,True
+target SDK,0.0044,0.0529,-0.78,Reach,Google Play,R²,0.3110742059330801,7718,True
+free,0.0018,0.0139,0.99,Reach,Google Play,R²,0.3110742059330801,7718,True
+collects data,0.0007,0.0281,0.6,Reach,Google Play,R²,0.3110742059330801,7718,True
+min iOS,0.1115,0.1396,0.87,Quality,App Store,R²,0.08059954615842269,4824,True
+genre,0.0554,0.1341,,Quality,App Store,R²,0.08059954615842269,4824,True
+app age,0.0225,0.0674,-0.7,Quality,App Store,R²,0.08059954615842269,4824,True
+title length,0.0218,0.0655,0.41,Quality,App Store,R²,0.08059954615842269,4824,True
+days since update,0.0198,0.041,0.5,Quality,App Store,R²,0.08059954615842269,4824,True
+languages,0.0191,0.0469,0.47,Quality,App Store,R²,0.08059954615842269,4824,True
+size (MB),0.0175,0.0611,0.35,Quality,App Store,R²,0.08059954615842269,4824,True
+iPad screenshots,0.0169,0.061,0.8,Quality,App Store,R²,0.08059954615842269,4824,True
+release notes length,0.0139,0.0573,0.51,Quality,App Store,R²,0.08059954615842269,4824,True
+n genres,0.0104,0.0374,0.6,Quality,App Store,R²,0.08059954615842269,4824,True
+Game Center,0.0034,0.0149,0.93,Quality,App Store,R²,0.08059954615842269,4824,True
+free,-0.0001,0.0031,-0.4,Quality,App Store,R²,0.08059954615842269,4824,True
+description length,-0.0016,0.0622,0.41,Quality,App Store,R²,0.08059954615842269,4824,True
+age rating,-0.0036,0.0117,0.16,Quality,App Store,R²,0.08059954615842269,4824,True
+iPhone screenshots,-0.0058,0.0371,0.56,Quality,App Store,R²,0.08059954615842269,4824,True
+genre,0.0752,0.1412,,Quality,Google Play,R²,-0.02680875954388262,1602,False
+description length,0.0292,0.0864,-0.03,Quality,Google Play,R²,-0.02680875954388262,1602,False
+app age,0.0283,0.0851,-0.53,Quality,Google Play,R²,-0.02680875954388262,1602,False
+permission groups,0.0281,0.0776,-0.06,Quality,Google Play,R²,-0.02680875954388262,1602,False
+days since update,0.0279,0.0994,-0.35,Quality,Google Play,R²,-0.02680875954388262,1602,False
+developer portfolio,0.0259,0.0431,0.47,Quality,Google Play,R²,-0.02680875954388262,1602,False
+screenshots,0.0174,0.0453,0.43,Quality,Google Play,R²,-0.02680875954388262,1602,False
+title length,0.0156,0.0693,0.6,Quality,Google Play,R²,-0.02680875954388262,1602,False
+ads,0.0085,0.0494,0.88,Quality,Google Play,R²,-0.02680875954388262,1602,False
+US developer,0.0071,0.0155,-0.55,Quality,Google Play,R²,-0.02680875954388262,1602,False
+min Android,0.0065,0.0251,0.26,Quality,Google Play,R²,-0.02680875954388262,1602,False
+collects data,0.006,0.015,0.5,Quality,Google Play,R²,-0.02680875954388262,1602,False
+age rating,0.0014,0.0084,0.53,Quality,Google Play,R²,-0.02680875954388262,1602,False
+free,0.0,0.0,,Quality,Google Play,R²,-0.02680875954388262,1602,False
+in-app purchases,-0.001,0.0045,-0.55,Quality,Google Play,R²,-0.02680875954388262,1602,False
+shares data,-0.0018,0.0281,0.68,Quality,Google Play,R²,-0.02680875954388262,1602,False
+video,-0.0045,0.0081,-0.74,Quality,Google Play,R²,-0.02680875954388262,1602,False
+target SDK,-0.0058,0.0134,0.29,Quality,Google Play,R²,-0.02680875954388262,1602,False
+release notes length,-0.0226,0.0687,0.0,Quality,Google Play,R²,-0.02680875954388262,1602,False
+app age,0.0765,0.501,0.95,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+size (MB),0.0435,0.3199,0.89,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+description length,0.0302,0.3306,0.9,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+title length,0.0246,0.2285,0.82,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+min iOS,0.0213,0.1881,0.85,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+genre,0.0164,0.2204,,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+release notes length,0.0122,0.157,0.56,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+days since update,0.0084,0.1163,-0.78,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+languages,0.0075,0.1042,0.79,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+iPhone screenshots,0.0067,0.167,0.82,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+iPad screenshots,0.0045,0.0544,0.67,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+n genres,0.0039,0.0963,0.74,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+age rating,0.0015,0.0521,0.42,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+Game Center,0.0013,0.0257,0.96,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+free,-0.0001,0.004,-0.81,Truly successful,App Store,AUC,0.8268873666398981,20046,True
+app age,0.0566,1.0279,0.91,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+in-app purchases,0.022,0.3473,0.96,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+days since update,0.0218,0.3651,-0.78,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+description length,0.0192,0.3977,0.63,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+genre,0.0154,0.6671,,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+screenshots,0.0142,0.2976,0.74,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+ads,0.0099,0.1845,0.92,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+permission groups,0.0053,0.1518,0.33,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+US developer,0.0046,0.1379,0.84,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+title length,0.0043,0.2834,0.59,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+developer portfolio,0.0033,0.2658,-0.83,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+collects data,0.0021,0.0899,0.77,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+release notes length,0.0021,0.2499,0.43,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+shares data,0.0021,0.0856,0.83,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+video,0.0016,0.037,0.83,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+min Android,0.0015,0.0866,0.39,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+age rating,0.0015,0.0368,0.82,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+target SDK,0.0002,0.0644,0.27,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
+free,0.0001,0.0,,Truly successful,Google Play,AUC,0.7922463866603341,6044,True
