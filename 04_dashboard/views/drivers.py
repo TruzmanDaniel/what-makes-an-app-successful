@@ -45,12 +45,12 @@ for t in g1.data:
     elif t.mode == "text":
         t.textfont.update(color=theme.TEXT_2, size=11)
 g1.update_layout(margin=dict(l=0, r=0, t=10, b=10), hovermode="closest")
-ui.chart_card("How the app is built goes with success", g1, source="3.1", height=ui.H_HERO, variant="open",
+ui.chart_card("How the app is built goes with success", g1, source="3.1", height=680, variant="open",
               caption="Each circle = a community of apps built alike (similar features) · colour and order = % truly "
                       "successful, clockwise from the top · line = neighbouring profiles, thicker = more similar · "
                       "hover for details")
 
 ui.chart_card("What hurts the rating",
               sc.rating_complaints(data.load_csv("staging", "rating_complaints.csv")),
-              source="2.3", height=ui.H_2COL, variant="open",
+              source="2.3", height=440, variant="open",
               caption="Google Play reviews · reliability complaints matter most")
