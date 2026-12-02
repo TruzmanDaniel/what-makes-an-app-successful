@@ -1,9 +1,10 @@
 import streamlit as st
 
-from core import components as ui, data, filters
+from core import components as ui, data, filters, theme
 
 fx = data.import_from("extended", "functions_extended")
 sc = data.import_from("staging", "staging_charts")
+fdb = data.import_from("revenue", "functions_dashboard")
 f = filters.get()
 ui.page_header("Market", "Where to compete, how to earn, which store")
 
@@ -27,7 +28,7 @@ ui.chart_card("Genre opportunity map", fig, source="2.8", height=ui.H_HERO,
               caption=f"Success = reaching the {opts['threshold'].lower()} of the store "
                       f"· {opts['cohort']} · {opts['lens']} lens")
 
-rank = view.sort_values("opportunity_score", ascending=False)
+rank = view.sort_values("success_rate", ascending=False)
 table = rank.assign(**{
     "Chance of success": rank["success_rate"] * 100,
     "Top-1 % share": rank["concentration"] * 100,
@@ -49,36 +50,50 @@ config = {
 a, b = st.columns(2, gap="medium")
 with a:
     ui.table_card("Genre ranking", table, source="2.8", height=ui.H_FULL, variant="open",
-                  caption="Sorted by opportunity score · follows the map filters", column_config=config,
+                  caption="Sorted by chance of success · follows the map filters", column_config=config,
                   highlight_col="Genre", highlight_value=f["genre"])
-gap = sc.store_gap_by_genre(data.load_csv("staging", "store_gap_random.csv"), f["genre"])
+gap = sc.store_gap_by_genre(data.load_csv("staging", "store_gap_random.csv"), f["genre"], only_robust=True)
 # half-width card: wrap the footnote and move it below the (long) axis title
 gap.update_layout(margin=dict(b=120))
 gap.layout.annotations[-1].update(
-    y=-0.2, text="Faded = does not hold with random apps only<br>“Android” partly means “outside the US”")
+    y=-0.2, text="Only genres that hold with random apps (+ the one you filter, faded if it doesn't)"
+                 "<br>“Android” partly means “outside the US”")
 with b:
     ui.chart_card("iOS or Android first?", gap,
                   source="2.10", height=ui.H_FULL, variant="open",
-                  caption="Same apps · percentile gap · faded = not robust")
+                  caption="Same apps · percentile gap · genres where the difference is solid")
 
-# saved figure: legend sat on top of the axis title and the corner labels at half width
-two_ways = data.load_figure_bare("revenue_final", "2.9.4_two_ways.json")
-two_ways.update_layout(margin=dict(l=60, b=130), legend=dict(orientation="h", x=0, y=-0.4, font_size=11))
-two_ways.update_annotations(font_size=10)
+# two ways to earn (2.9.4): rebuilt here so it follows the genre filter; its own colours, since blue / green
+# mean the stores everywhere else in the dashboard
+pts = data.load_csv("revenue_final", "2.9.4_two_ways.csv")
+money = data.load_csv("revenue", "dashboard_genres.csv").set_index("genre")
+chart_genre = f["genre"] if f["genre"] in money.index else None
+if chart_genre:
+    pts = pts[pts["genre"] == chart_genre]
+two_ways = fdb.fig_two_ways(
+    [[r.trackName, r.group, max(float(r.userRatingCount_us), 1.0), float(r.score)] for r in pts.itertuples()],
+    "en", entry=money.loc[chart_genre, "entry_ratings"] if chart_genre else None, height=ui.H_FULL,
+    colors={"A": "#bf5af2", "B": "#c98500", "C": theme.MUTED}, label_bg="rgba(22,27,34,0.85)")
+two_ways.update_layout(margin=dict(l=60, b=110), legend=dict(orientation="h", x=0, y=-0.3, font_size=11))
 two_ways.update_yaxes(title_standoff=8)
-for an in two_ways.layout.annotations:   # corner label too long for half width: shorten, lift off the ticks
-    if an.text.startswith("<b>BIG AUDIENCE"):
-        an.update(text="<b>BIG AUDIENCE, DOES NOT CHARGE</b>", yshift=14)
-    elif an.text.endswith("NEITHER</b>"):
-        an.update(yshift=14)
+money_note = (f"{chart_genre} · " if chart_genre else
+              ("All 12 chart genres (no US grossing chart for " + f["genre"] + ") · "
+               if f["genre"] != filters.ALL_GENRES else "All 12 chart genres · "))
+
+g5 = data.load_figure_bare("graph", "web/G5_compare.json")
+G5_LABELS = ["Same genre<br>(% of recommendations)", "Big apps shown<br>next to big apps",
+             "Well-rated apps shown<br>next to well-rated apps"]          # client words for the 3 bars, same order
+for t in g5.data:
+    t.marker.color = {"Apple": theme.APPLE, "Google Play": theme.GOOGLE}.get(t.name, t.marker.color)
+    t.x = G5_LABELS[:len(t.x)]
 
 c, d = st.columns(2, gap="medium")
 with c:
     ui.chart_card("Earning vs being downloaded", two_ways,
                   source="2.9", height=ui.H_FULL, variant="panel",
-                  caption="US top-grossing vs top-free charts · App Store")
+                  caption=money_note + "US top-grossing vs top-free apps · height = how much it charges like "
+                                       "the apps that earn")
 with d:
-    ui.chart_card("Being recommended goes with more installs",
-                  data.load_figure_bare("graph", "web/G3_recommended.json"),
+    ui.chart_card("How stores pick 'similar apps'", g5,
                   source="3.1", height=ui.H_FULL, variant="panel",
-                  caption="Google Play “Similar apps” network")
+                  caption="By genre and popularity, not by quality · App Store vs Google Play")

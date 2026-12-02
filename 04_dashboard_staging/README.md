@@ -82,3 +82,18 @@ Then remove `demo=True` from those cards and delete the unused functions from `c
 .venv/bin/python 04_dashboard_staging/build.py       # ~1 min, needs data/ and the clean tables of 2.1
 .venv/bin/python -m pytest 04_dashboard_staging/tests
 ```
+
+## Client-facing revision (Dani, 2 Dec)
+
+After reviewing Drivers and Market as a client would read them:
+
+| Page · card | Change |
+|---|---|
+| Drivers · What goes with reach / real success | `importance_bars`: scale "how important (most important = 100)" instead of R² / AUC lost, and an ↑ / ↓ / – arrow per bar from 2.2's SHAP sign (hover: "more X goes with more reach") |
+| Drivers · Successful apps update every month | `update_cadence`: strata in words (none, 1–9, 10–99, 100–999, 1k–10k, 10k+), top label no longer clipped |
+| Drivers · Neglecting a store costs rating | new `neglect_cost`: rating lost by the neglected store vs keeping both up to date (Google Play −0.19★, App Store −0.13★, 95 % range), coloured by store |
+| Drivers · How the app is built goes with success (new) | 3.1 `web/G1_bars.json`, repainted with the store colours |
+| Market · Genre ranking | sorted by chance of success |
+| Market · iOS or Android first? | `store_gap_by_genre(..., only_robust=True)`: the 6 robust genres + the filtered one |
+| Market · Earning vs being downloaded | rebuilt with 2.9.1's `fig_two_ways` so it follows the genre filter (12 chart genres; others fall back to all), purple / amber / grey so blue and green keep meaning the stores |
+| Market · How stores pick 'similar apps' (replaces G3) | 3.1 `web/G5_compare.json`, store colours, plain bar labels |

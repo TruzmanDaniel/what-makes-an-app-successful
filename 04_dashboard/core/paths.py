@@ -20,4 +20,5 @@ CODE_DIRS = {
     "extended": REPO_ROOT / "02_extended_analysis",
     "graph": REPO_ROOT / "03_graph_analysis",
     "staging": REPO_ROOT / "04_dashboard_staging",
+    "revenue": REPO_ROOT / "02_extended_analysis" / "2.9_revenue_drivers" / "2.9.1_dashboard",
 }

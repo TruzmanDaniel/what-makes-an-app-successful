@@ -122,3 +122,20 @@ def test_rating_complaints_orders_complaints_first(t):
     fig = charts.rating_complaints(t["comp"])
     x = np.asarray(fig.data[0].x)
     assert (np.diff(x) >= 0).all() and x[0] < 0 < x[-1]
+
+
+def test_client_versions_of_drivers_and_market_charts(t):
+    """Dani's dashboard review: importance on a 0–100 scale with arrows, neglect cost per store, robust genres only."""
+    for genre in t["neglect"]["genre"].unique():
+        for threshold in t["neglect"]["definition"].unique():
+            assert len(charts.neglect_cost(t["neglect"], genre, threshold).data) == 1
+    assert len(charts.neglect_cost(t["neglect"], "Not a genre").data) == 1
+    robust = charts.store_gap_by_genre(t["gap"], charts.ALL, only_robust=True)
+    assert len(robust.data[0].y) == int(t["gap"]["robust"].sum())
+    one_more = t["gap"].loc[~t["gap"]["robust"], "genre"].iloc[0]
+    assert len(charts.store_gap_by_genre(t["gap"], one_more, only_robust=True).data[0].y) == len(robust.data[0].y) + 1
+    for lens in ["Reach", "Truly successful"]:
+        fig = charts.importance_bars(t["imp"], lens, "Both")
+        assert max(max(v for v in tr.x if v == v) for tr in fig.data) == 100
+        assert all(a in ("↑", "↓", "–", "") for tr in fig.data for a in tr.text)
+    assert list(charts.update_cadence(t["cad"]).data[0].x) == list(charts.STRATUM_WORDS.values())

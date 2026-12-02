@@ -11,25 +11,41 @@ opts = filters.page_filters("drivers", [
 ])
 reach = opts["lens"] == "Reach"
 
+
+def store_colours(fig):
+    """Saved 3.1 figures use their own grey / green: repaint them with the dashboard's store colours."""
+    for t in fig.data:
+        c = {"Apple": theme.APPLE, "App Store": theme.APPLE, "Google Play": theme.GOOGLE}.get(t.name)
+        if c:
+            t.marker.color = c
+    return fig
+
+
 a, b = st.columns([5, 4], gap="medium")
 with a:
     ui.chart_card("What goes with reach" if reach else "What goes with real success",
                   sc.importance_bars(data.load_csv("staging", "importance.csv"), opts["lens"], f["store"]),
                   source="2.2 §9", height=ui.H_HERO,
-                  caption="Reach per year, app age left out · associations, not causes" if reach
-                  else "Top half in reach and reliable rating · associations, not causes")
+                  caption="Reach per year, app age left out · ↑ / ↓ = direction · associations, not causes" if reach
+                  else "Top half in reach and reliable rating · ↑ / ↓ = direction · associations, not causes")
 with b:
     cad = theme.compact(sc.update_cadence(data.load_csv("staging", "cadence_by_stratum.csv"), f["store"]))
-    cad.update_xaxes(title=None)
     cad.update_yaxes(title=None)
     ui.chart_card("Successful apps update every month", cad, source="2.4", height=ui.H_STACK,
-                  caption="Median updates per year · E0 < 10 ratings … E5 > 10k · App Store")
-    neg = theme.compact(sc.neglect_gap(data.load_csv("neglect", "groups.csv"), f["genre"], "> 6 months"))
+                  caption="Median updates per year, by the app's US ratings · App Store")
+    neg = theme.compact(sc.neglect_cost(data.load_csv("neglect", "groups.csv"), f["genre"], "> 6 months"))
     neg.update_xaxes(title=None, tickangle=0)
     neg.update_yaxes(title=None)
     ui.chart_card("Neglecting a store costs rating", neg, source="2.7", height=ui.H_STACK,
-                  variant="open", caption="Play − iOS rating (★), same apps · one store not updated 6+ months")
+                  variant="open", caption="Rating lost by the store left 6+ months without updates, "
+                                          "vs keeping both up to date (same apps)")
 ui.chart_card("What hurts the rating",
               sc.rating_complaints(data.load_csv("staging", "rating_complaints.csv")),
               source="2.3", height=ui.H_2COL, variant="open",
               caption="Google Play reviews · reliability complaints matter most")
+
+g1 = store_colours(data.load_figure_bare("graph", "web/G1_bars.json"))
+g1.update_layout(legend=dict(orientation="h", x=0, y=1.02, yanchor="bottom"))
+ui.chart_card("How the app is built goes with success", g1, source="3.1", height=ui.H_HERO, variant="open",
+              caption="Groups of apps built alike (similar features) · % truly successful in each group · "
+                      "dashed = average")

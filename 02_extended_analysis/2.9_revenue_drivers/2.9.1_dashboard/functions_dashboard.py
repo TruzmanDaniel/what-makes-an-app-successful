@@ -663,13 +663,16 @@ def model_score(spec, x):
     return 1 / (1 + math.exp(-z)), pushes
 
 
-def fig_two_ways(points, lang="en", entry=None, app=None, title=None, height=520):
+def fig_two_ways(points, lang="en", entry=None, app=None, title=None, height=520, colors=None, label_bg=None):
     """THE chart of 2.9: every chart app as a dot, audience (x, US ratings) vs likeness to the earners (y, %).
 
     points: [name, group, ratings, score] lists. entry: ratings to enter the grossing chart (vertical line).
     app: {"name", "score", "ratings" (None for an app not launched: drawn as a horizontal orange line)}.
+    colors: {group: colour} to override GROUP_COLOR (e.g. a dashboard where blue / green already mean the stores).
+    label_bg: background behind the corner labels, so dots never hide them.
     """
     t = T[lang]
+    colors = {**GROUP_COLOR, **(colors or {})}
     fig = go.Figure()
     for grp in "CAB":
         pts = [p for p in points if p[1] == grp]
@@ -677,11 +680,11 @@ def fig_two_ways(points, lang="en", entry=None, app=None, title=None, height=520
             continue
         name = t["group"][grp]
         fig.add_trace(go.Scatter(x=[p[2] for p in pts], y=[100 * p[3] for p in pts], mode="markers", name=name,
-                                 marker=dict(color=GROUP_COLOR[grp], size=7, opacity=0.55),
+                                 marker=dict(color=colors[grp], size=7, opacity=0.55),
                                  customdata=[p[0] for p in pts], hovertemplate=t["two_hover"]))
         xs, ys = sorted(p[2] for p in pts), sorted(100 * p[3] for p in pts)
         fig.add_trace(go.Scatter(x=[quantile(xs, .5)], y=[quantile(ys, .5)], mode="markers", showlegend=False,
-                                 marker=dict(color=GROUP_COLOR[grp], size=20, line=dict(color="black", width=1.5)),
+                                 marker=dict(color=colors[grp], size=20, line=dict(color="black", width=1.5)),
                                  hovertemplate=t["two_median"].format(grp=name.lower()) + "<extra></extra>"))
     lo = min([p[2] for p in points] + ([app["ratings"]] if app and app.get("ratings") else [])) / 2
     hi = max([p[2] for p in points] + ([app["ratings"]] if app and app.get("ratings") else [])) * 2
@@ -690,10 +693,12 @@ def fig_two_ways(points, lang="en", entry=None, app=None, title=None, height=520
         fig.add_vline(x=entry, line_dash="dot", line_color=GREY)
         fig.add_annotation(x=math.log10(entry), y=1, yref="paper", text=t["two_entry"].format(e=fmt(entry, lang)),
                            showarrow=False, xanchor="left", yanchor="top", xshift=4, font=dict(size=10, color=GREY))
-    for (x, y, xa, ya), q in zip([(0, 1, "left", "top"), (1, 1, "right", "top"), (0, 0, "left", "bottom"),
-                                  (1, 0, "right", "bottom")], t["two_q"]):
-        fig.add_annotation(x=x, y=y, xref="paper", yref="paper", text=f"<b>{q}</b>", showarrow=False, xanchor=xa,
-                           yanchor=ya, font=dict(size=10, color=GREY), yshift=-18 if ya == "top" else 0)
+    # top labels in the top corners; bottom labels just under the 50 % line, where there are few dots
+    for (x, y, yref, xa, ya), q in zip([(0, 1, "paper", "left", "top"), (1, 1, "paper", "right", "top"),
+                                        (0, 48, "y", "left", "top"), (1, 48, "y", "right", "top")], t["two_q"]):
+        fig.add_annotation(x=x, y=y, xref="paper", yref=yref, text=f"<b>{q}</b>", showarrow=False, xanchor=xa,
+                           yanchor=ya, font=dict(size=10, color=GREY), yshift=-18 if yref == "paper" else 0,
+                           bgcolor=label_bg)
     if app is not None:
         label = t["two_you_line"].format(n=app["name"], p=round(100 * app["score"]))
         if app.get("ratings"):

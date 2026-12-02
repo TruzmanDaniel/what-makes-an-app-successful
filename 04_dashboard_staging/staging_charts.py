@@ -151,38 +151,71 @@ def importance_bars(importance, lens="Reach", store="Both", top=10):
     Truly successful = 2.2 §9.5 label (AUC lost). Models no better than chance (Google Play quality, R² < 0)
     are left out with a note."""
     d = importance[(importance["lens"] == lens) & importance["store"].isin(_stores(store))]
-    shown = d[d["shown"]]
-    metric = d["metric"].iloc[0] if len(d) else "R²"
-    order = shown.groupby("predictor")["importance"].max().sort_values().tail(top).index
+    shown = d[d["shown"]].copy()
+    # client-facing scale: the most important variable of each store = 100 (no R² / AUC on screen)
+    shown["relative"] = 100 * shown["importance"] / shown.groupby("store")["importance"].transform("max")
+    order = shown.groupby("predictor")["relative"].max().sort_values().tail(top).index
+    outcome = OUTCOME_WORD.get(lens, lens.lower())
     fig = go.Figure()
     for name in _stores(store):
         s = shown[shown["store"] == name].set_index("predictor").reindex(order)
-        if s["importance"].notna().any():
+        if s["relative"].notna().any():
+            arrows = [_arrow(v) if pd.notna(r) else "" for v, r in zip(s["direction"], s["relative"])]
+            reading = [_reading(p, v, outcome) for p, v in zip(s.index, s["direction"])]
             fig.add_trace(go.Bar(
-                x=s["importance"], y=s.index, orientation="h",
-                name=f"{name} ({metric} {s['score'].dropna().iloc[0]:.2f})", marker_color=STORE_COLORS[name],
-                hovertemplate="%{y} · " + metric + " lost %{x:.3f}<extra>" + name + "</extra>"))
+                x=s["relative"], y=s.index, orientation="h", name=name, marker_color=STORE_COLORS[name],
+                text=arrows, textposition="outside", cliponaxis=False, textfont=dict(size=17, color=TEXT),
+                customdata=np.array(reading, dtype=object).reshape(-1, 1),
+                hovertemplate="%{y} · importance %{x:.0f}/100<br>%{customdata[0]}<extra>" + name + "</extra>"))
     hidden = d.loc[~d["shown"], "store"].unique()
+    note = f"↑ more of it goes with more {outcome} · ↓ less of it goes with more {outcome} · – no single direction"
     if len(hidden):
-        _note(fig, f"Not shown: {', '.join(hidden)} (the model predicts {lens.lower()} no better than chance).")
-    fig.update_layout(barmode="group", xaxis=dict(title=f"Importance ({metric} lost when shuffled)"), yaxis=NOGRID,
-                      margin=dict(b=40))
+        note += f"<br>Not shown: {', '.join(hidden)} (the model predicts {outcome} no better than chance)."
+    _note(fig, note)
+    fig.layout.annotations[-1].update(y=-0.13)            # below the axis title, not on the tick labels
+    fig.update_layout(barmode="group", xaxis=dict(title="How important (most important = 100)", range=[0, 115]),
+                      yaxis=NOGRID, margin=dict(b=90))
     return fig
+
+
+OUTCOME_WORD = {"Reach": "reach", "Quality": "rating", "Truly successful": "real success"}
+
+
+def _arrow(direction):
+    """Direction of a variable from 2.2's SHAP sign (correlation between the value and its effect, -1 … 1)."""
+    if pd.isna(direction) or abs(direction) < 0.2:
+        return "–"
+    return "↑" if direction > 0 else "↓"
+
+
+def _reading(predictor, direction, outcome):
+    a = _arrow(direction)
+    if a == "↑":
+        return f"more / larger {predictor} goes with more {outcome}"
+    if a == "↓":
+        return f"more / larger {predictor} goes with less {outcome}"
+    return "no single direction (e.g. depends on which genre)"
 
 
 def update_cadence(cadence, store="Both"):
     """#17 · Median updates per year by success stratum (E0 = < 10 ratings … E5 = > 10,000); App Store version
     history, so the store filter does not apply."""
     c = cadence.sort_values("rating_stratum")
+    labels = [STRATUM_WORDS.get(s, s) for s in c["rating_stratum"]]
+    top = float(c["updates_per_year"].max())
     fig = go.Figure(go.Bar(
-        x=c["rating_stratum"], y=c["updates_per_year"], marker_color=APPLE,
-        text=[f"{v:.1f}" for v in c["updates_per_year"]], textposition="outside",
+        x=labels, y=c["updates_per_year"], marker_color=APPLE,
+        text=[f"{v:.1f}" for v in c["updates_per_year"]], textposition="outside", cliponaxis=False,
         customdata=c[["capped_share", "apps"]].to_numpy(),
-        hovertemplate=("%{x} · median %{y:.1f} updates a year<br>%{customdata[0]:.0%} fill Apple's 25-version list · "
-                       "%{customdata[1]} apps<extra></extra>")))
-    fig.update_layout(xaxis=dict(NOGRID, title="Success stratum (number of US ratings: E0 < 10 … E5 > 10,000)"),
-                      yaxis=dict(title="Median updates per year"))
+        hovertemplate=("%{x} US ratings · median %{y:.1f} updates a year<br>%{customdata[0]:.0%} fill Apple's "
+                       "25-version list · %{customdata[1]} apps<extra></extra>")))
+    fig.update_layout(xaxis=dict(NOGRID, title="US ratings of the app"),
+                      yaxis=dict(title="Median updates per year", range=[0, top * 1.22]))
     return fig
+
+
+# the success strata of the App Store sample (01_data_collection, strata.svg), in words
+STRATUM_WORDS = {"E0": "none", "E1": "1–9", "E2": "10–99", "E3": "100–999", "E4": "1k–10k", "E5": "10k+"}
 
 
 def _neglect_rows(groups, genre, threshold):
@@ -225,6 +258,39 @@ def neglect_gap(groups, genre=ALL, threshold="> 6 months"):
         fig.add_hline(y=float(base.iloc[0]), line=DASH, annotation_text="both up to date",
                       annotation_position="bottom right", annotation_font=dict(size=10, color=MUTED))
     fig.update_layout(yaxis=dict(title="Play rating − iOS rating (★)"), xaxis=NOGRID)
+    return _note(fig, f"Not enough {genre} apps: showing all genres") if fallback else fig
+
+
+def neglect_cost(groups, genre=ALL, threshold="> 6 months"):
+    """#21 redone for clients · How much rating the neglected store loses, compared with keeping both stores up to
+    date (2.7's change in the Play − iOS gap vs "both current", 95 % CI). Android neglected: the change itself
+    (Play falls); iOS neglected: its sign flipped (the iOS rating is the one that falls)."""
+    t, fallback = _neglect_rows(groups, genre, threshold)
+    rows = []
+    for group, store, sign, label in [("Android neglected", "Google Play", 1, "Google Play not updated"),
+                                      ("iOS neglected", "App Store", -1, "App Store not updated")]:
+        r = t[t["group"] == group]
+        if r.empty:
+            continue
+        r = r.iloc[0]
+        lo, hi = sorted([sign * r["change_ci_low"], sign * r["change_ci_high"]])
+        rows.append(dict(label=label, store=store, value=sign * r["change_vs_baseline"], lo=lo, hi=hi, n=int(r["n"]),
+                         reliable=bool(r["reliable"])))
+    v = pd.DataFrame(rows)
+    fig = go.Figure(go.Bar(
+        x=v["label"], y=v["value"], marker_color=[STORE_COLORS[s] for s in v["store"]],
+        marker_opacity=[1 if r else 0.45 for r in v["reliable"]],
+        text=[f"{x:+.2f}★" for x in v["value"]], textposition="inside", insidetextanchor="end",
+        textfont=dict(color=TEXT, size=13),
+        error_y=dict(type="data", symmetric=False, array=v["hi"] - v["value"], arrayminus=v["value"] - v["lo"],
+                     color=MUTED, thickness=1),
+        customdata=v[["n", "lo", "hi"]].to_numpy(),
+        hovertemplate=("%{x} for " + threshold + ": its rating is %{y:+.2f}★ vs keeping both up to date<br>"
+                       "95 % range %{customdata[1]:+.2f} to %{customdata[2]:+.2f}★ · %{customdata[0]:,} apps"
+                       "<extra></extra>")))
+    fig.add_hline(y=0, line=dict(color=MUTED, width=1))
+    low = float(min(v["lo"].min(), 0))
+    fig.update_layout(yaxis=dict(title="Rating of the neglected store (★)", range=[low * 1.35, 0.08]), xaxis=NOGRID)
     return _note(fig, f"Not enough {genre} apps: showing all genres") if fallback else fig
 
 
@@ -276,10 +342,13 @@ def opportunity_map(genre_map, genre=ALL, view=None):
     return _note(fig, "Bubble = demand per active app · hollow = fewer than 100 launches (uncertain)")
 
 
-def store_gap_by_genre(gap, genre=ALL):
+def store_gap_by_genre(gap, genre=ALL, only_robust=False):
     """#63 · Where the same apps do relatively better: Android percentile − iOS percentile by genre (median, 95 %
-    CI, 2.10). Solid = robust (holds with random apps only); faded = not robust."""
+    CI, 2.10). Solid = robust (holds with random apps only); faded = not robust. `only_robust`: keep the robust
+    genres plus the filtered one (so every label fits in a half-width card)."""
     g = gap.sort_values("median_gap")
+    if only_robust:
+        g = g[g["robust"] | (g["genre"] == genre)]
     base = [GOOGLE if v > 0 else APPLE for v in g["median_gap"]]
     color = [c if genre in (ALL, n) else DIM for c, n in zip(base, g["genre"])]
     fig = go.Figure(go.Bar(
