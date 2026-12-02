@@ -124,7 +124,9 @@ def success_by_genre(genre_map, store="Both", genre=ALL, view=None):
 
 def truly_by_genre(truly, store="Both", genre=ALL):
     """2.2 §9.5 · Share of truly successful apps (top half of the genre in age-corrected reach AND in reliable
-    rating, >= 10 ratings) by genre, weighted catalogue; dashed line = the store's overall share."""
+    rating, >= 10 ratings) by genre, weighted catalogue; dashed line = the store's overall share.
+    ⚠️ Not for comparing genres: the label ranks apps within their own genre, so every genre gets a similar share by
+    construction. Use success_by_genre (2.8) to compare genres; this chart only describes the label."""
     t = truly[truly["store"].isin(_stores(store))]
     per = t[t["genre"] != ALL]
     order = per.groupby("genre")["share_truly"].mean().sort_values(ascending=False).index
@@ -285,7 +287,8 @@ def neglect_cost(groups, genre=ALL, threshold="> 6 months"):
         error_y=dict(type="data", symmetric=False, array=v["hi"] - v["value"], arrayminus=v["value"] - v["lo"],
                      color=MUTED, thickness=1),
         customdata=v[["n", "lo", "hi"]].to_numpy(),
-        hovertemplate=("%{x} for " + threshold + ": its rating is %{y:+.2f}★ vs keeping both up to date<br>"
+        hovertemplate=("%{x} for " + threshold + ": its rating, relative to the app's other store, is %{y:+.2f}★ "
+                       "vs keeping both up to date<br>"
                        "95 % range %{customdata[1]:+.2f} to %{customdata[2]:+.2f}★ · %{customdata[0]:,} apps"
                        "<extra></extra>")))
     fig.add_hline(y=0, line=dict(color=MUTED, width=1))

@@ -23,6 +23,9 @@ view = gm[(gm["mode"] == LENS[opts["lens"]]) & (gm["cohort"] == COHORT[opts["coh
           & (gm["threshold"] == THRESHOLD[opts["threshold"]])]
 
 fig = fx.opportunity_figure(view, highlight=f["genre"])
+# quadrant names left out: genres resting on few apps land in "blue ocean" (see presentation_plan.md)
+names = {n.upper() for n in fx.QUADRANT_NAMES.values()}
+fig.layout.annotations = [a for a in fig.layout.annotations if a.text not in names]
 fig.update_layout(margin=dict(b=90))
 ui.chart_card("Genre opportunity map", fig, source="2.8", height=ui.H_HERO,
               caption=f"Success = reaching the {opts['threshold'].lower()} of the store "
@@ -31,15 +34,16 @@ ui.chart_card("Genre opportunity map", fig, source="2.8", height=ui.H_HERO,
 rank = view.sort_values("success_rate", ascending=False)
 table = rank.assign(**{
     "Chance of success": rank["success_rate"] * 100,
+    "95 % range": [f"{lo * 100:.1f}–{hi * 100:.1f} %" for lo, hi in zip(rank["success_lo"], rank["success_hi"])],
     "Top-1 % share": rank["concentration"] * 100,
-})[["genre", "quadrant", "opportunity_score", "supply_active", "demand_open_per_active_app",
-    "Chance of success", "quality_bar", "Top-1 % share"]]
-table.columns = ["Genre", "Quadrant", "Score", "Active apps", "Open demand / app",
-                 "Chance of success", "Quality bar", "Top-1 % share"]
+})[["genre", "Chance of success", "95 % range", "n_cohort", "supply_active", "demand_open_per_active_app",
+    "quality_bar", "Top-1 % share"]]
+table.columns = ["Genre", "Chance of success", "95 % range", "Apps in sample", "Active apps", "Open demand / app",
+                 "Quality bar", "Top-1 % share"]
 table["Open demand / app"] = table["Open demand / app"].round().astype("Int64")
 table["Active apps"] = table["Active apps"].round().astype("Int64")
 config = {
-    "Score": st.column_config.ProgressColumn("Score", min_value=0, max_value=1, format="%.2f"),
+    "Apps in sample": st.column_config.NumberColumn(format="localized"),
     "Active apps": st.column_config.NumberColumn(format="localized"),
     "Open demand / app": st.column_config.NumberColumn(format="localized"),
     "Chance of success": st.column_config.NumberColumn(format="%.1f %%"),
@@ -50,7 +54,8 @@ config = {
 a, b = st.columns(2, gap="medium")
 with a:
     ui.table_card("Genre ranking", table, source="2.8", height=ui.H_FULL, variant="open",
-                  caption="Sorted by chance of success · follows the map filters", column_config=config,
+                  caption="Sorted by chance of success · follows the map filters · fewer than ~100 apps "
+                          "in sample = wide range, read with care", column_config=config,
                   highlight_col="Genre", highlight_value=f["genre"])
 gap = sc.store_gap_by_genre(data.load_csv("staging", "store_gap_random.csv"), f["genre"], only_robust=True)
 # half-width card: wrap the footnote and move it below the (long) axis title

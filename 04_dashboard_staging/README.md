@@ -40,7 +40,7 @@ CODE_DIRS = { ..., "staging": REPO_ROOT / "04_dashboard_staging" }
 | Overview · A few apps take almost everything (#1b, used) | — | `sc.top_share_curve(data.load_csv("staging", "top_share.csv"), f["store"])` (exact top 0.1–100 % shares, log axis) |
 | Overview · KPI "Top 1 % starts at" | — | `entry_thresholds.csv`: minimum US ratings / installs for the top 50 / 10 / 1 % |
 | Overview · Winners vs the typical app (#6) | `demo.winners_vs_typical(f["store"])` | `sc.winners_vs_typical(data.load_csv("staging", "winners_by_genre.csv"), f["store"])` |
-| Overview · Truly successful by genre (2.2 §9.5) | `demo.success_by_genre(f["store"], f["genre"])` | `sc.truly_by_genre(data.load_csv("staging", "truly_by_genre.csv"), f["store"], f["genre"])` |
+| Overview · Chance of success by genre (#29) | `demo.success_by_genre(f["store"], f["genre"])` | `sc.success_by_genre(data.load_csv("extended", "2.8_genre_map.csv"), f["store"], f["genre"])`. Not `truly_by_genre`: that label ranks apps within their own genre, so genres look alike by construction |
 | Drivers · What predicts… (#7 / #8, 3 lenses) | `demo.importance_bars(opts["lens"])` | `sc.importance_bars(data.load_csv("staging", "importance.csv"), opts["lens"], f["store"])` |
 | Drivers · Recently updated apps do better (#17) | `demo.binned_means(f["store"])` | `sc.update_cadence(data.load_csv("staging", "cadence_by_stratum.csv"), f["store"])` |
 | Drivers · Neglecting a store costs rating (#22) | `demo.neglect_bars()` | `sc.neglect_slopegraph(data.load_csv("neglect", "groups.csv"), f["genre"])` |

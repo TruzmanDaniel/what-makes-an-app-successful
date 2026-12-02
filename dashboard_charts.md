@@ -22,13 +22,13 @@ context, not a decision.
 
 | Page | Charts (template slot ← chart #) | Status |
 |---|---|---|
-| **Overview** | reach vs quality ← #73 · concentration ← #1 · winners vs typical ← #6 · truly successful by genre ← 2.2 §9.5 label (new chart, see below) | #73 ready · the rest in staging |
+| **Overview** | reach vs quality ← #73 · concentration ← #1 · winners vs typical ← #6 · chance of success by genre ← #29 | #73 ready · the rest in staging |
 | **Drivers** | what predicts (Reach / Quality / Truly successful lens) ← #7 / #8 / §9.5 · updates ← #17 · neglect ← #22 · "store-page text" placeholder ← #21 · what hurts the rating ← #15 | all in staging |
 | **Market** | opportunity map ← #31 · earn vs download ← #61 · iOS or Android first ← #63 · network ← #78 · "genre ranking" placeholder ← #29 | #61, #78 ready · #31, #63, #29 in staging |
 | **Simulator** | better on iOS or Android ← look-up on #66–67 · two ways to earn with your app ← #45 · chance-of-success gauge | look-up in staging · #45 for Dani to wire (his 2.9.1 module) · **gauge pending the team's decision** |
 
 - **"In staging":** a Streamlit-ready version built in `04_dashboard_staging/`, which reads the analyses' outputs and never edits a notebook or `04_dashboard/`. **Its README has the exact swap for every slot**, validated on a copy of the dashboard (150 filter combinations, 0 errors).
-- **The Overview slot "Truly successful by genre" (source 2.2 §9.5) is a new chart** that wasn't in this catalogue: the weighted share of truly successful apps by genre (10.8 % App Store, 9.7 % Play overall, ≥ 10 ratings). #29 (2.8's chance of success) moves to the Market page, where its filters already exist.
+- **Overview "by genre" uses #29 (chance of success), not "truly successful by genre":** the truly-successful label ranks each app within its own genre, so every genre gets a similar share by construction, and the genre bars don't mean one genre succeeds more. The overall ~1 in 10 (10.8 % App Store, 9.7 % Play) stays as a KPI.
 - **Before swapping:** one line in `core/data.py` is needed for every saved Plotly JSON (`skip_invalid=True`). See the staging README.
 - **Mentioned instead of charted:** #11 (same drivers in both stores, ρ 0.98), #13 (Play rates the same app ~0.2★ lower in every genre), #69 ("Android" partly means "outside the US").
 

@@ -31,14 +31,14 @@ with a:
 with b:
     cad = theme.compact(sc.update_cadence(data.load_csv("staging", "cadence_by_stratum.csv"), f["store"]))
     cad.update_yaxes(title=None)
-    ui.chart_card("Successful apps update every month", cad, source="2.4", height=ui.H_STACK,
+    ui.chart_card("The most-rated apps update about monthly", cad, source="2.4", height=ui.H_STACK,
                   caption="Median updates per year, by the app's US ratings · App Store")
     neg = theme.compact(sc.neglect_cost(data.load_csv("neglect", "groups.csv"), f["genre"], "> 6 months"))
     neg.update_xaxes(title=None, tickangle=0)
     neg.update_yaxes(title=None)
     ui.chart_card("Neglecting a store costs rating", neg, source="2.7", height=ui.H_STACK,
-                  variant="open", caption="Rating lost by the store left 6+ months without updates, "
-                                          "vs keeping both up to date (same apps)")
+                  variant="open", caption="How much lower the store left 6+ months without updates rates the "
+                                          "app, relative to its other store, vs apps kept up to date on both")
 ui.chart_card("What hurts the rating",
               sc.rating_complaints(data.load_csv("staging", "rating_complaints.csv")),
               source="2.3", height=ui.H_2COL, variant="open",

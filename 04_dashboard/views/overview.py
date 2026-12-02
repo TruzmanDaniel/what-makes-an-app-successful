@@ -75,11 +75,13 @@ with b:
     win.update_xaxes(title=None)
     ui.chart_card("Winners vs the typical app", win, source="2.2 §8.7", height=ui.H_STACK,
                   variant="open", caption="Genre share among winners ÷ share in the catalogue (1 = same)")
-ui.chart_card("Truly successful by genre",
-              sc.truly_by_genre(data.load_csv("staging", "truly_by_genre.csv"), f["store"], f["genre"]),
-              source="2.2 §9.5", height=ui.H_FULL, variant="open",
-              caption="Top half of its genre in age-corrected reach and in reliable rating "
-                      "· dashed = store average")
+# Not "truly successful by genre": that label ranks apps within their own genre, so every genre gets a similar
+# share by construction. Chance of success compares genres on one store-wide bar.
+ui.chart_card("Chance of success by genre",
+              sc.success_by_genre(data.load_csv("extended", "2.8_genre_map.csv"), f["store"], f["genre"]),
+              source="2.8", height=ui.H_FULL, variant="open",
+              caption="Share of App Store apps launched 2022–2025 that reach the top 5 % of the store "
+                      "· bars = 95 % range")
 
 ui.section("Takeaways")
 ui.insight_row([
