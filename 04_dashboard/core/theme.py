@@ -1,4 +1,6 @@
 """Design tokens + plotly template (dark, matches the repo README SVGs)."""
+import re
+
 import plotly.graph_objects as go
 import plotly.io as pio
 import streamlit as st
@@ -42,8 +44,18 @@ def _hover(fig: go.Figure) -> None:
     for t in fig.data:
         if not hasattr(t, "hoverlabel"):
             continue
+        color = _trace_color(t)
         t.hoverlabel.update(bgcolor=SURFACE_2, font=HOVER["font"], namelength=-1, align="left",
-                            bordercolor=_trace_color(t) or BORDER)
+                            bordercolor=color or BORDER)
+        # Plotly draws the trace name in a separate side box that ignores bgcolor; move it
+        # inside the card (bold, in the series colour) and drop the side box.
+        tpl = getattr(t, "hovertemplate", None)
+        if isinstance(tpl, str) and t.name:
+            extra = re.search(r"<extra>(.*?)</extra>", tpl)
+            if extra is None or extra.group(1):     # side box shown (default or custom text)
+                body = tpl[:extra.start()] if extra else tpl
+                span = f"<span style='color:{color}'>" if color else "<span>"
+                t.hovertemplate = f"{body}<br>{span}<b>{t.name}</b></span><extra></extra>"
 
 
 def _template() -> go.layout.Template:

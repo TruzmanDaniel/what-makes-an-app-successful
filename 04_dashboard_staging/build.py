@@ -63,6 +63,12 @@ def main():
     for store, key in (("App Store", "top1_ratings_apple"), ("Google Play", "top1_installs_play")):
         results[key] = tables.top_share_from_lorenz(conc[conc.store == store])
         ok.append(check(key, results[key], EXPECTED[key], tol=0.01))
+    tops = tables.top_shares(cat, gcat)
+    tops.to_csv(OUT / "top_share.csv", index=False)
+    tables.entry_thresholds(cat, gcat).to_csv(OUT / "entry_thresholds.csv", index=False)
+    for store, key in (("App Store", "top1_ratings_apple"), ("Google Play", "top1_installs_play")):
+        ok.append(check(key + " (exact)", float(tops.query("store == @store and top == 0.01").share.iloc[0]),
+                        EXPECTED[key], tol=0.01))
 
     print("#6 winners vs catalogue")
     win = tables.winners_by_genre(fa, frames, gp_frames)

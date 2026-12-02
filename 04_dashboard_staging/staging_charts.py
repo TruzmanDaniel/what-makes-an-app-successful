@@ -63,6 +63,27 @@ def concentration_curve(concentration, store="Both"):
     return fig
 
 
+def top_share_curve(top_share, store="Both", labels=(0.001, 0.01)):
+    """#1b · Share of US ratings (App Store) / installs (Google Play) held by the top x % of apps, on a log x axis so
+    the top 0.1-10 % (where everything happens) gets the room. Table: output/top_share.csv."""
+    t = top_share[top_share["top"] > 0]
+    fig = go.Figure()
+    for name in _stores(store):
+        c = t[t["store"] == name].sort_values("top")
+        unit = "ratings" if name == "App Store" else "installs"
+        lab = [f"{v:.0%}" if any(np.isclose(x, labels)) else "" for x, v in zip(c["top"], c["share"])]
+        fig.add_trace(go.Scatter(
+            x=c["top"], y=c["share"], mode="lines+markers+text", name=name, text=lab,
+            textposition="top center" if name == "App Store" else "bottom center",
+            textfont=dict(size=11, color=STORE_COLORS[name]),
+            line=dict(color=STORE_COLORS[name], width=3), marker=dict(size=6),
+            hovertemplate="Top %{x:.1%} of apps · %{y:.1%} of " + unit + "<extra>" + name + "</extra>"))
+    fig.update_layout(xaxis=dict(title="Top x % of apps (log scale)", type="log", range=[-3.25, 0.1],
+                                 tickvals=[0.001, 0.01, 0.1, 1], ticktext=["0.1 %", "1 %", "10 %", "100 %"]),
+                      yaxis=dict(title="Share of ratings / installs", tickformat=".0%", range=[0.2, 1.12]))
+    return fig
+
+
 def winners_vs_typical(winners, store="Both", top=12):
     """#6 · How over-represented each genre is among the winners (charts, search, developer, similar) vs the
     catalogue: ratio of shares (1 = same as the catalogue)."""

@@ -48,6 +48,39 @@ def concentration(cat, gcat):
     return pd.concat(parts, ignore_index=True)
 
 
+TOPS = (0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0)
+
+
+def top_shares(cat, gcat, tops=TOPS):
+    """Share of US ratings (App Store) / installs (Google Play) held by the top x % of apps, read exactly off the
+    weighted cumulative curve (not the 201-point Lorenz grid, too coarse below the top 0.5 %)."""
+    rows = []
+    for store, df, col in (("App Store", cat, "userRatingCount_us"), ("Google Play", gcat, "installs_exact")):
+        v, w = df[col].astype(float).to_numpy(), df["weight_screen"].astype(float).to_numpy()
+        ok = ~np.isnan(v) & ~np.isnan(w)
+        v, w = v[ok], w[ok]
+        order = np.argsort(-v)                      # largest first
+        v, w = v[order], w[order]
+        cum_w = np.concatenate([[0], np.cumsum(w) / w.sum()])
+        cum_v = np.concatenate([[0], np.cumsum(v * w) / (v * w).sum()])
+        rows += [dict(store=store, measure=col, top=t, share=float(np.interp(t, cum_w, cum_v))) for t in tops]
+    return pd.DataFrame(rows)
+
+
+def entry_thresholds(cat, gcat, tops=(0.5, 0.1, 0.01)):
+    """Minimum US ratings (App Store) / installs (Google Play) to be in the top x % of the weighted catalogue
+    (top 0.5 = the median app): the "entry ticket" to each tier."""
+    rows = []
+    for store, df, col in (("App Store", cat, "userRatingCount_us"), ("Google Play", gcat, "installs_exact")):
+        v, w = df[col].astype(float).to_numpy(), df["weight_screen"].astype(float).to_numpy()
+        ok = ~np.isnan(v) & ~np.isnan(w)
+        v, w = v[ok], w[ok]
+        order = np.argsort(v)
+        v, cw = v[order], np.cumsum(w[order]) / w.sum()
+        rows += [dict(store=store, measure=col, top=t, min_value=float(v[np.searchsorted(cw, 1 - t)])) for t in tops]
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------- #6 winners vs catalogue (2.2 §8.7)
 
 def winners_by_genre(fa, frames, gp_frames):

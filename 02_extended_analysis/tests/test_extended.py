@@ -240,3 +240,13 @@ def test_opportunity_figure_on_real_table():
     t = pd.read_csv(path)
     v = t[(t["mode"] == "users") & (t["cohort"] == "2022-2025") & (t["threshold"] == "top5")]
     assert len(fx.opportunity_figure(v).data[0].x) > 0
+
+
+def test_bubble_diameters_shared_scale_and_cap():
+    d = np.array([1.0, 4.0, 9.0, 16.0, 400.0])
+    o = d / 4                                  # open demand = 25 % of demand -> inner diameter = half the outer
+    outer, inner, capped = fx.bubble_diameters(d, o, ref_px=400, cap_px=300, min_px=1)
+    assert capped.tolist() == [False, False, False, False, True]
+    assert np.allclose(inner[:4], outer[:4] / 2)               # same area scale for both circles
+    assert np.isclose(inner[4], outer[4] / 2) and outer[4] == 300  # capped: proportion kept
+    assert np.allclose(outer[1] / outer[0], 2)                  # area proportional to demand

@@ -22,7 +22,7 @@ view = gm[(gm["mode"] == LENS[opts["lens"]]) & (gm["cohort"] == COHORT[opts["coh
           & (gm["threshold"] == THRESHOLD[opts["threshold"]])]
 
 fig = fx.opportunity_figure(view, highlight=f["genre"])
-fig.update_layout(margin=dict(b=70))
+fig.update_layout(margin=dict(b=90))
 ui.chart_card("Genre opportunity map", fig, source="2.8", height=ui.H_HERO,
               caption=f"Success = reaching the {opts['threshold'].lower()} of the store "
                       f"· {opts['cohort']} · {opts['lens']} lens")

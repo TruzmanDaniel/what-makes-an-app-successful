@@ -1,0 +1,7 @@
+store,measure,top,min_value
+App Store,userRatingCount_us,0.5,0.0
+App Store,userRatingCount_us,0.1,42.0
+App Store,userRatingCount_us,0.01,6922.0
+Google Play,installs_exact,0.5,750.0
+Google Play,installs_exact,0.1,63154.0
+Google Play,installs_exact,0.01,8529119.0

@@ -25,19 +25,32 @@ def _path(source: str, filename: str) -> Path:
     return path
 
 
+def _mtime(source: str, filename: str) -> float:
+    return _path(source, filename).stat().st_mtime
+
+
+# The file's modification time is part of each cache key: when an analysis re-saves an output, the next run
+# reads the new file instead of the cached copy (no server restart needed).
 @st.cache_data
-def load_csv(source: str, filename: str, **kwargs) -> pd.DataFrame:
+def _read_csv(source: str, filename: str, mtime: float, **kwargs) -> pd.DataFrame:
     return pd.read_csv(_path(source, filename), **kwargs)
 
 
-@st.cache_data
-def load_json(source: str, filename: str):
-    return json.loads(_path(source, filename).read_text(encoding="utf-8"))
+def load_csv(source: str, filename: str, **kwargs) -> pd.DataFrame:
+    return _read_csv(source, filename, _mtime(source, filename), **kwargs)
 
 
 @st.cache_data
-def _figure_text(source: str, filename: str) -> str:
+def _read_text(source: str, filename: str, mtime: float) -> str:
     return _path(source, filename).read_text(encoding="utf-8")
+
+
+def load_json(source: str, filename: str):
+    return json.loads(_read_text(source, filename, _mtime(source, filename)))
+
+
+def _figure_text(source: str, filename: str) -> str:
+    return _read_text(source, filename, _mtime(source, filename))
 
 
 def load_figure(source: str, filename: str):
@@ -53,12 +66,21 @@ def load_figure_bare(source: str, filename: str):
     return fig
 
 
+_loaded: dict[str, float] = {}
+
+
 def import_from(code_key: str, module_name: str):
-    """Import a module from an analysis folder without copying it."""
+    """Import a module from an analysis folder without copying it. Streamlit only reloads the views, so a
+    module whose .py file changed since it was imported is reloaded here."""
     folder = str(CODE_DIRS[code_key])
     if folder not in sys.path:
         sys.path.insert(0, folder)
-    return importlib.import_module(module_name)
+    mod = importlib.import_module(module_name)
+    mtime = Path(mod.__file__).stat().st_mtime
+    if _loaded.setdefault(module_name, mtime) != mtime:
+        mod = importlib.reload(mod)
+        _loaded[module_name] = mtime
+    return mod
 
 
 @st.cache_data

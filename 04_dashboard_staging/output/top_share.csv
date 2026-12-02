@@ -1,0 +1,21 @@
+store,measure,top,share
+App Store,userRatingCount_us,0.001,0.6963281112563423
+App Store,userRatingCount_us,0.002,0.797469679990415
+App Store,userRatingCount_us,0.005,0.9057696259994539
+App Store,userRatingCount_us,0.01,0.9515384910818488
+App Store,userRatingCount_us,0.02,0.9783252926772081
+App Store,userRatingCount_us,0.05,0.9942522088508425
+App Store,userRatingCount_us,0.1,0.9981648109688163
+App Store,userRatingCount_us,0.2,0.9994926635670591
+App Store,userRatingCount_us,0.5,1.000000000000043
+App Store,userRatingCount_us,1.0,1.000000000000043
+Google Play,installs_exact,0.001,0.4471571735360222
+Google Play,installs_exact,0.002,0.5770251222752262
+Google Play,installs_exact,0.005,0.7480560702813331
+Google Play,installs_exact,0.01,0.8654009310123628
+Google Play,installs_exact,0.02,0.9355034458935436
+Google Play,installs_exact,0.05,0.9798441246649574
+Google Play,installs_exact,0.1,0.9931200000225572
+Google Play,installs_exact,0.2,0.9979957167179995
+Google Play,installs_exact,0.5,0.9998385319991336
+Google Play,installs_exact,1.0,0.9999999999999991

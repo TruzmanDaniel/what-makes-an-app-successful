@@ -71,6 +71,7 @@ def t():
 def test_store_filtered_charts(t, store):
     n = 1 if store != "Both" else 2
     assert len(charts.concentration_curve(t["conc"], store).data) == 1 + n       # + equal-share line
+    assert len(charts.top_share_curve(pd.read_csv(OUT / "top_share.csv"), store).data) == n
     assert len(charts.winners_vs_typical(t["win"], store).data) == n
     assert len(charts.importance_bars(t["imp"], "Reach", store).data) == n
     assert len(charts.importance_bars(t["imp"], "Truly successful", store).data) == n
