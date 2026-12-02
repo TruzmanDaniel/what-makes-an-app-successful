@@ -49,9 +49,10 @@ def page_filters(page: str, spec: list[dict]) -> dict:
         default = s.get("default", opts[0])
         with col:
             if kind == "select":
-                val = st.selectbox(s["label"], opts, index=opts.index(default), key=key)
+                val = st.selectbox(s["label"], opts, index=opts.index(default), key=key,
+                                   help=s.get("help"))
             else:
                 widget = st.pills if kind == "pills" else st.segmented_control
-                val = widget(s["label"], opts, default=default, key=key)
+                val = widget(s["label"], opts, default=default, key=key, help=s.get("help"))
         values[s["key"]] = val if val is not None else default
     return values

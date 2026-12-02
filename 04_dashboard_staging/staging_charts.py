@@ -287,9 +287,11 @@ def neglect_cost(groups, genre=ALL, threshold="> 6 months"):
         error_y=dict(type="data", symmetric=False, array=v["hi"] - v["value"], arrayminus=v["value"] - v["lo"],
                      color=MUTED, thickness=1),
         customdata=v[["n", "lo", "hi"]].to_numpy(),
-        hovertemplate=("%{x} for " + threshold + ": its rating, relative to the app's other store, is %{y:+.2f}★ "
-                       "vs keeping both up to date<br>"
-                       "95 % range %{customdata[1]:+.2f} to %{customdata[2]:+.2f}★ · %{customdata[0]:,} apps"
+        hovertemplate=("<b>%{x}</b> for " + threshold + "<br>"
+                       "Rating vs its other store: <b>%{y:+.2f}★</b><br>"
+                       "(vs keeping both up to date)<br>"
+                       "95 % range %{customdata[1]:+.2f} to %{customdata[2]:+.2f}★<br>"
+                       "%{customdata[0]:,} apps"
                        "<extra></extra>")))
     fig.add_hline(y=0, line=dict(color=MUTED, width=1))
     low = float(min(v["lo"].min(), 0))
@@ -303,12 +305,13 @@ def rating_complaints(complaints):
     c = complaints.sort_values("difference")
     fig = go.Figure(go.Bar(
         x=c["difference"] * 100, y=c["topic"], orientation="h",
-        marker_color=[ORANGE if v < 0 else ACCENT for v in c["difference"]],
+        marker_color=[ORANGE if v < 0 else "#9085e9" for v in c["difference"]],  # not ACCENT: blue = App Store
         customdata=(c[["share_low_rated", "share_high_rated"]] * 100).to_numpy(),
         hovertemplate=("%{y} · %{customdata[0]:.1f} % of reviews of low-rated apps vs %{customdata[1]:.1f} % of "
                        "high-rated<extra></extra>")))
     fig.add_vline(x=0, line=dict(color=MUTED, width=1))
-    fig.update_layout(xaxis=dict(title="Share in high-rated − low-rated apps (pp) · left = complaints of low-rated apps"),
+    fig.update_layout(xaxis=dict(title="% of reviews in high-rated (≥ 4.5★) − low-rated (< 4★) apps<br>"
+                                       "← More in low-rated  · More in high-rated →"),
                       yaxis=NOGRID)
     return fig
 
@@ -345,13 +348,17 @@ def opportunity_map(genre_map, genre=ALL, view=None):
     return _note(fig, "Bubble = demand per active app · hollow = fewer than 100 launches (uncertain)")
 
 
-def store_gap_by_genre(gap, genre=ALL, only_robust=False):
+def store_gap_by_genre(gap, genre=ALL, only_robust=False, top_android=0):
     """#63 · Where the same apps do relatively better: Android percentile − iOS percentile by genre (median, 95 %
     CI, 2.10). Solid = robust (holds with random apps only); faded = not robust. `only_robust`: keep the robust
-    genres plus the filtered one (so every label fits in a half-width card)."""
+    genres plus the filtered one (so every label fits in a half-width card). `top_android`: also keep the n
+    genres with the largest Android lead (robust or faded), so the Android side is not empty."""
     g = gap.sort_values("median_gap")
     if only_robust:
-        g = g[g["robust"] | (g["genre"] == genre)]
+        keep = g["robust"] | (g["genre"] == genre)
+        if top_android:
+            keep |= g["genre"].isin(g[g["median_gap"] > 0].nlargest(top_android, "median_gap")["genre"])
+        g = g[keep]
     base = [GOOGLE if v > 0 else APPLE for v in g["median_gap"]]
     color = [c if genre in (ALL, n) else DIM for c, n in zip(base, g["genre"])]
     fig = go.Figure(go.Bar(

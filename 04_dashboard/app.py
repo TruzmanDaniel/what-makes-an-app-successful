@@ -23,7 +23,7 @@ PAGES = [
 # Which global filters apply on each page
 FILTERS_BY_PAGE = {
     "Overview": dict(store=True, genre=True),
-    "Drivers": dict(store=True, genre=True),
+    "Drivers": dict(store=True, genre=False),
     "Market": dict(store=False, genre=True, genre_help="Highlights the genre on the charts"),
     "Simulator": dict(store=False, genre=False),
 }

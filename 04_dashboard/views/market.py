@@ -13,7 +13,12 @@ COHORT = {"Launched 2022–2025": "2022-2025", "Launched 2016–2019": "2016-201
 THRESHOLD = {"Top 5 %": "top5", "Top 10 %": "top10", "Top 1 %": "top1"}
 
 opts = filters.page_filters("market", [
-    dict(key="lens", label="Lens", options=list(LENS)),
+    dict(key="lens", label="Lens", options=list(LENS), help=(
+        "**Users:** reach in estimated users. Each genre's ratings are scaled by its ratings per install "
+        "(from Google Play). Users rate more in some genres than in others, so the same number of ratings "
+        "is not the same success: where people rarely rate, fewer ratings are needed.\n\n"
+        "**Popularity:** reach in raw US ratings, with one bar for the whole store whatever the genre."
+    )),
     dict(key="cohort", label="Cohort", options=list(COHORT), kind="select"),
     dict(key="threshold", label="Success threshold", options=list(THRESHOLD)),
 ])
@@ -28,7 +33,8 @@ names = {n.upper() for n in fx.QUADRANT_NAMES.values()}
 fig.layout.annotations = [a for a in fig.layout.annotations if a.text not in names]
 fig.update_layout(margin=dict(b=90))
 ui.chart_card("Genre opportunity map", fig, source="2.8", height=ui.H_HERO,
-              caption=f"Success = reaching the {opts['threshold'].lower()} of the store "
+              caption=f"Success = reaching the {opts['threshold'].lower()} of the store in reach "
+                      f"({'estimated users' if opts['lens'] == 'Users' else 'US ratings'}) "
                       f"· {opts['cohort']} · {opts['lens']} lens")
 
 rank = view.sort_values("success_rate", ascending=False)
@@ -36,10 +42,10 @@ table = rank.assign(**{
     "Chance of success": rank["success_rate"] * 100,
     "95 % range": [f"{lo * 100:.1f}–{hi * 100:.1f} %" for lo, hi in zip(rank["success_lo"], rank["success_hi"])],
     "Top-1 % share": rank["concentration"] * 100,
-})[["genre", "Chance of success", "95 % range", "n_cohort", "supply_active", "demand_open_per_active_app",
-    "quality_bar", "Top-1 % share"]]
-table.columns = ["Genre", "Chance of success", "95 % range", "Apps in sample", "Active apps", "Open demand / app",
-                 "Quality bar", "Top-1 % share"]
+})[["genre", "Chance of success", "95 % range", "supply_active", "demand_open_per_active_app",
+    "Top-1 % share", "quality_bar", "n_cohort"]]
+table.columns = ["Genre", "Chance of success", "95 % range", "Active apps", "Open demand / app",
+                 "Top-1 % share", "Quality bar", "Apps in sample"]
 table["Open demand / app"] = table["Open demand / app"].round().astype("Int64")
 table["Active apps"] = table["Active apps"].round().astype("Int64")
 config = {
@@ -48,7 +54,7 @@ config = {
     "Open demand / app": st.column_config.NumberColumn(format="localized"),
     "Chance of success": st.column_config.NumberColumn(format="%.1f %%"),
     "Quality bar": st.column_config.NumberColumn(format="%.2f ★"),
-    "Top-1 % share": st.column_config.NumberColumn(format="%.0f %%"),
+    "Top-1 % share": st.column_config.NumberColumn(format="%.0f %%", alignment="left"),
 }
 
 a, b = st.columns(2, gap="medium")
@@ -57,16 +63,18 @@ with a:
                   caption="Sorted by chance of success · follows the map filters · fewer than ~100 apps "
                           "in sample = wide range, read with care", column_config=config,
                   highlight_col="Genre", highlight_value=f["genre"])
-gap = sc.store_gap_by_genre(data.load_csv("staging", "store_gap_random.csv"), f["genre"], only_robust=True)
+gap = sc.store_gap_by_genre(data.load_csv("staging", "store_gap_random.csv"), f["genre"], only_robust=True,
+                             top_android=3)
 # half-width card: wrap the footnote and move it below the (long) axis title
 gap.update_layout(margin=dict(b=120))
 gap.layout.annotations[-1].update(
-    y=-0.2, text="Only genres that hold with random apps (+ the one you filter, faded if it doesn't)"
+    y=-0.2, text="Faded = difference not confirmed, don't base decisions on it<br>Solid = confirmed on unbiased random apps"
                  "<br>“Android” partly means “outside the US”")
 with b:
     ui.chart_card("iOS or Android first?", gap,
                   source="2.10", height=ui.H_FULL, variant="open",
-                  caption="Same apps · percentile gap · genres where the difference is solid")
+                  caption="Median gap in reach percentile (Android − iOS) of the same apps in both stores: "
+                          "the store where apps of each genre do better")
 
 # two ways to earn (2.9.4): rebuilt here so it follows the genre filter; its own colours, since blue / green
 # mean the stores everywhere else in the dashboard
@@ -91,6 +99,10 @@ G5_LABELS = ["Same genre<br>(% of recommendations)", "Big apps shown<br>next to 
 for t in g5.data:
     t.marker.color = {"Apple": theme.APPLE, "Google Play": theme.GOOGLE}.get(t.name, t.marker.color)
     t.x = G5_LABELS[:len(t.x)]
+g5.update_layout(margin=dict(b=130))
+g5.add_annotation(text="Right two bars: correlation (×100) of size / rating<br>between an app and the apps "
+                       "recommended next to it, not a %", xref="paper", yref="paper", x=0, y=-0.25,
+                  xanchor="left", yanchor="top", showarrow=False, font=dict(size=11, color=theme.MUTED))
 
 c, d = st.columns(2, gap="medium")
 with c:

@@ -33,7 +33,7 @@ with b:
     cad.update_yaxes(title=None)
     ui.chart_card("The most-rated apps update about monthly", cad, source="2.4", height=ui.H_STACK,
                   caption="Median updates per year, by the app's US ratings · App Store")
-    neg = theme.compact(sc.neglect_cost(data.load_csv("neglect", "groups.csv"), f["genre"], "> 6 months"))
+    neg = theme.compact(sc.neglect_cost(data.load_csv("neglect", "groups.csv"), filters.ALL_GENRES, "> 6 months"))
     neg.update_xaxes(title=None, tickangle=0)
     neg.update_yaxes(title=None)
     ui.chart_card("Neglecting a store costs rating", neg, source="2.7", height=ui.H_STACK,
