@@ -7,6 +7,22 @@ pip install -r 04_dashboard/requirements.txt
 streamlit run 04_dashboard/app.py        # from the repo root
 ```
 
+## The pages
+
+Screenshots with the default filters (both stores, all genres).
+
+**Overview · what success looks like.** How concentrated success is, reach vs quality, and the chance of success by genre.
+
+<p align="center"><img src="assets/screenshots/overview.png" alt="Overview page: headline numbers, reach vs quality quadrants, concentration curve, winners vs the typical app and chance of success by genre" width="100%"></p>
+
+**Drivers · what goes with it.** What goes with reach, how often top apps update, what neglecting a store costs, the profiles of successful apps and what hurts the rating.
+
+<p align="center"><img src="assets/screenshots/drivers.png" alt="Drivers page: importance of each variable for reach, update frequency by ratings, rating cost of neglecting a store, community graph of app profiles and review topics that hurt the rating" width="100%"></p>
+
+**Market · where to compete.** Genre opportunity map and ranking, iOS or Android first, earning vs being downloaded, and how stores pick "similar apps".
+
+<p align="center"><img src="assets/screenshots/market.png" alt="Market page: genre opportunity map, genre ranking table, iOS or Android gap by genre, earning vs being downloaded and how stores pick similar apps" width="100%"></p>
+
 ```
 04_dashboard/
 ├── app.py              # entry: theme, CSS, navigation, global filters

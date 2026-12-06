@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="296" viewBox="0 0 960 296" role="img"><style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;}
+.t{fill:#f0f3f6;font-size:20px;font-weight:650;}
+.s{fill:#7d8590;font-size:13px;}
+.n{fill:#0d1117;font-size:13px;font-weight:700;}
+.h{fill:#f0f3f6;font-size:16px;font-weight:650;}
+.d{fill:#b7bec8;font-size:12.5px;}
+.q{fill:#7d8590;font-size:12px;font-style:italic;}
+.c{font-size:11.5px;font-weight:650;}
+.ln{stroke-dasharray:800;stroke-dashoffset:800;animation:draw 1.1s ease-out forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.st{animation:in .5s ease-out both;}
+@keyframes in{from{opacity:0;transform:translateY(6px);}}
+@media (prefers-reduced-motion:reduce){.ln{animation:none;stroke-dashoffset:0;}.st{animation:none;}}
+</style>
+<rect x="0.5" y="0.5" width="959" height="295" rx="14" fill="#0d1117" stroke="#2a313c"/>
+<text x="24" y="38" class="t">How the project was built</text>
+<text x="24" y="60" class="s">From public store pages to a dashboard that helps decide where and how an app can succeed.</text>
+<line class="ln" x1="96" y1="112" x2="864" y2="112" stroke="#2a313c" stroke-width="2"/>
+<g class="st" style="animation-delay:0.15s">
+<circle cx="96.0" cy="112" r="17" fill="#0d1117" stroke="#3987e5" stroke-width="2"/>
+<circle cx="96.0" cy="112" r="12" fill="#3987e5"/>
+<text x="96.0" y="116.5" class="n" text-anchor="middle">1</text>
+<text x="96.0" y="158" class="h" text-anchor="middle">Collect</text>
+<text x="96.0" y="180" class="d" text-anchor="middle">App Store and Google</text>
+<text x="96.0" y="196" class="d" text-anchor="middle">Play store pages</text>
+<text x="96.0" y="256" class="q" text-anchor="middle">Which apps exist, and</text>
+<text x="96.0" y="271" class="q" text-anchor="middle">what can we see?</text>
+</g>
+<g class="st" style="animation-delay:0.30s">
+<circle cx="288.0" cy="112" r="17" fill="#0d1117" stroke="#199e70" stroke-width="2"/>
+<circle cx="288.0" cy="112" r="12" fill="#199e70"/>
+<text x="288.0" y="116.5" class="n" text-anchor="middle">2</text>
+<text x="288.0" y="158" class="h" text-anchor="middle">Clean &amp; join</text>
+<text x="288.0" y="180" class="d" text-anchor="middle">The same app, both</text>
+<text x="288.0" y="196" class="d" text-anchor="middle">stores, one table</text>
+<text x="288.0" y="256" class="q" text-anchor="middle">Is the data fair</text>
+<text x="288.0" y="271" class="q" text-anchor="middle">to compare?</text>
+</g>
+<g class="st" style="animation-delay:0.45s">
+<circle cx="480.0" cy="112" r="17" fill="#0d1117" stroke="#c98500" stroke-width="2"/>
+<circle cx="480.0" cy="112" r="12" fill="#c98500"/>
+<text x="480.0" y="116.5" class="n" text-anchor="middle">3</text>
+<text x="480.0" y="158" class="h" text-anchor="middle">Analyse</text>
+<text x="480.0" y="180" class="d" text-anchor="middle">Success from three</text>
+<text x="480.0" y="196" class="d" text-anchor="middle">perspectives</text>
+<text x="480.0" y="256" class="q" text-anchor="middle">What do successful apps</text>
+<text x="480.0" y="271" class="q" text-anchor="middle">do differently?</text>
+<rect x="394.0" y="211" width="50" height="22" rx="11" fill="#161b22" stroke="#3987e5"/>
+<text x="419.0" y="226" class="c" fill="#3987e5" text-anchor="middle">Reach</text>
+<rect x="450.0" y="211" width="58" height="22" rx="11" fill="#161b22" stroke="#199e70"/>
+<text x="479.0" y="226" class="c" fill="#199e70" text-anchor="middle">Quality</text>
+<rect x="514.0" y="211" width="52" height="22" rx="11" fill="#161b22" stroke="#c98500"/>
+<text x="540.0" y="226" class="c" fill="#c98500" text-anchor="middle">Money</text>
+</g>
+<g class="st" style="animation-delay:0.60s">
+<circle cx="672.0" cy="112" r="17" fill="#0d1117" stroke="#9085e9" stroke-width="2"/>
+<circle cx="672.0" cy="112" r="12" fill="#9085e9"/>
+<text x="672.0" y="116.5" class="n" text-anchor="middle">4</text>
+<text x="672.0" y="158" class="h" text-anchor="middle">Graphs</text>
+<text x="672.0" y="180" class="d" text-anchor="middle">How apps relate and</text>
+<text x="672.0" y="196" class="d" text-anchor="middle">get recommended</text>
+<text x="672.0" y="256" class="q" text-anchor="middle">Who is shown</text>
+<text x="672.0" y="271" class="q" text-anchor="middle">next to whom?</text>
+</g>
+<g class="st" style="animation-delay:0.75s">
+<circle cx="864.0" cy="112" r="17" fill="#0d1117" stroke="#d55181" stroke-width="2"/>
+<circle cx="864.0" cy="112" r="12" fill="#d55181"/>
+<text x="864.0" y="116.5" class="n" text-anchor="middle">5</text>
+<text x="864.0" y="158" class="h" text-anchor="middle">Dashboard</text>
+<text x="864.0" y="180" class="d" text-anchor="middle">Answers to launch,</text>
+<text x="864.0" y="196" class="d" text-anchor="middle">run or buy an app</text>
+<text x="864.0" y="256" class="q" text-anchor="middle">Where to compete,</text>
+<text x="864.0" y="271" class="q" text-anchor="middle">and how?</text>
+</g>
+</svg>
