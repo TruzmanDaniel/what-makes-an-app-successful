@@ -39,6 +39,6 @@ streamlit run 04_dashboard/app.py
 
 ## Data
 
-- `data/` is **gitignored**: we do not republish raw store data (Apple and Google terms). Only code and aggregated results are shared.
+- `data/` is **gitignored**: we do not republish the raw store dataset (Apple and Google terms). The repo shares code, aggregated results and a few small derived tables that the charts need: about 2,000 US chart apps (public listing facts and our own score) and the network of "Similar apps" on Google Play (app identifiers only).
 - To rebuild it, run the collection notebook and script of phase 1, or get the folder from the team and place it at the repo root (`data/apple_app_store/…`, `data/google_play/…`).
 - Every table and variable is described in the DB maps of phase 1. To open the CSVs as one Excel workbook, use [`csv_to_excel.py`](01_data_collection/csv_to_excel.py).
